@@ -146,7 +146,7 @@ def main(src, out_pdf):
         ("Website visits", sess_tw, delta(sess_tw, sess_pw), "sessions this week"),
         ("Engaged visits", f"{eng_rate}%", "", "stayed 10s+, viewed 2+ pages or acted"),
         ("Enquiry signals", lead_tw, delta(lead_tw, lead_pw), "contact form / lead events"),
-        ("Instagram followers", D["instagram"]["followers"], "", f'{D["instagram"]["posts"]} post so far'),
+        ("Instagram followers", D["instagram"]["followers"], "", f'{D["instagram"]["posts"]} posts so far'),
     ]
     kpi_html = "".join(f'<div class="kpi"><div class="kl">{k}</div><div class="kv">{v}</div><div class="kd">{dl}</div><div class="kn">{n}</div></div>' for k, v, dl, n in kpis)
 
@@ -156,7 +156,7 @@ def main(src, out_pdf):
     src_30 = hbars(D["sources_30d"])
     pages = hbars([(n, v) for n, _, v in D["pages_30d"][:8]], w=680, value_fmt=lambda v: f"{int(v)} views")
     fun = funnel([
-        ("website visits", sess30, "last 30 days, excluding the 2 Nov spike"),
+        ("website visits", sess30, "last 30 days, excluding flagged days"),
         ("contact page views", cv30, "people who opened the contact page"),
         ("enquiry signals", leads30, "form sent / lead event fired"),
     ])
@@ -226,11 +226,13 @@ ul {{ margin:4px 0 0; padding-left:18px; }} li {{ margin-bottom:4px; }}
 
 <div class="card"><h2>From visit to enquiry – last 30 days</h2><div class="sub">how many people move through each step</div>{fun}</div>
 
-<div class="card"><h2>Enquiry signals per day</h2><div class="sub">GA4 generate_lead events · orange = the 2 Nov burst</div>{lead_chart}</div>
+<div class="card"><h2>Enquiry signals per day</h2><div class="sub">GA4 generate_lead events · orange = flagged days (excluded)</div>{lead_chart}</div>
 
 {search_card(D)}
 
 <div class="card"><h2>Most-viewed pages – last 30 days</h2><div class="sub">page views</div>{pages}</div>
+
+<div class="card box-g"><h2>What worked</h2><ul>{li(wins)}</ul></div>
 
 <div class="two">
 <div class="card"><h2>Worth watching</h2><ul>{li(watch)}</ul></div>
