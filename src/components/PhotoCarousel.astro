@@ -128,21 +128,30 @@ const { images, id = 'photo-carousel' } = Astro.props;
   .photo-carousel-dots {
     display: flex;
     justify-content: center;
-    gap: 7px;
-    margin-top: 14px;
+    margin-top: 4px;
   }
 
+  /* Each dot is a 24px tap area (big enough for a finger); the visible dot is drawn inside it */
   .carousel-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+  }
+  .carousel-dot::before {
+    content: '';
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: rgba(20, 32, 26, 0.18);
-    border: none;
-    padding: 0;
-    cursor: pointer;
     transition: background 0.2s ease, transform 0.2s ease;
   }
-  .carousel-dot.is-active {
+  .carousel-dot.is-active::before {
     background: var(--orange, #FF914D);
     transform: scale(1.25);
   }

@@ -96,9 +96,9 @@ const textCol = 'container-x relative z-10 w-full flex items-start pt-[110px] md
       <button type="button" class="hero-prev w-10 h-10 rounded-full flex items-center justify-center border border-white/30 bg-transparent text-white cursor-pointer hover:border-white" aria-label={ui.prev}>
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>
       </button>
-      <div class="flex items-center gap-2">
+      <div class="flex items-center -mx-[7px]">
         {ui.names.map((n, i) => (
-          <button type="button" class="hero-dot h-[10px] rounded-full border-0 cursor-pointer p-0 transition-all" aria-label={`${ui.slide} ${i + 1}: ${n}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}></button>
+          <button type="button" class="hero-dot rounded-full border-0 cursor-pointer bg-transparent" aria-label={`${ui.slide} ${i + 1}: ${n}`} aria-current={i === 0 ? 'true' : undefined} data-dot={i}></button>
         ))}
       </div>
       <button type="button" class="hero-next w-10 h-10 rounded-full flex items-center justify-center border border-white/30 bg-transparent text-white cursor-pointer hover:border-white" aria-label={ui.next}>
@@ -111,8 +111,10 @@ const textCol = 'container-x relative z-10 w-full flex items-start pt-[110px] md
 <style>
   .hero-slide { opacity: 0; visibility: hidden; transition: opacity 0.6s ease, visibility 0s linear 0.6s; }
   .hero-slide.is-active { opacity: 1; visibility: visible; transition: opacity 0.6s ease, visibility 0s; }
-  .hero-dot { width: 10px; background: rgba(255,255,255,0.4); }
-  .hero-dot[aria-current="true"] { width: 28px; background: var(--orange); }
+  /* Each dot is a 24px tap area (big enough for a finger); the visible dot is drawn inside it */
+  .hero-dot { display: flex; align-items: center; justify-content: center; height: 24px; padding: 0 7px; }
+  .hero-dot::before { content: ''; display: block; width: 10px; height: 10px; border-radius: 9999px; background: rgba(255,255,255,0.4); transition: all 0.15s ease; }
+  .hero-dot[aria-current="true"]::before { width: 28px; background: var(--orange); }
   .hero-h { font-size: clamp(2rem, 5.2vw, 3.6rem); line-height: 1.08; }
   @media (prefers-reduced-motion: reduce) { .hero-slide, .hero-slide.is-active { transition: none; } }
 </style>
