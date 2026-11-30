@@ -59,7 +59,7 @@ def bar_chart(dates, values, highlight=(), flagged=(), w=680, h=200, label_every
             out.append(f'<rect x="{x:.1f}" y="{pad_t+ih-bh:.1f}" width="{bw*0.7:.1f}" height="{bh:.1f}" rx="2" fill="{c}"/>')
             if v >= mx * 0.5 or ds in highlight:
                 out.append(f'<text x="{x+bw*0.35:.1f}" y="{pad_t+ih-bh-3:.1f}" text-anchor="middle" fill="{INK}" font-weight="700">{int(v)}</text>')
-        if i % label_every == 0 or i == len(dates) - 1:
+        if (i % label_every == 0 and len(dates) - 1 - i >= label_every) or i == len(dates) - 1:
             lab = d(ds).strftime("%-d %b")
             out.append(f'<text x="{x+bw*0.35:.1f}" y="{h-8}" text-anchor="middle" fill="{MUTED}">{lab}</text>')
     out.append("</svg>")
@@ -109,6 +109,38 @@ def search_card(D):
 {f'<p class="foot">{note}</p>' if note else ''}</div>"""
 
 
+def det_card(D):
+    det = D.get("det")
+    if not det:
+        return ""
+    rows = "".join(
+        f"<tr><td>{r[0]}</td><td><b>{r[1]}</b></td><td>{r[2]}</td></tr>" for r in det["rows"])
+    chart = ""
+    if det.get("daily_views"):
+        ds = [x for x, _ in det["daily_views"]]
+        chart = bar_chart(ds, [v for _, v in det["daily_views"]], highlight=set(rng(*D["this_week"])), flagged=set(D.get("anomalies", [])), h=140, label_every=2)
+    return f"""<div class="card"><h2>Duolingo English Test campaign</h2>
+<div class="sub">{det.get('sub','')}</div>
+<table class="tbl"><tr><th>Measure</th><th>This week</th><th>Week before</th></tr>{rows}</table>
+{f'<div class="sub" style="margin-top:10px">DET page views per day (dark green = this week)</div>{chart}' if chart else ''}
+{f'<p class="foot">{det["note"]}</p>' if det.get('note') else ''}</div>"""
+
+
+def social_card(D):
+    s = D.get("social")
+    if not s:
+        return ""
+    rows = "".join(f"<tr><td>{r[0]}</td><td><b>{r[1]}</b></td><td>{r[2]}</td></tr>" for r in s["rows"])
+    posts = "".join(f"<tr><td>{html.escape(p[0])}</td><td>{p[1]}</td><td>{p[2]}</td><td>{p[3]}</td></tr>" for p in s.get("posts", []))
+    return f"""<div class="two">
+<div class="card"><h2>Instagram & Meta ads</h2><div class="sub">{s.get('sub','')}</div>
+<table class="tbl"><tr><th>Measure</th><th>This week</th><th>Week before</th></tr>{rows}</table>
+{f'<p class="foot">{s["note"]}</p>' if s.get('note') else ''}</div>
+<div class="card"><h2>Instagram posts – last 30 days</h2><div class="sub">accounts reached, likes and comments per post</div>
+<table class="tbl"><tr><th>Post</th><th>Reach</th><th>Likes</th><th>Com.</th></tr>{posts}</table></div>
+</div>"""
+
+
 def delta(a, b):
     if b == 0:
         return '<span class="flat">new</span>' if a else '<span class="flat">–</span>'
@@ -146,7 +178,7 @@ def main(src, out_pdf):
         ("Website visits", sess_tw, delta(sess_tw, sess_pw), "sessions this week"),
         ("Engaged visits", f"{eng_rate}%", "", "stayed 10s+, viewed 2+ pages or acted"),
         ("Enquiry signals", lead_tw, delta(lead_tw, lead_pw), "contact form / lead events"),
-        ("Instagram followers", D["instagram"]["followers"], "", f'{D["instagram"]["posts"]} post so far'),
+        ("Instagram followers", D["instagram"]["followers"], "", f'{D["instagram"]["posts"]} post{"s" if D["instagram"]["posts"] != 1 else ""} so far'),
     ]
     kpi_html = "".join(f'<div class="kpi"><div class="kl">{k}</div><div class="kv">{v}</div><div class="kd">{dl}</div><div class="kn">{n}</div></div>' for k, v, dl, n in kpis)
 
@@ -156,7 +188,7 @@ def main(src, out_pdf):
     src_30 = hbars(D["sources_30d"])
     pages = hbars([(n, v) for n, _, v in D["pages_30d"][:8]], w=680, value_fmt=lambda v: f"{int(v)} views")
     fun = funnel([
-        ("website visits", sess30, "last 30 days, excluding the 2 Nov spike"),
+        ("website visits", sess30, D.get("funnel_note", "last 30 days, excluding flagged spikes")),
         ("contact page views", cv30, "people who opened the contact page"),
         ("enquiry signals", leads30, "form sent / lead event fired"),
     ])
@@ -226,7 +258,11 @@ ul {{ margin:4px 0 0; padding-left:18px; }} li {{ margin-bottom:4px; }}
 
 <div class="card"><h2>From visit to enquiry – last 30 days</h2><div class="sub">how many people move through each step</div>{fun}</div>
 
-<div class="card"><h2>Enquiry signals per day</h2><div class="sub">GA4 generate_lead events · orange = the 2 Nov burst</div>{lead_chart}</div>
+<div class="card"><h2>Enquiry signals per day</h2><div class="sub">GA4 generate_lead events · orange = flagged suspicious days</div>{lead_chart}</div>
+
+{det_card(D)}
+
+{social_card(D)}
 
 {search_card(D)}
 
@@ -237,7 +273,7 @@ ul {{ margin:4px 0 0; padding-left:18px; }} li {{ margin-bottom:4px; }}
 <div class="card box-o"><h2>Suggested next steps</h2><ul>{li(todo)}</ul></div>
 </div>
 
-<div class="foot">Sources: Google Analytics 4, Instagram and Meta Ads via Windsor.ai. GA4 only counts visitors who accept analytics cookies, so all website numbers are minimums. "Engaged visit" = GA4's engaged session.</div>
+<div class="foot">Sources: Google Analytics 4, Google Search Console, Instagram and Meta Ads via Windsor.ai. GA4 only counts visitors who accept analytics cookies, so all website numbers are minimums. "Engaged visit" = GA4's engaged session.</div>
 </body></html>"""
     out_html = pathlib.Path(out_pdf).with_suffix(".html")
     out_html.write_text(page)
