@@ -139,3 +139,30 @@
   from = "/bg/det-compare"
   to = "/bg/duolingo-english-test?utm_source=facebook&utm_medium=organic&utm_campaign=det_compare&utm_content=comparison_post#compare"
   status = 302
+
+# Christmas gift Reel for the Dublin Summer 2027 programme (Dec 2026). One short
+# link per placement so each is counted separately in GA4. Same rules as /det:
+# exact paths, 302, Bulgarian landing page.
+# /xmas – Facebook post text
+[[redirects]]
+  from = "/xmas"
+  to = "/bg/dublin-summer-2027?utm_source=facebook&utm_medium=organic_social&utm_campaign=dublin27_xmas_gift&utm_content=reel"
+  status = 302
+
+# /xmas-ig – Instagram bio
+[[redirects]]
+  from = "/xmas-ig"
+  to = "/bg/dublin-summer-2027?utm_source=instagram&utm_medium=organic_social&utm_campaign=dublin27_xmas_gift&utm_content=reel_bio"
+  status = 302
+
+# /xmas-story – Instagram Story link sticker
+[[redirects]]
+  from = "/xmas-story"
+  to = "/bg/dublin-summer-2027?utm_source=instagram&utm_medium=organic_social&utm_campaign=dublin27_xmas_gift&utm_content=story"
+  status = 302
+
+# /xmas-fbstory – Facebook Story link sticker
+[[redirects]]
+  from = "/xmas-fbstory"
+  to = "/bg/dublin-summer-2027?utm_source=facebook&utm_medium=organic_social&utm_campaign=dublin27_xmas_gift&utm_content=story"
+  status = 302
