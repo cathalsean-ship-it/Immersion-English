@@ -1,5 +1,5 @@
 import type { APIRoute } from 'astro';
-import { dublin, durationOptionsLabel, groupLeaderTravelPhrase, formatStartDate, paymentPlan, formatIsoDate } from '../data/dublin';
+import { dublin, durationOptionsLabel, groupLeaderTravelPhrase, formatStartDate, paymentPlan, formatIsoDate, excursionsFor } from '../data/dublin';
 import { courseList, priceSummary } from '../data/courses';
 import { det } from '../data/det';
 
@@ -28,9 +28,13 @@ const SITE = 'https://immersion-english.com';
 
 const euros = (n: number) => `€${n.toLocaleString('en-IE')}`;
 
-const fullDay = (excursions ?? []).filter(e => e.duration === 'full-day');
-const halfDay = (excursions ?? []).filter(e => e.duration === 'half-day');
-const titles = (list: typeof fullDay) => list.map(e => e.title).join('; ');
+const titles = (list: { title: string }[]) => list.map(e => e.title).join('; ');
+const excursionLine = durations.map(d => {
+  const list = excursionsFor(dublin, d.days);
+  const full = list.filter(e => e.duration === 'full-day');
+  const half = list.filter(e => e.duration === 'half-day');
+  return `${d.days} days: ${full.length} full-day (${titles(full)}) and ${half.length} half-day in Dublin (${titles(half)})`;
+}).join('. ');
 
 const priceLine = durations.map(d => `${euros(d.price)} for ${d.days} days`).join(', ');
 
@@ -104,7 +108,7 @@ Immersion English is a booking agent, and accompanies its own group at an intern
 - **Lessons:** ${hoursPerWeek} hours of English classes a week, taught by the centre's qualified English teachers
 - **Centre:** Our Dublin partner is a member of the British Council Partner Schools Network (https://partner-schools.english.britishcouncil.org/)
 - **Nationality mix:** International — students from across Europe and beyond
-- **Excursions:** ${fullDay.length} full-day (${titles(fullDay)}) and ${halfDay.length} half-day in Dublin (${titles(halfDay)}), with transport and entry tickets included. This is the centre's published Dublin programme from MLA's Summer 2027 NCI centre brochure.
+- **Excursions:** ${excursionLine}. Transport and entry tickets included. This is the centre's published Dublin programme from MLA's Junior Programmes 2027 brochure.
 - **Supervision:** ${groupLeader.name} (${groupLeader.role.toLowerCase()})${secondChaperone?.name ? ` or ${secondChaperone.name} (${secondChaperone.role.replace('Native ', 'native ')})` : ''} ${groupLeaderTravelPhrase(groupLeader)}, and both are with them throughout. On-site supervision is provided by the centre.
 
 ### Included
@@ -121,7 +125,7 @@ ${notIncluded.map(i => `- ${i}`).join('\n')}
 - **What is Immersion English?** A Sofia, Bulgaria-based English school offering speaking-focused online English lessons for adults and an immersive summer programme in Dublin (${durationOptionsLabel(durations)}) for teens aged ${ages.min}–${ages.max}.
 - **Who runs the Dublin programme?** The programme, teaching, accommodation and on-site care are provided by the partner centre. Immersion English is the booking agent and group leader: Lenny and Lina handle enrolment, pre-departure support and accompany the group.
 - **How much does it cost?** ${priceLine}, per student, flights not included.
-- **Where do students stay?** En-suite rooms on campus at the ${venue.name}, ${venue.city}, on a full-board basis with all meals included.
+- **Where do students stay?** Single en-suite rooms at the Mezzino Mayor Square residence, by the campus at the ${venue.name}, ${venue.city}, on a full-board basis with all meals included.
 - **Is there medical cover on site?** Qualified medical staff and a Welfare Manager are on site 24 hours a day.
 - **How do I book or ask a question?** Get in touch at ${SITE}/contact or email immersionenglish.ie@gmail.com.
 

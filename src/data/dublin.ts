@@ -20,6 +20,9 @@ export interface Excursion {
   description: string;
   /** 'full-day' | 'half-day' — per MLA's published programme, not ours. */
   duration: 'full-day' | 'half-day';
+  /** Which stay lengths (days) include this excursion. MLA's 2027 brochure
+   *  gives the 10-day and 14-day stays different excursion lists. */
+  stays: number[];
   image?: string;
 }
 
@@ -219,6 +222,16 @@ export function bestValueDuration(durations: DurationOption[]): DurationOption |
   return durations.reduce((best, d) => (d.price / d.days < best.price / best.days ? d : best));
 }
 
+/** The excursions included in one stay length. */
+export function excursionsFor(p: DublinProgramme, days: number): Excursion[] {
+  return (p.excursions ?? []).filter(e => e.stays.includes(days));
+}
+
+/** True when an excursion is in every offered stay length. */
+export function inAllStays(p: DublinProgramme, e: Excursion): boolean {
+  return p.durations.every(d => e.stays.includes(d.days));
+}
+
 type GroupLeader = DublinProgramme['groupLeader'];
 
 /**
@@ -364,9 +377,9 @@ export const dublin: DublinProgramme = {
     'Progress you can see – placement test, eBooks and student portfolio, plus an end-of-course report, certificate of attendance and graduation ceremony',
     'Your group leaders, all the way – one of us flies with every group from Sofia, and both of us stay for the whole programme, with return airport transfers included. An Irish teacher who knows Dublin well, and a Bulgarian who speaks your language',
     'Wellbeing on site – a dedicated Welfare Manager and qualified medical staff, on site 24 hours a day, plus student coordinators to keep every day active and friendly',
-    'En-suite rooms on a real college campus – single or twin rooms at the National College of Ireland, ten minutes\' walk from the city centre',
+    'En-suite rooms on a real college campus – single rooms, each with its own bathroom, at the National College of Ireland, ten minutes\' walk from the city centre',
     'Full board – every meal included, plus a prepaid meal card on excursions so they can choose where to eat',
-    'Excursions included – the full excursion programme, with transfers, transport and tickets covered',
+    'Excursions included – the full excursion programme for your length of stay, with transport and tickets covered',
     'Activities, day and night – art, sports, kitchen and magic by day; karaoke, talent shows, discos and an Irish céilí dance by night',
   ],
 
@@ -376,34 +389,36 @@ export const dublin: DublinProgramme = {
     'Personal spending',
   ],
 
-  // SOURCE: MLA "Center Profile – National College of Ireland" brochure, Summer
-  // 2027 edition, supplied 13 Oct 2026. This is MLA's own published excursion
-  // programme for the NCI centre, transcribed — not invented, and not the
-  // UCD-era list.
-  //
-  // CORRECTION 13 Oct 2026: the 2027 brochure names Kilkenny (Walking Tour &
-  // Kilkenny Castle, entrance ticket included) as the full-day private-bus
-  // excursion, replacing Galway, which was sourced from the 2026 catalogue and
-  // is not on the 2027 list. The rest of the programme is unchanged between
-  // the two editions.
+  // SOURCE: MLA "Junior Programmes 2027 – Dublin | Galway & Dublin" brochure,
+  // received 2 Dec 2026 ("Excursions · Dublin"). Supersedes the Oct 2026
+  // centre profile. The brochure lists excursions per stay length:
+  //   10 days: Howth (full day, public transport) + four half days – Georgian
+  //            walking tour, St Patrick's, St Stephen's Green, George's Street
+  //            Arcade & Grafton Street.
+  //   14 days: all of the above, plus Kilkenny & Kilkenny Castle (full day,
+  //            private coach), Temple Bar by night with dinner at the Hard Rock
+  //            Cafe, and the EPIC Museum – six half days in all.
+  // St Stephen's Green and Temple Bar are now separate half days (they were one
+  // in the Oct 2026 profile).
   //
   // Note for anyone tempted to re-add the old cards: Trinity College, the Book of
   // Kells, Dublin Castle, Glendalough, the Wicklow Mountains, Dublin Zoo and
-  // Dundrum are NOT on MLA's list. Howth, Kilkenny, St Patrick's Cathedral, St
-  // Stephen's Green and Grafton Street are.
+  // Dundrum are NOT on MLA's list.
   excursions: [
     {
       title: 'Kilkenny',
       description:
-        'A walking tour of Kilkenny city and Kilkenny Castle, travelling by private bus. Castle entrance ticket included.',
+        'A walking tour of Kilkenny city and Kilkenny Castle, travelling by private coach. Castle entrance ticket included.',
       duration: 'full-day',
+      stays: [14],
       image: '/kilkenny.webp',
     },
     {
       title: 'Howth',
       description:
-        "Sea cliffs and a working fishing harbour north of Dublin, known for its traditional fish and chips.",
+        "Sea cliffs and a working fishing harbour north of Dublin, known for its traditional fish and chips. By public transport, with staff.",
       duration: 'full-day',
+      stays: [10, 14],
       image: '/howth-cliff-walk.webp', // Lina's own photo – Baily Lighthouse from the Howth Cliff Walk
     },
     {
@@ -411,20 +426,23 @@ export const dublin: DublinProgramme = {
       description:
         'Discover Georgian Dublin, with its well-preserved architectural heritage.',
       duration: 'half-day',
+      stays: [10, 14],
       image: '/georgian-walking-tour.webp',
     },
     {
       title: "St Patrick's Cathedral",
       description:
-        "Ireland's largest church, founded near the well where the patron saint of Ireland baptised converts around 450 AD. Entrance ticket included.",
+        "Ireland's largest church and a masterpiece of Irish Gothic, founded near the well where the patron saint of Ireland baptised converts around 450 AD. Entrance ticket included.",
       duration: 'half-day',
+      stays: [10, 14],
       image: '/st-patricks-cathedral.webp',
     },
     {
-      title: "St Stephen's Green & Temple Bar",
+      title: "St Stephen's Green",
       description:
-        "A break in St Stephen's Green, then Temple Bar by night, one of Dublin's oldest and liveliest areas.",
+        "Time out in Dublin's best-loved Victorian park, right in the heart of the city.",
       duration: 'half-day',
+      stays: [10, 14],
       image: '/st-stephens-green.webp',
     },
     {
@@ -432,14 +450,24 @@ export const dublin: DublinProgramme = {
       description:
         'The covered Victorian arcade, followed by shopping on Grafton Street.',
       duration: 'half-day',
+      stays: [10, 14],
       image: '/grafton-street.webp',
+    },
+    {
+      title: 'Temple Bar by night',
+      description:
+        "One of Dublin's oldest and liveliest districts, with dinner at the Hard Rock Cafe.",
+      duration: 'half-day',
+      stays: [14],
+      image: '/dublin-street.webp', // city-centre street with bunting; no Temple Bar photo yet
     },
     {
       title: 'EPIC Museum',
       description:
         'The Irish Emigration Museum, which tells the story of the Irish who left and where they went. Entrance ticket included.',
-      image: '/epic-museum.webp',
       duration: 'half-day',
+      stays: [14],
+      image: '/epic-museum.webp',
     },
   ],
 

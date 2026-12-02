@@ -20,12 +20,17 @@
  * unrelated provider called ICE.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { dublin, durationOptionsLabel, groupLeaderTravelPhrase, formatStartDate, paymentPlan, formatIsoDate } from '../../data/dublin';
+import { dublin, durationOptionsLabel, groupLeaderTravelPhrase, formatStartDate, paymentPlan, formatIsoDate, excursionsFor } from '../../data/dublin';
 
 const { provider, venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, excursions, groupLeader, securityDeposit, visaRequired, medicalStaff, secondChaperone} = dublin;
 
-const fullDay = (excursions ?? []).filter(e => e.duration === 'full-day');
-const halfDay = (excursions ?? []).filter(e => e.duration === 'half-day');
+// Per stay length, from MLA's 2027 brochure lists (dublin.ts excursions[].stays).
+const excursionsByStay = durations.map(d => {
+  const list = excursionsFor(dublin, d.days);
+  const full = list.filter(e => e.duration === 'full-day').map(e => e.title);
+  const half = list.filter(e => e.duration === 'half-day').map(e => e.title);
+  return `The ${d.days}-day stay includes ${full.length} full-day ${full.length === 1 ? 'excursion' : 'excursions'} (${full.join(' and ')}) and ${half.length} half-day excursions in Dublin (${half.join('; ')}).`;
+}).join(' ');
 
 // A "Who Runs the Programme" section was removed here on 29 Aug 2026, on the
 // site owner's instruction and after being told what it carried. It held three
@@ -93,15 +98,15 @@ const sections = [
     faqs: [
       {
         q: 'Where do students sleep?',
-        a: `In full-board, en-suite accommodation on the ${venue.shortName} campus, in single or twin rooms. Everything takes place within the campus.`,
+        a: `In single en-suite rooms at Mezzino Mayor Square, the student residence on Mayor Street by the ${venue.shortName} campus. Rooms are in flats of six to eight, with a shared kitchen, laundry and space to relax together, and groups are placed as close together as possible.`,
       },
       {
         q: 'Are meals included?',
-        a: 'Yes. Full board is included, from dinner on the day of arrival to breakfast on the day of departure. The centre also provides a prepaid meal card for excursion days.',
+        a: 'Yes. Full board is included, from dinner on the day of arrival to breakfast on the day of departure. Breakfast, lunch and dinner are served in the canteen, with two hot dishes to choose from at every meal, a daily salad bar and fresh fruit. The centre also provides a prepaid meal card for excursion days.',
       },
       {
         q: 'What if my child has a dietary requirement or an allergy?',
-        a: 'Tell us when you get in touch and we will make sure nothing gets lost.',
+        a: 'Vegetarian, vegan and gluten-free options are available, and other requirements can be catered for on request. Allergies must be declared in advance, so tell us when you book and we will make sure nothing gets lost. The centre\'s Welfare Manager looks after students with special diets.',
       },
     ],
   },
@@ -111,7 +116,7 @@ const sections = [
     faqs: [
       {
         q: 'What excursions are included?',
-        a: `The centre's published Dublin programme includes ${fullDay.length} full-day excursions – ${fullDay.map(e => e.title).join(' and ')} – and ${halfDay.length} half-day excursions in Dublin: ${halfDay.map(e => e.title).join('; ')}. Transport and entry tickets are included, with nothing extra to pay on the day. Excursions are run by local centre staff.`,
+        a: `${excursionsByStay} Transport and entry tickets are included, with nothing extra to pay on the day. Excursions are run by local centre staff.`,
         link: { href: '/dublin-summer-2027/trips-and-activities', label: 'See the full excursion programme' },
       },
       {
@@ -198,7 +203,7 @@ const sections = [
         q: 'Do students need a visa?',
         a: visaRequired
           ? 'Yes — see below for what is required.'
-          : 'No. Bulgaria is an EU member state, and Ireland grants free movement to EU citizens for tourism and study stays like this one. No visa is required for Bulgarian passport holders.',
+          : 'No. Bulgaria is an EU member state, so Bulgarian citizens can travel to Ireland with a valid ID card or passport. Ireland is not part of Schengen, so everyone shows ID at the border. Under-18s travelling without their parents should also carry a parental consent letter – we tell every family exactly what to prepare.',
       },
       {
         q: 'Are flights included?',

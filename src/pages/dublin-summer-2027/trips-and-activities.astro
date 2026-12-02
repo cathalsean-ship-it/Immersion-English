@@ -13,9 +13,17 @@
  * supplied (catalogue p.44). Nothing may be named on this page until it is.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { dublin } from '../../data/dublin';
+import { dublin, excursionsFor, inAllStays } from '../../data/dublin';
 
-const { excursions } = dublin;
+const { excursions, durations } = dublin;
+const NUM = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight'];
+// "Four on the 10-day stay, six on the 14-day stay" – from MLA's 2027 brochure lists.
+const perStay = (kind: 'full-day' | 'half-day') => {
+  const counts = durations.map(d => ({ days: d.days, n: excursionsFor(dublin, d.days).filter(e => e.duration === kind).length }));
+  if (counts.every(c => c.n === counts[0].n)) return `${NUM[counts[0].n] ?? counts[0].n} on every stay`;
+  return counts.map(c => `${NUM[c.n] ?? c.n} on the ${c.days}-day stay`).join(', ');
+};
+const cap = (x: string) => x.charAt(0).toUpperCase() + x.slice(1);
 ---
 
 <BaseLayout
@@ -40,15 +48,16 @@ const { excursions } = dublin;
         Transport and tickets <span style="color: var(--orange);">included.</span>
       </h1>
       <p class="text-white/80 text-[1rem] md:text-[1.15rem] max-w-[48ch] leading-[1.55]">
-        The full excursion programme is included in the price, with nothing extra
-        to pay. Cooking, art and games fill the daytime; talent shows, karaoke,
+        The full excursion programme for your length of stay is included in the
+        price, with nothing extra to pay. The 14-day stay adds Kilkenny, Temple Bar
+        by night with dinner at the Hard Rock Cafe, and the EPIC Museum. Cooking, art and games fill the daytime; talent shows, karaoke,
         discos and movie nights take over once the sun goes down.
       </p>
     </div>
   </section>
 
   {/* Excursions render ONLY from dublin.ts, which transcribes MLA's published
-      Dublin programme (Junior Programmes 2026 catalogue, p.44). The UCD-era trips
+      Dublin programme (Junior Programmes 2027 brochure, Dec 2026). The UCD-era trips
       were self-chosen by Immersion English and must never be reinstated here. */}
   {excursions === null && (
     <section class="section">
@@ -87,13 +96,13 @@ const { excursions } = dublin;
                 <h2 set:html={heading} />
                 <p>
                   {key === 'half-day'
-                    ? `${items.length} half-day ${items.length === 1 ? 'excursion' : 'excursions'} throughout Dublin's most notable locations – transport and entry tickets included.`
-                    : `${items.length} full-day ${items.length === 1 ? 'excursion' : 'excursions'} with transport and entry tickets included.`
+                    ? `${cap(perStay('half-day'))}, around Dublin's most notable places – transport and entry tickets included.`
+                    : `${cap(perStay('full-day'))}, with transport and entry tickets included.`
                   }
                 </p>
               </div>
               <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-5">
-                {items.map(({ title, description, image }) => (
+                {items.map((e) => { const { title, description, image } = e; const only = inAllStays(dublin, e) ? null : `${e.stays.join(' & ')}-day stay`; return (
                   <div class="bg-white border border-line rounded-lg overflow-hidden trip-card flex flex-col h-full">
                     <div class="trip-card-img-wrap aspect-video w-full overflow-hidden">
                       {/* alt="" — the card's own h3 names it immediately below, so
@@ -104,11 +113,14 @@ const { excursions } = dublin;
                       }
                     </div>
                     <div class="p-6 flex flex-col flex-1">
-                      <h3 class="text-[1.05rem] mb-3">{title}</h3>
+                      <div class="flex items-center justify-between gap-3 mb-3">
+                        <h3 class="text-[1.05rem]">{title}</h3>
+                        {only && <span class="trip-tag text-[0.65rem] font-heading font-semibold uppercase tracking-[0.1em] px-[8px] py-[3px] rounded-full flex-shrink-0">{only}</span>}
+                      </div>
                       <p class="text-ink-soft text-[0.9rem] leading-relaxed flex-1">{description}</p>
                     </div>
                   </div>
-                ))}
+                ); })}
               </div>
             </div>
           </section>
