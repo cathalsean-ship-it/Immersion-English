@@ -1,0 +1,77 @@
+---
+/**
+ * "Ready to talk?" card on /contact and /bg/contact (Dec 2026), placed after
+ * the enquiry form. Links to the Google Calendar booking page, where visitors
+ * pick a free 45-minute online consultation slot with Lenny themselves. The
+ * form stays first, for questions and for Dublin parents (who can meet in
+ * person; the booking page is online only).
+ */
+import { bookingUrl as url } from '../data/booking';
+interface Props { lang?: 'en' | 'bg' }
+const { lang = 'en' } = Astro.props;
+const bg = lang === 'bg';
+const t = bg ? {
+  or: 'или',
+  eyebrow: 'Изберете час сами',
+  h: 'Готови ли сте да поговорим?',
+  p: 'Запишете безплатна 45-минутна онлайн консултация с Лени и изберете удобен за вас час. Линкът за Google Meet идва с потвърждението.',
+  facts: ['Безплатно', '45 минути', 'Онлайн в Google Meet'],
+  cta: 'Изберете час',
+  alt: 'Лени, сертифициран DET обучител в Immersion English',
+} : {
+  or: 'or',
+  eyebrow: 'Pick a time yourself',
+  h: 'Ready to talk?',
+  p: 'Book a free 45-minute online consultation with Lenny at a time that suits you. Your Google Meet link comes with the confirmation.',
+  facts: ['Free', '45 minutes', 'Online via Google Meet'],
+  cta: 'Book a time',
+  alt: 'Lenny, certified DET trainer at Immersion English',
+};
+---
+
+<div class="mt-12 md:mt-16">
+  <div class="flex items-center gap-4 mb-8" aria-hidden="true">
+    <span class="flex-1 h-px" style="background: var(--line, #e4e2dc);"></span>
+    <span class="font-heading font-semibold text-[0.78rem] uppercase tracking-[0.18em] text-ink-soft">{t.or}</span>
+    <span class="flex-1 h-px" style="background: var(--line, #e4e2dc);"></span>
+  </div>
+
+  <div class="relative overflow-hidden rounded-xl text-white isolate"
+       style="background: linear-gradient(135deg, var(--hero-top) 0%, #0a3f25 100%); box-shadow: 0 10px 36px rgba(14,75,50,0.22);">
+    <div class="absolute -right-24 -top-24 w-72 h-72 rounded-full -z-[1] pointer-events-none" style="background: rgba(255,145,77,0.10);"></div>
+
+    <div class="grid grid-cols-1 md:grid-cols-[auto_1fr_auto] gap-6 md:gap-10 items-center p-7 md:p-10">
+      <div class="booking-photo w-24 h-24 md:w-32 md:h-32 rounded-full overflow-hidden flex-shrink-0" style="border: 3px solid var(--orange);">
+        <img src="/team-lenny.webp" alt={t.alt} class="w-full h-full object-cover" style="object-position: center top;" loading="lazy" width="128" height="128" />
+      </div>
+
+      <div>
+        <p class="font-heading font-semibold text-[0.72rem] tracking-[0.18em] uppercase mb-3 flex items-center gap-3" style="color: var(--orange);">
+          <span class="inline-block w-6 h-[1.5px]" style="background: var(--orange);"></span>
+          {t.eyebrow}
+        </p>
+        <h2 class="text-white text-[1.8rem] md:text-[2.1rem] mb-3">{t.h}</h2>
+        <p class="text-white/80 leading-relaxed max-w-[52ch] mb-5">{t.p}</p>
+        <ul class="flex flex-wrap gap-2 list-none p-0 m-0">
+          {t.facts.map((f) => (
+            <li class="inline-flex items-center gap-2 rounded-full px-3.5 py-1.5 text-[0.88rem] font-medium" style="background: rgba(255,255,255,0.10); border: 1px solid rgba(255,255,255,0.18);">
+              <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+              {f}
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <a href={url} target="_blank" rel="noopener" class="btn btn-primary whitespace-nowrap justify-self-start md:justify-self-end">
+        <svg class="w-[18px] h-[18px] mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>
+        {t.cta}
+      </a>
+    </div>
+  </div>
+</div>
+
+<style>
+  /* Brand rule: site photos are greyscale, colour revealed on hover. */
+  .booking-photo img { filter: grayscale(100%) contrast(1.05); transition: filter 0.66s ease; }
+  .booking-photo:hover img { filter: grayscale(0%) contrast(1); }
+</style>

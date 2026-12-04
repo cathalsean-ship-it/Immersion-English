@@ -1,4 +1,5 @@
 ---
+import { bookingUrl } from '../data/booking';
 /**
  * Duolingo English Test page body, in English or Bulgarian.
  *
@@ -102,7 +103,7 @@ const t = bg ? {
 
   helpEyebrow: 'Как можем да помогнем', helpH2a: 'Подгответе се ', helpH2b: 'с партньор и сертифициран обучител на DET',
   offers: [
-    { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: c('det', 'det-offer-consultation') },
+    { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: bookingUrl, ext: true },
     { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', price: `${prep.perLesson} € / ${prep.lessonMinutes} мин`, cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
     { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Без допълнително заплащане.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
   ],
@@ -206,7 +207,7 @@ const t = bg ? {
 
   helpEyebrow: 'How we can help', helpH2a: 'Prepare with ', helpH2b: 'a DET partner and certified trainer',
   offers: [
-    { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: c('det', 'det-offer-consultation') },
+    { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: bookingUrl, ext: true },
     { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', price: `€${prep.perLesson} / ${prep.lessonMinutes} min`, cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
     { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. It costs you nothing extra.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
   ],
@@ -289,7 +290,7 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
         </h1>
         <p class="text-white/80 text-[1rem] md:text-[1.15rem] leading-[1.55] mb-8 max-w-[52ch]">{t.lead}</p>
         <div class="flex flex-col sm:flex-row gap-3">
-          <a href={c('det', 'det-hero')} class="btn btn-primary">{t.ctaMain}</a>
+          <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
           <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
         </div>
       </div>
@@ -601,7 +602,7 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
     <h2 class="mb-5">{t.endH2}</h2>
     <p class="max-w-[46ch] mx-auto mb-8">{t.endP}</p>
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center flex-wrap">
-      <a href={c('det', 'det-bottom')} class="btn btn-primary">{t.ctaMain}</a>
+      <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
       <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
     </div>
   </div>

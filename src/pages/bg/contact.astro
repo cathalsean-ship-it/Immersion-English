@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ContactMethods from '../../components/ContactMethods.astro';
 import EnquiryForm from '../../components/EnquiryForm.astro';
+import BookingCard from '../../components/BookingCard.astro';
 import { dublin } from '../../data/dublin';
 
 // Bulgarian contact page (10 Nov 2026). A shorter mirror of src/pages/contact.astro:
@@ -39,6 +40,7 @@ import { dublin } from '../../data/dublin';
         </div>
         <div class="order-1 md:order-none"><EnquiryForm lang="bg" /></div>
       </div>
+      <BookingCard lang="bg" />
     </div>
   </section>
 </BaseLayout>

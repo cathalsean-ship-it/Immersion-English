@@ -3,6 +3,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import { dublin } from '../data/dublin';
 import ContactMethods from '../components/ContactMethods.astro';
 import EnquiryForm from '../components/EnquiryForm.astro';
+import BookingCard from '../components/BookingCard.astro';
 ---
 
 <BaseLayout ogImage="/og/contact.jpg" title="Contact Us | Talk to Immersion English" description={`Talk to Immersion English in Sofia about lessons, the Dublin programme or anything else. Online English lessons for adults, and a summer group to an international English centre in Dublin for students aged ${dublin.ages.min}–${dublin.ages.max}.`}>
@@ -62,6 +63,7 @@ import EnquiryForm from '../components/EnquiryForm.astro';
         <div class="order-1 md:order-none"><EnquiryForm lang="en" /></div>
 
       </div>
+      <BookingCard lang="en" />
     </div>
   </section>
 
