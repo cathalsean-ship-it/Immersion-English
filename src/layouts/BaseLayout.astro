@@ -196,6 +196,17 @@ const META_PIXEL_ID = '4098945000240922';
         if (typeof window.fbq === 'function') window.fbq('track', 'Contact', { content_name: method });
         if (typeof window.gtag === 'function') window.gtag('event', 'contact_click', { method: method });
       });
+      // "Book a free consultation" (Google Calendar booking page) clicks.
+      // GA4: 'book_consultation_click' (mark as a key event and import into
+      // Google Ads as a conversion). Meta: standard 'Schedule'. Consent-gated.
+      document.addEventListener('click', function (e) {
+        var a = e.target && e.target.closest ? e.target.closest('a[href*="calendar.app.google/"]') : null;
+        if (!a) return;
+        var p = location.pathname.replace(/\.html$/, '').replace(/\/$/, '') || '/';
+        var lang = document.documentElement.lang || 'en';
+        if (typeof window.gtag === 'function') window.gtag('event', 'book_consultation_click', { page_path: p, page_language: lang });
+        if (typeof window.fbq === 'function') window.fbq('track', 'Schedule', { content_name: 'Free consultation' });
+      });
       // Duolingo English Test partner (invite) link, wherever it appears on the site.
       // GA4: 'det_invite_click' with where on the page it was clicked.
       // Meta: standard 'InitiateCheckout' (the step before buying the test on Duolingo's site),
