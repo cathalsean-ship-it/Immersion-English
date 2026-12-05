@@ -159,6 +159,12 @@ const META_PIXEL_ID = '4098945000240922';
         // second stream in the SAME GA4 property, so every hit was counted
         // twice. Removed 11 Nov 2026; do not add a second config line back.
         window.gtag('config', 'G-JCEKWZWT87');
+        // Google Ads tag (Google tag GTM-N9KKNW88, from the Google Ads account
+        // set up Dec 2026). Shares the dataLayer/gtag above; consent-gated too.
+        var ga = document.createElement('script');
+        ga.src = 'https://www.googletagmanager.com/gtm.js?id=GTM-N9KKNW88';
+        ga.async = true;
+        document.head.appendChild(ga);
         // Meta Pixel (only if an ID has been configured)
         if (window.__IE_PIXEL_ID) {
           !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?
