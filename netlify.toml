@@ -76,6 +76,17 @@
   status = 302
 
 # Instagram version of /det (carousel first comment), so IG visits aren't counted as Facebook.
+# Bulgarian DET guide post (Dec 2026) – Facebook and Instagram, lands on the downloads section.
+[[redirects]]
+  from = "/rakovodstvo"
+  to = "/bg/duolingo-english-test?utm_source=facebook&utm_medium=organic&utm_campaign=det_guide_bg&utm_content=post#downloads"
+  status = 302
+
+[[redirects]]
+  from = "/rakovodstvo-ig"
+  to = "/bg/duolingo-english-test?utm_source=instagram&utm_medium=organic&utm_campaign=det_guide_bg&utm_content=post#downloads"
+  status = 302
+
 [[redirects]]
   from = "/det-ig"
   to = "/duolingo-english-test?utm_source=instagram&utm_medium=organic&utm_campaign=det_launch&utm_content=carousel#offer"
