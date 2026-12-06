@@ -61,6 +61,9 @@ textarea{min-height:220px;resize:vertical;line-height:1.6}
 .sub{font:600 14px var(--display);color:var(--muted)}
 .clock{font:700 22px var(--display);font-variant-numeric:tabular-nums;color:var(--forest)}
 .clock.low{color:var(--orange)}
+.topr{display:flex;align-items:center;gap:14px}
+button.cancel{min-height:36px;padding:5px 12px;font-size:14px}
+button.cancel.armed{border-color:var(--orange);color:var(--ink)}
 .bar{position:sticky;top:0;z-index:2;background:var(--surface)}
 body.testing h1,body.testing .meta{display:none}
 body.testing .hd{margin-bottom:16px}
@@ -251,8 +254,9 @@ function banner(){if(!Object.keys(results).length||copied)return null;
 /* one test screen: part label, counter, clock, time bar, body */
 function screen(id,sub){
   testing(true);stop();app.innerHTML="";const p=PARTS.find(x=>x.id===id);
-  const s=el(`<section class="test"><div class="bar"><div class="top"><div><div class="lab"><span class="dot"></span>${p.skill} · ${p.name}</div><div class="sub"></div></div><div class="clock" aria-label="Time left"></div></div><div class="prog"><i></i></div></div><div class="body"></div></section>`);
+  const s=el(`<section class="test"><div class="bar"><div class="top"><div><div class="lab"><span class="dot"></span>${p.skill} · ${p.name}</div><div class="sub"></div></div><div class="topr"><div class="clock" aria-label="Time left"></div></div></div><div class="prog"><i></i></div></div><div class="body"></div></section>`);
   s.querySelector(".sub").textContent=sub||"";app.append(s);
+  s.querySelector(".topr").append(cancelBtn());
   return {s,sub:s.querySelector(".sub"),clock:s.querySelector(".clock"),bar:s.querySelector(".prog i"),body:s.querySelector(".body")};
 }
 function clock(S,secs,onEnd){
@@ -261,6 +265,14 @@ function clock(S,secs,onEnd){
     const low=left<=Math.min(10,Math.ceil(secs*.2));S.clock.classList.toggle("low",low);S.s.classList.toggle("low",low);};
   S.bar.style.transition="none";draw();void S.bar.offsetWidth;S.bar.style.transition="";
   timerId=setInterval(()=>{left--;draw();if(left<=0){stop();onEnd();}},1000);
+}
+/* Cancel: always on screen during the test. First click asks, second click stops and goes back to all parts.
+   Parts already finished keep their results; the part in progress is dropped. */
+function cancelBtn(){
+  const b=el(`<button type="button" class="ghost cancel">Cancel</button>`);let t=null;
+  b.onclick=()=>{if(!b.classList.contains("armed")){b.classList.add("armed");b.textContent="Click again to stop";t=setTimeout(()=>{b.classList.remove("armed");b.textContent="Cancel";},4000);return;}
+    clearTimeout(t);stop();queue=[];home();};
+  return b;
 }
 const btn=(label,cls)=>el(`<div class="row end"><button type="button" class="${cls||""}">${label}</button></div>`);
 const choice=(nm,opts)=>el(`<div class="opts" role="radiogroup">${opts.map((o,k)=>`<label class="opt"><input type="radio" name="${nm}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>`);
@@ -284,8 +296,8 @@ const HOW={
 function intro(id){
   testing(true);stop();app.innerHTML="";const p=PARTS.find(x=>x.id===id);
   const c=el(`<div class="card stack"><div class="lab"><span class="dot"></span>${p.skill} · ${p.name}</div><h2>${p.name}</h2><p>${HOW[id]}</p><p class="note">${p.time}</p></div>`);
-  const b=btn("Start");b.querySelector("button").onclick=()=>run(id);c.append(b);
-  const bn=banner();if(bn)app.append(bn);app.append(c);c.querySelector("button").focus();
+  const b=btn("Start");b.querySelector("button").onclick=()=>run(id);b.prepend(cancelBtn());c.append(b);
+  const bn=banner();if(bn)app.append(bn);app.append(c);c.querySelector("button:not(.cancel)").focus();
 }
 
 /* Read and Select: one word at a time, 5 seconds */
