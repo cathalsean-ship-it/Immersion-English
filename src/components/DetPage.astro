@@ -294,6 +294,14 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
           <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
           <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
         </div>
+        {bg && (
+          <a href="/downloads/duolingo-english-test-rakovodstvo-2026-bg.pdf" download data-dl="duolingo-english-test-rakovodstvo-2026-bg.pdf" class="det-download mt-6 inline-flex items-center gap-3 no-underline text-white rounded-lg px-4 py-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
+            <span class="w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center" style="background: var(--orange);">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
+            </span>
+            <span class="leading-snug"><span class="block font-heading font-semibold text-[0.95rem]">Безплатно: официалното ръководство на DET на български</span><span class="block text-white/70 text-[0.82rem]">PDF · 21 страници · изтеглете веднага</span></span>
+          </a>
+        )}
       </div>
       <div class="bg-white rounded-xl p-6 md:p-8 shadow-lift">
         <img src="/det-gpn-member.svg" alt={t.badgeAlt} width="1848" height="881" class="w-full h-auto block" style="min-width: 220px;" loading="eager" />
