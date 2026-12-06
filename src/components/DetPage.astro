@@ -51,8 +51,9 @@ const t = bg ? {
   dlH3: 'Официални материали за изтегляне',
   dlBtn: 'Изтеглете PDF',
   dl: [
-    { h: 'Официално ръководство за кандидати 2026', p: 'Пълното ръководство на Duolingo: как работи DET, как да се подготвите, правилата в деня на изпита и как се оценява. 28 страници, на английски.', href: '/downloads/duolingo-english-test-official-guide-2026.pdf', size: 'PDF · 625 KB' },
+    { h: 'Официално ръководство за кандидати 2026 – на български', p: 'Пълното ръководство на Duolingo, преведено на български: как работи DET, как да се подготвите, правилата в деня на изпита, резултатите и как да ги изпратите. 21 страници.', href: '/downloads/duolingo-english-test-rakovodstvo-2026-bg.pdf', size: 'PDF · 805 KB' },
     { h: 'Изпитът стъпка по стъпка', p: 'Всички типове задачи по ред, с времето за всяка и колко от тях да очаквате. 2 страници, на английски.', href: '/downloads/duolingo-english-test-test-flow.pdf', size: 'PDF · 642 KB' },
+    { h: 'Official Guide for Test Takers 2026', p: 'Оригиналът на ръководството на английски език. 28 страници.', href: '/downloads/duolingo-english-test-official-guide-2026.pdf', size: 'PDF · 625 KB' },
   ],
   skills: [
     { k: 'Четене', v: det.questionTypes.reading.join(', ') },
@@ -414,7 +415,7 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
     </ul>
 
 
-    <!-- Duolingo's own PDFs from the partner pack, hosted unaltered in /public/downloads. -->
+    <!-- Duolingo's own PDFs from the partner pack, hosted unaltered in /public/downloads, plus our Bulgarian translation of the Official Guide (BG page only). -->
     <h3 id="downloads" class="text-[1.2rem] mb-2 mt-14" style="scroll-margin-top: 90px;">{t.dlH3}</h3>
     <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 18px;"></div>
     <ul class="grid md:grid-cols-2 gap-4 max-w-[900px]">
