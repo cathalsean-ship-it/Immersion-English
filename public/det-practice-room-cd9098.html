@@ -12,7 +12,7 @@
    IDEA: the real test's flow: one question per screen, a clock that never stops, no going back.
    PICTURE: the question screen itself, with its timer bar running across the top.
    COLOUR and TYPE: Immersion English kit: paper, Irish Green, Forest, one orange touch; Montserrat + Lato.
-   LAYOUT: one 760px column; header lockup, test card, footer with "Practice only. Not made by Duolingo." */
+   LAYOUT: one 760px column; header lockup, test card, footer saying it follows the official DET question guide but is not an official Duolingo test */
 :root{
   --bg:#FBF8F2;--surface:#FFFFFF;--ink:#14201A;--soft:#3D4A41;--muted:#6C746C;
   --green:#008037;--forest:#0A5C3A;--orange:#FF914D;--rule:rgba(20,32,26,.12);
@@ -115,6 +115,7 @@ input.gap[type=text]:focus-visible{outline:none;border-bottom-color:var(--orange
 .hints li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
 pre.copy{white-space:pre-wrap;font:15px/1.55 var(--body);background:var(--tint);padding:10px 12px;border:1px solid var(--rule);max-height:280px;overflow:auto;margin:0}
 .ft{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+.ft span:last-child{letter-spacing:.06em}
 @media (prefers-reduced-motion:reduce){.prog i{transition:none}}
 @media (max-width:600px){.top{padding:12px 14px 8px}.body{padding:16px 14px 18px}.sent{font-size:18px}}
 </style>
@@ -129,7 +130,7 @@ pre.copy{white-space:pre-wrap;font:15px/1.55 var(--body);background:var(--tint);
   <h1>DET Practice Room</h1>
   <div class="meta" id="meta">Reading and writing · adaptive practice test · about 45 minutes</div>
   <main id="app" class="stack" style="margin-top:18px" aria-live="polite"></main>
-  <div class="ft"><span>Immersion English · English. For Living.</span><span>Practice only. Not made by Duolingo.</span></div>
+  <div class="ft"><span>Immersion English · English. For Living.</span><span>Practice test built on the official DET question guide. Not an official Duolingo test.</span></div>
 </div>
 
 <script>
