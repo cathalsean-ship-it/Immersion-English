@@ -159,6 +159,10 @@ const META_PIXEL_ID = '4098945000240922';
         // second stream in the SAME GA4 property, so every hit was counted
         // twice. Removed 11 Nov 2026; do not add a second config line back.
         window.gtag('config', 'G-JCEKWZWT87');
+        // Google Ads account tag (AW-18615812790). Not a second GA4 stream, so
+        // it does not double-count. Conversions come from GA4 key events
+        // imported into Google Ads – do NOT add Ads event snippets as well.
+        window.gtag('config', 'AW-18615812790');
         // Google Ads tag (Google tag GTM-N9KKNW88, from the Google Ads account
         // set up Dec 2026). Shares the dataLayer/gtag above; consent-gated too.
         var ga = document.createElement('script');
