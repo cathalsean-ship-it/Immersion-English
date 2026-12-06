@@ -1,0 +1,666 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DET Practice Room · Immersion English</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: calm exam room, clear and grown-up, written as Lenny talking to his student.
+   IDEA: the real test's flow: one question per screen, a clock that never stops, no going back.
+   PICTURE: the question screen itself, with its timer bar running across the top.
+   COLOUR and TYPE: Immersion English kit: paper, Irish Green, Forest, one orange touch; Montserrat + Lato.
+   LAYOUT: one 760px column; header lockup, test card, footer with "Practice only. Not made by Duolingo." */
+:root{
+  --bg:#FBF8F2;--surface:#FFFFFF;--ink:#14201A;--soft:#3D4A41;--muted:#6C746C;
+  --green:#008037;--forest:#0A5C3A;--orange:#FF914D;--rule:rgba(20,32,26,.12);
+  --okbg:#E8F1EA;--ok:#00682C;--badbg:#FBEAE8;--bad:#B42318;--tint:#F1F5F0;--mark:#FFE3CF;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1712;--surface:#16211A;--ink:#E8EEE9;--soft:#C3CCC5;--muted:#93A096;
+  --green:#3DBB72;--forest:#9AD9B3;--orange:#FF9D5E;--rule:rgba(232,238,233,.14);
+  --okbg:#173525;--ok:#7FE0A6;--badbg:#3A1C1A;--bad:#FF9C92;--tint:#1B2A21;--mark:#5A3A1E;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1712;--surface:#16211A;--ink:#E8EEE9;--soft:#C3CCC5;--muted:#93A096;
+  --green:#3DBB72;--forest:#9AD9B3;--orange:#FF9D5E;--rule:rgba(232,238,233,.14);
+  --okbg:#173525;--ok:#7FE0A6;--badbg:#3A1C1A;--bad:#FF9C92;--tint:#1B2A21;--mark:#5A3A1E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px}
+.hd{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.hd svg{width:34px;height:34px;flex:none}
+.wm{font:700 15px var(--display);flex:1}
+.lab{font:600 12px var(--display);color:var(--green);text-transform:uppercase;letter-spacing:.18em}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px}
+h1{font:700 clamp(28px,5vw,38px)/1.1 var(--display);margin:18px 0 4px;text-wrap:balance}
+h2{font:700 21px/1.25 var(--display);margin:0;text-wrap:balance}
+.meta{font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+p{margin:0}
+.muted{color:var(--muted)}.note{font-size:15px;color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);padding:18px 18px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.end{justify-content:flex-end}
+button{font:600 16px var(--display);border:1px solid var(--green);background:var(--green);color:#fff;padding:11px 20px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--green)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--orange);outline-offset:2px}
+input[type=text],textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);padding:9px 11px;width:100%}
+select{width:auto;max-width:100%;padding:3px 6px}
+textarea{min-height:220px;resize:vertical;line-height:1.6}
+/* test screen */
+.test{background:var(--surface);border:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 18px 10px}
+.sub{font:600 14px var(--display);color:var(--muted)}
+.clock{font:700 22px var(--display);font-variant-numeric:tabular-nums;color:var(--forest)}
+.clock.low{color:var(--orange)}
+.bar{position:sticky;top:0;z-index:2;background:var(--surface)}
+body.testing h1,body.testing .meta{display:none}
+body.testing .hd{margin-bottom:16px}
+.prog{height:6px;background:var(--tint)}.prog i{display:block;height:100%;width:100%;background:var(--green);transition:width 1s linear}
+.clock.low~.prog i,.test.low .prog i{background:var(--orange)}
+.body{padding:20px 18px 22px;display:flex;flex-direction:column;gap:18px}
+.ask{font:700 19px/1.4 var(--display)}
+.bigword{font:700 clamp(34px,8vw,52px)/1.1 var(--display);text-align:center;padding:26px 0 8px;letter-spacing:.01em}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto;width:100%}
+.yn button{font-size:18px;padding:14px}
+.sent{font-size:20px;line-height:2}
+.passage{line-height:2.15}
+input.gap[type=text]{display:inline;width:auto;border:0;border-bottom:2px solid var(--green);background:var(--tint);padding:0 3px;margin-left:1px;line-height:1.3;font-size:inherit;letter-spacing:.06em}
+input.gap[type=text]:focus-visible{outline:none;border-bottom-color:var(--orange);background:var(--okbg)}
+.text{line-height:1.85;font-size:17px}
+.slot{display:inline;background:var(--tint);border-bottom:2px dashed var(--green);padding:1px 4px}
+.slot.empty{color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);padding:10px 12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--green);background:var(--okbg)}
+.opt input{margin-top:5px;accent-color:var(--green);flex:none}
+.hl{user-select:text;-webkit-user-select:text;cursor:text;line-height:1.85;border:1px solid var(--rule);padding:12px 14px;background:var(--bg)}
+.hl mark{background:var(--mark);color:inherit;padding:1px 0}
+.split{display:flex;flex-direction:column;gap:18px}
+@media (min-width:860px){.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}}
+.scene{width:100%;max-width:440px;aspect-ratio:4/3;border:1px solid var(--rule);display:block;margin:0 auto}
+.prep{border:1px solid var(--rule);background:var(--tint);padding:12px 14px;font-size:15px}
+/* home + results */
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.part{background:var(--surface);border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit;min-height:44px}
+.part:hover{border-color:var(--green)}
+.part b{font:700 15px var(--display)}.part span{font-size:14px;color:var(--muted)}
+.part .done{color:var(--ok);font:600 13px var(--display)}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px}
+.namefield{display:flex;flex-direction:column;gap:4px;max-width:360px}
+.namefield label{font:600 14px var(--display);color:var(--soft)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--orange);border-left-width:4px;padding:10px 12px;font-size:15px}
+.banner b{font-family:var(--display)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.tile{border:1px solid var(--rule);padding:10px 12px;background:var(--surface)}
+.tile .l{font:600 13px var(--display);color:var(--muted);min-height:2.6em}
+.tile .v{font:700 24px var(--display);font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border:1px solid var(--green);padding:14px 16px}
+.total .big{font:700 clamp(32px,7vw,44px)/1 var(--display);color:var(--forest);font-variant-numeric:tabular-nums}
+.fix{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.x{color:var(--bad);text-decoration:line-through}.f{background:var(--okbg);color:var(--ok);font-weight:700;padding:0 3px}
+.hints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hints li{padding-left:14px;position:relative;font-size:15px;line-height:1.45}
+.hints li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+pre.copy{white-space:pre-wrap;font:15px/1.55 var(--body);background:var(--tint);padding:10px 12px;border:1px solid var(--rule);max-height:280px;overflow:auto;margin:0}
+.ft{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media (max-width:600px){.top{padding:12px 14px 8px}.body{padding:16px 14px 18px}.sent{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <svg viewBox="0 0 2048 2048" role="img" aria-label="Immersion English"><rect width="2048" height="2048" fill="#008036"/><rect x="584" y="833" width="165" height="573" fill="#ffffff"/><circle cx="667.5" cy="667.5" r="105.5" fill="#ff914c"/><rect x="915" y="660" width="171" height="746" fill="#ffffff"/><rect x="915" y="660" width="563" height="138" fill="#ffffff"/><rect x="915" y="961" width="516" height="134" fill="#ffffff"/><rect x="915" y="1268" width="577" height="138" fill="#ffffff"/></svg>
+    <div class="wm">Immersion English</div>
+    <div class="lab">Test practice</div>
+  </div>
+  <h1>DET Practice Room</h1>
+  <div class="meta" id="meta">Reading and writing · adaptive practice test · about 45 minutes</div>
+  <main id="app" class="stack" style="margin-top:18px" aria-live="polite"></main>
+  <div class="ft"><span>Immersion English · English. For Living.</span><span>Practice only. Not made by Duolingo.</span></div>
+</div>
+
+<script>
+{
+/* ================= content (Practice Test A, all questions written for Immersion English) ================= */
+const T = {
+  select:{ secs:5, n:18, words:[ /* [word, real?, level 1-3] */
+    ["garden",1,1],["window",1,1],["travel",1,1],["kitchen",1,1],["gather",1,1],["wander",1,1],["plimber",0,1],["dorket",0,1],["glemp",0,1],["tranket",0,1],["brodle",0,1],["wustle",0,1],["happy",1,1],["river",1,1],["school",1,1],["flomp",0,1],["spunter",0,1],["grabbet",0,1],
+    ["reluctant",1,2],["vivid",1,2],["cautious",1,2],["inherit",1,2],["hollow",1,2],["scarce",1,2],["plindent",0,2],["flurmish",0,2],["quandle",0,2],["sprolent",0,2],["trembage",0,2],["mustary",0,2],
+    ["thorough",1,3],["meticulous",1,3],["ubiquitous",1,3],["tenacious",1,3],["conspicuous",1,3],["frugal",1,3],["corvaline",0,3],["dabbitude",0,3],["glomerish",0,3],["consprient",0,3],["meridious",0,3],["obstrance",0,3],
+    ["ephemeral",1,3],["pragmatic",1,3],["resilient",1,3],["vindulent",0,3],["crestial",0,3],["obfurate",0,3]] },
+  blanks:{ secs:20, n:8, items:[ /* [before, stem, missing, after, level] */
+    ["I usually drink a glass of ","wa","ter"," with my lunch.",1],
+    ["We waited at the bus ","st","op"," for twenty minutes.",1],
+    ["My sister is two years ","ol","der"," than me.",1],
+    ["Please close the ","win","dow",", because it's cold in here.",1],
+    ["She bought fresh bread at the ","bak","ery"," this morning.",1],
+    ["It's raining, so take your ","umb","rella"," with you.",1],
+    ["My brother plays ","foot","ball"," every weekend.",1],
+    ["The museum was so crowded that we could hardly see the ","paint","ings",".",2],
+    ["After the long flight, she felt completely ","exhau","sted",".",2],
+    ["Our teacher asked us to summarise the main ","argu","ments"," in the article.",2],
+    ["She is extremely ","reli","able",", so I always ask her to look after my keys.",2],
+    ["Most scientists agree that the climate is ","chan","ging"," faster than expected.",2],
+    ["He apologised for the ","misunder","standing"," and promised to call more often.",3],
+    ["The new library is easily ","acces","sible"," by bus and bicycle.",3],
+    ["Profits fell sharply because of strong ","compe","tition"," from abroad.",3],
+    ["The new rules had several unexpected ","conse","quences"," for small businesses.",3],
+    ["Her argument was persuasive, but it lacked supporting ","evid","ence",".",3],
+    ["The festival attracts a remarkably ","dive","rse"," audience.",3],
+    ["The government lowered taxes to ","stim","ulate"," economic growth.",3]
+  ]},
+  complete:{ secs:180, n:3, passages:[
+    {title:"The Value of Boredom", level:2, parts:["Most of us try to avoid boredom at all costs. When we have ",["noth","ing"]," to do, we ",["usu","ally"]," reach for our ",["pho","nes"]," within ",["sec","onds"],". However, ",["resea","rchers"]," now believe that short ",["peri","ods"]," of boredom can be ",["use","ful"],". When the mind is not ",["bu","sy"],", it starts to ",["wan","der"],", and this often ",["lea","ds"]," to new ideas. So next time you feel bored, try leaving your phone in your pocket for a few minutes."]},
+    {title:"The Lost Ticket", level:1, parts:["Maria was already late when she reached the station. She ",["sea","rched"]," her bag for her ",["tic","ket"],", but it was not ",["th","ere"],". Her ",["he","art"]," began to beat ",["fas","ter"],". Then an old man ",["tou","ched"]," her arm and held out a ",["sm","all"]," piece of paper. He had seen it ",["fa","ll"]," from her pocket on the ",["stai","rs"],". She thanked him and ran for the train just as the doors were closing."]},
+    {title:"Cities and Trees", level:3, parts:["Planting trees is one of the cheapest ways to make cities more pleasant to live in. Trees ",["pro","vide"]," shade in summer, which can ",["red","uce"]," street temperatures by several ",["deg","rees"],". They also ",["abs","orb"]," some of the pollution produced by ",["traf","fic"],". In ",["addi","tion"],", studies ",["sug","gest"]," that people who live near green ",["spa","ces"]," feel less ",["stre","ssed"]," and visit the doctor less ",["of","ten"],". For these reasons, many local councils are now planting thousands of new trees every year."]}
+,
+    {title:"A Morning at the Market", level:1, parts:["Every Saturday morning, my grandmother goes to the market in our town. She ",["al","ways"]," takes a big ",["bas","ket"]," and ",["wa","lks"]," there with her ",["fri","end"]," from next door. They buy ",["fre","sh"]," vegetables, eggs and some ",["fl","owers"]," for the kitchen table. After that, they ",["st","op"]," at a small café and drink a cup of ",["t","ea"]," together. She says it is the best part of her week."]},
+    {title:"Learning a Language Online", level:2, parts:["Millions of people now learn languages using apps on their phones. These apps are ",["pop","ular"]," because they are cheap and easy to use. Most of them ",["off","er"]," short lessons that take only a few ",["min","utes"],", so learners can ",["stu","dy"]," every day. However, many teachers believe that apps alone are not ",["eno","ugh"],". To speak a language well, learners also need real ",["conv","ersations"]," with other people, where they have to ",["list","en"]," carefully and respond ",["quic","kly"],". The best results usually come from combining both."]},
+    {title:"Working from Home", level:2, parts:["Since the early 2020s, many more people have started working from home for at least part of the week. For many, the ",["big","gest"]," benefit is not having to ",["trav","el"]," to an office every day. They save both ",["ti","me"]," and money, and they often feel less ",["tir","ed"],". However, working from home also has ",["disadv","antages"],". Some people find it hard to ",["conce","ntrate"]," when their family is nearby, while others miss ",["chat","ting"]," with colleagues. Many companies now ask staff to come into the ",["off","ice"]," two or three days a week. This mix of home and office work is often called hybrid working."]},
+    {title:"The Cost of Cheap Clothes", level:3, parts:["Over the past few decades, clothing has become dramatically cheaper in many countries. Retailers now release new ",["col","lections"]," every few weeks, ",["encou","raging"]," customers to buy more often. Critics argue that this model has serious ",["envir","onmental"]," costs, since huge ",["quan","tities"]," of textiles end up in landfill each year. Producing cotton also ",["req","uires"]," large amounts of water, and synthetic ",["fab","rics"]," release tiny plastic fibres when they are washed. In ",["resp","onse"],", some brands have introduced repair services and second-hand ",["ran","ges"],". Whether these efforts will change shopping habits remains an open question."]}
+  ]},
+  ireading:[
+    { kind:"Story", level:2, secs:420,
+      first:["On the morning of the final, Tomas woke before his ",{o:["alarm","clock","dream","breakfast","sunrise"],a:0},". He lay still for a moment, listening to the rain against the ",{o:["window","floor","radio","garden","door"],a:0}," and wondering whether the match would be ",{o:["cancelled","played","watched","finished","won"],a:0},". His stomach felt tight, as it always did before an important ",{o:["game","meal","lesson","journey","holiday"],a:0},". He had trained for months, but now that the day had ",{o:["arrived","ended","passed","gone","left"],a:0},", he was not sure he was ready."],
+      second:"By the time he reached the ground, the rain had stopped and the sun was breaking through the clouds. In the changing room, his coach spoke quietly to each player in turn. When it was Tomas's turn, she simply said, ‘Play the way you play in training.’ Those few words calmed him more than any long speech could have done. Ninety minutes later, his team had won two goals to one, and Tomas had scored the winner.",
+      missing:{o:["He got up, ate a quick breakfast and caught the early bus across town.","His sister had moved to another country the year before and rarely called.","The stadium had been built in the 1960s and could hold ten thousand people.","He decided to stay in bed and watch the match on television instead."],a:0},
+      highlight:[{q:"What did the coach tell Tomas?",a:"Play the way you play in training."},{q:"What was the final score?",a:"two goals to one"}],
+      idea:{o:["A nervous footballer gains confidence and scores the winning goal in a final.","A coach gives a long speech that inspires her team to win.","Bad weather causes a football final to be cancelled.","A young player misses an important match because he oversleeps."],a:0},
+      title:{o:["A Day of Rain","The Long Speech","Few Words, Big Difference","Missing the Bus"],a:2} },
+    { kind:"Story", level:2, secs:420,
+      first:["Anna had been planning the trip for ",{o:["weeks","doors","tickets","seats","rivers"],a:0},". She arrived at the station early, bought a coffee and found her ",{o:["platform","kitchen","garden","office","bedroom"],a:0},". When the train arrived, she ",{o:["climbed","swam","flew","fell","drove"],a:0}," aboard, put her bag on the rack and opened her book. It was only when the ",{o:["conductor","doctor","farmer","pilot","singer"],a:0}," asked for her ticket that she realised something was ",{o:["wrong","delicious","expensive","finished","asleep"],a:0},"."],
+      second:"At first, Anna felt like crying. She had an important meeting that afternoon, and now she was going in completely the wrong direction. The conductor suggested she get off at the next stop and catch a train back. Instead, Anna called her manager, explained what had happened and asked if the meeting could take place online. An hour later, she was sitting in a café by the sea, giving her presentation on her laptop.",
+      missing:{o:["He looked at it carefully, smiled kindly and told her she was on the train to the coast, not the city.","The coffee at the station was the best she had ever tasted.","She had always wanted to learn to play the piano.","Before that, she had never travelled by plane."],a:0},
+      highlight:[{q:"What did the conductor suggest Anna should do?",a:"get off at the next stop and catch a train back"},{q:"Where did Anna give her presentation?",a:"in a café by the sea"}],
+      idea:{o:["A woman catches the wrong train but finds a clever solution to her problem.","A woman misses her train and loses her job.","A conductor refuses to let a passenger travel without a ticket.","A woman goes on holiday to the coast with her manager."],a:0},
+      title:{o:["A Day at the Seaside","The Wrong Train","The Angry Conductor","Lost Luggage"],a:1} },
+    { kind:"Information", level:2, secs:480,
+      first:["For most of human history, people slept in a very different way from today. Historians have found ",{o:["evidence","opinion","weather","interest","danger"],a:0}," that, before electric light, many people in Europe slept in two separate ",{o:["periods","dreams","meals","houses","stories"],a:0}," each night. They went to bed soon after dark, woke for an hour or two around midnight, and then ",{o:["returned","refused","failed","forgot","stopped"],a:0}," to sleep until morning. During this quiet time, people would read, pray, ",{o:["chat","sail","shop","drive","swim"],a:0}," with family members or simply lie and think. Diaries and letters from the time ",{o:["mention","hide","forbid","question","ignore"],a:0}," this habit as something completely ",{o:["normal","strange","rare","dangerous","modern"],a:0},"."],
+      second:"As towns began to use street lighting and, later, electric lamps in homes, people started going to bed later. With less time for sleep, the two periods slowly joined into one. By the early twentieth century, the habit had almost completely disappeared, and few people even remembered it. Today, some sleep scientists think this history may help people who wake in the night. Instead of worrying, they suggest, it may be more helpful to accept that waking briefly is a natural part of human sleep.",
+      missing:{o:["This pattern began to change in the late seventeenth century.","Many animals, such as cats and owls, are most active at night.","Modern mattresses are much more comfortable than those of the past.","Because of this, people in the past were always tired during the day."],a:0},
+      highlight:[{q:"What did people do during the time they were awake at night?",a:"read, pray, chat with family members or simply lie and think"},{q:"What do some sleep scientists suggest people should accept?",a:"that waking briefly is a natural part of human sleep"}],
+      idea:{o:["Sleeping in two periods was once normal, and this may help people who wake at night today.","Electric light has helped people to sleep much better than in the past.","People in the past slept less because they worked at night.","Sleep scientists have found a cure for waking during the night."],a:0},
+      title:{o:["How Electric Light Was Invented","The Forgotten Second Sleep","Why Owls Stay Awake","Better Mattresses, Better Sleep"],a:1} }
+,
+    { kind:"Information", level:1, secs:480,
+      first:["Many families around the world keep pets at home. The most ",{o:["popular","expensive","dangerous","wild","quiet"],a:0}," pets are cats and dogs, but some people prefer fish, birds or rabbits. Pets need food, water and a safe place to ",{o:["sleep","swim","shop","drive","work"],a:0},". Dogs also need to go for a ",{o:["walk","meal","lesson","bath","flight"],a:0}," every day. Looking after a pet can teach children to be ",{o:["responsible","hungry","angry","lazy","tired"],a:0}," and kind."],
+      second:"Pets can also be good for adults. Studies suggest that stroking a cat or dog can help people feel calmer. Walking a dog is also a simple way to get regular exercise and meet neighbours. However, owning a pet is a big responsibility, and it can be expensive. Before getting one, families should think carefully about whether they have enough time and money.",
+      missing:{o:["They learn that another living thing depends on them every day.","Fish are the easiest pets because they never need any food.","Most rabbits live for more than fifty years.","Because of this, many cities have banned dogs from their parks."],a:0},
+      highlight:[{q:"What can stroking a cat or dog help people do?",a:"feel calmer"},{q:"What should families think about before getting a pet?",a:"whether they have enough time and money"}],
+      idea:{o:["Pets bring many benefits, but owning one is a big responsibility.","Dogs make better pets than cats.","Children should not be allowed to keep pets.","Pets are cheap and easy to look after."],a:0},
+      title:{o:["Pets: Good Company, Real Responsibility","How to Train Your Dog","The Most Expensive Pets in the World","Why Fish Are the Best Pets"],a:0} },
+    { kind:"Information", level:3, secs:480,
+      first:["In most modern supermarkets, shoppers face an ",{o:["overwhelming","insufficient","identical","occasional","invisible"],a:0}," range of options, from dozens of breakfast cereals to hundreds of varieties of shampoo. Conventional economic thinking holds that more choice is always ",{o:["beneficial","harmful","expensive","illegal","temporary"],a:0},", because it allows each person to find the product that best suits their ",{o:["preferences","neighbours","accidents","salaries","journeys"],a:0},". However, a growing body of psychological research has ",{o:["challenged","confirmed","purchased","memorised","advertised"],a:0}," this assumption. In one frequently ",{o:["cited","eaten","hidden","forgotten","bought"],a:0}," experiment, shoppers who were offered a small selection of jams were considerably more likely to make a purchase than those presented with a much larger ",{o:["selection","basket","discount","queue","receipt"],a:0},"."],
+      second:"Researchers have suggested several explanations. When faced with too many alternatives, people may find it mentally exhausting to compare them all, and so they postpone the decision altogether. Others worry that they will regret their choice if a better option existed. Nevertheless, later studies have produced mixed results, and some found little or no effect. The current view is that too much choice is most harmful when people lack clear preferences or when the options are difficult to compare.",
+      missing:{o:["This finding, often called the paradox of choice, suggested that abundance can sometimes discourage decisions rather than encourage them.","Jam is made by cooking fruit with sugar until it becomes thick.","As a result, supermarkets were required by law to reduce the number of products they sell.","Shampoo manufacturers responded by doubling the size of their bottles."],a:0},
+      highlight:[{q:"Why might people postpone a decision when there are too many options?",a:"may find it mentally exhausting to compare them all"},{q:"According to the current view, when is too much choice most harmful?",a:"when people lack clear preferences or when the options are difficult to compare"}],
+      idea:{o:["More choice can sometimes make decisions harder, although the evidence is mixed.","Supermarkets should sell fewer types of jam.","Economists have proved that more choice is always better.","Shoppers usually regret what they buy."],a:0},
+      title:{o:["When More Is Less","A Short History of Jam","How Supermarkets Set Their Prices","Why Shoppers Love Variety"],a:0} }
+  ],
+  photo:{ secs:60, scenes:[1,2,3] },
+  iwriting:{ prep:30, t1:300, t2:180,
+    q1:"Describe a time when you worked as part of a team. What was the goal, what did you do, and how did it go?",
+    q2:"Some people say that working alone gets better results than working in a team. Do you agree? Give reasons and examples." },
+  sample:{ prep:30, secs:300,
+    q:"Many schools now let students use phones in class to look things up. Do you think this helps or harms learning? Give reasons and examples from your own experience." }
+};
+const PARTS=[
+  {id:"select",name:"Read and Select",skill:"Reading",time:"18 words · 5 sec each"},
+  {id:"blanks",name:"Fill in the Blanks",skill:"Reading",time:"8 sentences · 20 sec each"},
+  {id:"complete",name:"Read and Complete",skill:"Reading",time:"3 paragraphs · 3 min each"},
+  {id:"ireading",name:"Interactive Reading",skill:"Reading",time:"2 texts · 7 or 8 min each"},
+  {id:"photo",name:"Write About the Photo",skill:"Writing",time:"3 photos · 1 min each"},
+  {id:"iwriting",name:"Interactive Writing",skill:"Writing",time:"30 sec plan · 5 min + 3 min"},
+  {id:"sample",name:"Writing Sample",skill:"Writing",time:"30 sec plan · 5 min"}
+];
+
+/* ================= helpers ================= */
+const app=document.getElementById("app");
+const el=h=>{const t=document.createElement("template");t.innerHTML=h.trim();return t.content.firstElementChild;};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const mix=x=>{const k=shuffle(x.o.map((_,i)=>i));return {o:k.map(i=>x.o[i]),a:k.indexOf(x.a)};};
+const LV=["","Easy","Medium","Hard"];
+const avgLv=a=>LV[Math.round(a.reduce((x,y)=>x+y,0)/a.length)]||"";
+/* pick an unused item at level lv, or the nearest level if that level has run out */
+function pick(pool,lvOf,lv,used){for(const d of [0,-1,1,-2,2]){const c=pool.map((x,i)=>i).filter(i=>!used.has(i)&&lvOf(pool[i])===lv+d);if(c.length){const k=c[Math.floor(Math.random()*c.length)];used.add(k);return k;}}return -1;}
+const step=(lv,ok)=>ok?Math.min(3,lv+1):Math.max(1,lv-1);
+const SCENE_NAMES={1:"student at the window",2:"café",3:"park"};
+const results={}; let queue=[], copied=false, timerId=null, name="";
+try{name=localStorage.getItem("det-name")||"";}catch(e){}
+const saveName=v=>{name=v.trim();try{localStorage.setItem("det-name",name);}catch(e){}};
+app.addEventListener("paste",e=>{if(e.target.matches&&e.target.matches("input,textarea")&&!/^nm-/.test(e.target.id||""))e.preventDefault();},true);
+app.addEventListener("drop",e=>{if(e.target.matches&&e.target.matches("input,textarea")&&!/^nm-/.test(e.target.id||""))e.preventDefault();},true);
+const testing=on=>document.body.classList.toggle("testing",on);
+const stop=()=>{if(timerId){clearInterval(timerId);timerId=null;}};
+function nameField(id){const f=el(`<div class="namefield"><label for="${id}">Your name</label><input type="text" id="${id}" autocomplete="name" placeholder="So I know whose results these are"></div>`);
+  const i=f.querySelector("input");i.value=name;i.addEventListener("input",()=>saveName(i.value));return f;}
+function banner(){if(!Object.keys(results).length||copied)return null;
+  return el(`<div class="banner" role="note"><span class="dot" style="margin-top:8px;flex:none"></span><span><b>Don't close this page</b> until you've sent me your results. They are not saved anywhere else.</span></div>`);}
+/* one test screen: part label, counter, clock, time bar, body */
+function screen(id,sub){
+  testing(true);stop();app.innerHTML="";const p=PARTS.find(x=>x.id===id);
+  const s=el(`<section class="test"><div class="bar"><div class="top"><div><div class="lab"><span class="dot"></span>${p.skill} · ${p.name}</div><div class="sub"></div></div><div class="clock" aria-label="Time left"></div></div><div class="prog"><i></i></div></div><div class="body"></div></section>`);
+  s.querySelector(".sub").textContent=sub||"";app.append(s);
+  return {s,sub:s.querySelector(".sub"),clock:s.querySelector(".clock"),bar:s.querySelector(".prog i"),body:s.querySelector(".body")};
+}
+function clock(S,secs,onEnd){
+  stop();let left=secs;
+  const draw=()=>{S.clock.textContent=Math.floor(left/60)+":"+String(left%60).padStart(2,"0");S.bar.style.width=(left/secs*100)+"%";
+    const low=left<=Math.min(10,Math.ceil(secs*.2));S.clock.classList.toggle("low",low);S.s.classList.toggle("low",low);};
+  S.bar.style.transition="none";draw();void S.bar.offsetWidth;S.bar.style.transition="";
+  timerId=setInterval(()=>{left--;draw();if(left<=0){stop();onEnd();}},1000);
+}
+const btn=(label,cls)=>el(`<div class="row end"><button type="button" class="${cls||""}">${label}</button></div>`);
+const choice=(nm,opts)=>el(`<div class="opts" role="radiogroup">${opts.map((o,k)=>`<label class="opt"><input type="radio" name="${nm}" value="${k}"><span>${esc(o)}</span></label>`).join("")}</div>`);
+const picked=(root,nm)=>{const v=root.querySelector(`input[name="${nm}"]:checked`);return v?+v.value:-1;};
+const area=id=>el(`<textarea id="${id}" aria-label="Your answer" spellcheck="false" autocomplete="off" autocapitalize="sentences"></textarea>`);
+
+/* ================= flow ================= */
+function run(id){({select:runSelect,blanks:runBlanks,complete:runComplete,ireading:runIR,photo:runPhoto,iwriting:runIW,sample:runSample})[id]();}
+function next(){const id=queue.shift();id?intro(id):showResults();}
+function finish(id,r){stop();results[id]=r;copied=false;queue.length?next():(Object.keys(results).length===PARTS.length?showResults():partDone(id));}
+/* short instruction screen before each part, like the real test */
+const HOW={
+  select:"You will see one word at a time. Choose Yes if it is a real English word and No if it is not. You have 5 seconds for each word. If you don't answer, it counts as wrong.",
+  blanks:"You will see a sentence with an unfinished word. Type the end of the word. Each dot is one letter. Spelling must be correct. You have 20 seconds for each sentence.",
+  complete:"Read the paragraph and type the missing letters to finish each word. Spelling must be correct. You have 3 minutes for each paragraph.",
+  ireading:"You will read two texts. For each text there are six questions, shown one at a time, and one clock for all six. You can't go back to a question.",
+  photo:"Write a description of each photo. Use full sentences and give as much detail as you can. You have 1 minute for each photo.",
+  iwriting:"You have 30 seconds to read the question and plan, then 5 minutes to write. After that, you will get a follow-up question and 3 minutes to answer it.",
+  sample:"You have 30 seconds to read the question and plan, then 5 minutes to write. Leave time at the end to check your spelling and grammar."
+};
+function intro(id){
+  testing(true);stop();app.innerHTML="";const p=PARTS.find(x=>x.id===id);
+  const c=el(`<div class="card stack"><div class="lab"><span class="dot"></span>${p.skill} · ${p.name}</div><h2>${p.name}</h2><p>${HOW[id]}</p><p class="note">${p.time}</p></div>`);
+  const b=btn("Start");b.querySelector("button").onclick=()=>run(id);c.append(b);
+  const bn=banner();if(bn)app.append(bn);app.append(c);c.querySelector("button").focus();
+}
+
+/* Read and Select: one word at a time, 5 seconds */
+function runSelect(){
+  const W=T.select.words,N=T.select.n,used=new Set();let i=0,ok=0,lv=2;const fixes=[],pts=[],lvs=[];
+  const next=()=>{
+    if(i>=N){finish("select",{score:ok,max:N,label:`${ok}/${N} · ${avgLv(lvs)}`,fixes,pts,lvs});return;}
+    const S=screen("select",`Word ${i+1} of ${N}`);const [w,real,d]=W[pick(W,x=>x[2],lv,used)];
+    S.body.append(el(`<p class="ask" style="text-align:center">Is this a real English word?</p>`));
+    const big=el(`<div class="bigword"></div>`);big.textContent=w;S.body.append(big);
+    const yn=el(`<div class="yn"><button type="button" class="ghost" data-v="0">No</button><button type="button" data-v="1">Yes</button></div>`);S.body.append(yn);
+    let done=false;
+    const go=v=>{if(done)return;done=true;stop();const c=v===real;
+      if(c)ok++;else fixes.push(real?`<span class="f">${esc(w)}</span> is a real word`:`<span class="x">${esc(w)}</span> is not a real word`);
+      pts.push(d-.5+(c?1:0));lvs.push(d);lv=step(lv,c);i++;next();};
+    yn.querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.v));
+    clock(S,T.select.secs,()=>go(-1));
+  };next();
+}
+
+/* Fill in the Blanks: 20 seconds each */
+function runBlanks(){
+  const I=T.blanks.items,N=T.blanks.n,used=new Set();let i=0,ok=0,lv=2;const fixes=[],pts=[],lvs=[];
+  const next=()=>{
+    if(i>=N){finish("blanks",{score:ok,max:N,label:`${ok}/${N} · ${avgLv(lvs)}`,fixes,pts,lvs});return;}
+    const [pre,stem,rest,post,d]=I[pick(I,x=>x[4],lv,used)];const S=screen("blanks",`Sentence ${i+1} of ${N}`);
+    S.body.append(el(`<p class="ask">Type the missing letters to complete the sentence.</p>`));
+    const p=el(`<p class="sent"></p>`);p.append(pre);const b=document.createElement("b");b.textContent=stem;p.append(b);
+    const inp=el(`<input class="gap" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="End of the word ${esc(stem)}" maxlength="${rest.length}" placeholder="${"·".repeat(rest.length)}" style="width:${rest.length+2}ch">`);
+    p.append(inp);p.append(post);S.body.append(p);
+    const nb=btn("Continue");S.body.append(nb);let done=false;
+    const go=()=>{if(done)return;done=true;stop();const t=inp.value.trim().toLowerCase(),c=t===rest;
+      if(c)ok++;else fixes.push(`<span class="x">${esc(stem+(t||"…"))}</span> <span class="f">${esc(stem+rest)}</span>`);
+      pts.push(d-.5+(c?1:0));lvs.push(d);lv=step(lv,c);i++;next();};
+    nb.querySelector("button").onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});inp.focus();
+    clock(S,T.blanks.secs,go);
+  };next();
+}
+
+/* Read and Complete: 3 minutes per paragraph */
+function runComplete(){
+  const P=T.complete.passages,N=T.complete.n,used=new Set();let i=0,ok=0,max=0,lv=2;const fixes=[],pts=[],lvs=[];
+  const next=()=>{
+    if(i>=N){finish("complete",{score:ok,max,label:`${ok}/${max} · ${lvs.map(x=>LV[x]).join(", ")}`,fixes,pts,lvs});return;}
+    const R=P[pick(P,x=>x.level,lv,used)],d=R.level;const S=screen("complete",`Paragraph ${i+1} of ${N}`);
+    S.body.append(el(`<p class="ask">Type the missing letters to complete the text below.</p>`));
+    const h=el(`<h2></h2>`);h.textContent=R.title;S.body.append(h);
+    const p=el(`<p class="passage"></p>`);const gaps=[];
+    R.parts.forEach(part=>{if(typeof part==="string"){p.append(part);return;}
+      const [stem,rest]=part;const b=document.createElement("b");b.textContent=stem;p.append(b);
+      const inp=el(`<input class="gap" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Missing letters for ${esc(stem)}" maxlength="${rest.length}" placeholder="${"·".repeat(rest.length)}" style="width:${rest.length+2}ch">`);
+      gaps.push([inp,stem,rest]);p.append(inp);});
+    S.body.append(p);const nb=btn("Continue");S.body.append(nb);let done=false;
+    const go=()=>{if(done)return;done=true;stop();let here=0;
+      gaps.forEach(([inp,stem,rest])=>{max++;const t=inp.value.trim().toLowerCase(),c=t===rest;if(c){ok++;here++;}else fixes.push(`<span class="x">${esc(stem+(t||"…"))}</span> <span class="f">${esc(stem+rest)}</span>`);pts.push(d-.5+(c?1:0));});
+      lvs.push(d);const f=here/gaps.length;lv=f>=.8?Math.min(3,d+1):f<.5?Math.max(1,d-1):d;i++;next();};
+    nb.querySelector("button").onclick=go;gaps[0][0].focus();
+    clock(S,T.complete.secs,go);
+  };next();
+}
+
+/* Interactive Reading: two texts, six questions each, one clock per text */
+const plain=parts=>parts.map(x=>typeof x==="string"?x:x.o[x.a]).join("");
+function runIR(){
+  let set=0,score=0,max=0,sScore=0,sMax=0;const fixes=[],pts=[],lvs=[];
+  const prep=R=>({...R,first:R.first.map(x=>typeof x==="string"?x:mix(x)),missing:mix(R.missing),highlight:shuffle(R.highlight),idea:mix(R.idea),title:mix(R.title)});
+  const stories=T.ireading.filter(x=>x.kind==="Story"),infos=T.ireading.filter(x=>x.kind==="Information");
+  const doSet=()=>{
+    if(set>=2){const sc=Math.round(score*10)/10;finish("ireading",{score:sc,max,label:`${sc}/${max} · ${lvs.map(x=>LV[x]).join(", ")}`,fixes,pts,lvs});return;}
+    let R;if(set===0)R=prep(stories[Math.floor(Math.random()*stories.length)]);
+    else{const f=sMax?sScore/sMax:0,want=f>=.8?3:f>=.5?2:1;R=prep(infos[pick(infos,x=>x.level,want,new Set())]);}
+    sScore=0;sMax=0;lvs.push(R.level);
+    const credit=c=>{max++;score+=c;sMax++;sScore+=c;pts.push(R.level-.5+c);};
+    const firstText=plain(R.first),full=firstText+" "+R.missing.o[R.missing.a]+" "+R.second;
+    const S=screen("ireading","");let q=0,ended=false;const tag=`Text ${set+1} (${R.kind})`;
+    const steps=[
+      ()=>{ /* Complete the Sentences */
+        S.body.append(el(`<p class="ask">Select the best option for each missing word.</p>`));
+        const p=el(`<p class="text"></p>`);const sels=[];
+        R.first.forEach(x=>{if(typeof x==="string"){p.append(x);return;}
+          const s=el(`<select aria-label="Choose a word"><option value="">select</option>${x.o.map((o,k)=>`<option value="${k}">${esc(o)}</option>`).join("")}</select>`);sels.push([s,x]);p.append(s);});
+        S.body.append(p);
+        return ()=>sels.forEach(([s,x])=>{const c=(s.value!==""&&+s.value===x.a)?1:0;credit(c);if(!c)fixes.push(`${tag}, missing word: <span class="x">${s.value===""?"no answer":esc(x.o[+s.value])}</span> <span class="f">${esc(x.o[x.a])}</span>`);});
+      },
+      ()=>{ /* Complete the Passage */
+        S.body.append(el(`<p class="ask">Select the best sentence to fill in the gap in the passage.</p>`));
+        const sp=el(`<div class="split"></div>`),p=el(`<p class="text"></p>`);p.append(firstText+" ");
+        const slot=el(`<span class="slot empty">________</span>`);p.append(slot);p.append(" "+R.second);
+        const ch=choice("cp",R.missing.o);
+        ch.addEventListener("change",()=>{const k=picked(ch,"cp");slot.textContent=R.missing.o[k];slot.classList.remove("empty");});
+        sp.append(p);sp.append(ch);S.body.append(sp);
+        return ()=>{const c=picked(ch,"cp")===R.missing.a?1:0;credit(c);if(!c)fixes.push(`${tag}, missing sentence: <span class="f">${esc(R.missing.o[R.missing.a])}</span>`);};
+      },
+      ...R.highlight.map(h=>()=>{ /* Highlight the Answer */
+        S.body.append(el(`<p class="ask">Click and drag to highlight the answer to the question.</p>`));
+        const qq=el(`<p style="font-weight:700"></p>`);qq.textContent=h.q;S.body.append(qq);
+        const box=el(`<div class="hl" aria-label="Passage. Select text to highlight it."></div>`);box.textContent=full;S.body.append(box);
+        const row=el(`<div class="row"><button type="button" class="ghost">Clear highlight</button><span class="note">No highlight yet</span></div>`);S.body.append(row);
+        let sel=null;
+        const offset=(node,off)=>{const r=document.createRange();r.selectNodeContents(box);r.setEnd(node,off);return r.toString().length;};
+        const paint=()=>{box.innerHTML="";if(!sel){box.textContent=full;row.querySelector(".note").textContent="No highlight yet";return;}
+          box.append(full.slice(0,sel[0]));const m=document.createElement("mark");m.textContent=full.slice(sel[0],sel[1]);box.append(m);box.append(full.slice(sel[1]));
+          row.querySelector(".note").textContent="Highlighted. Drag again to change it.";};
+        const grab=()=>{const g=getSelection();if(!g.rangeCount||g.isCollapsed)return;const r=g.getRangeAt(0);
+          if(!box.contains(r.startContainer)||!box.contains(r.endContainer))return;
+          let a=offset(r.startContainer,r.startOffset),b=offset(r.endContainer,r.endOffset);
+          while(a<b&&/\s/.test(full[a]))a++;while(b>a&&/\s/.test(full[b-1]))b--;if(b>a){sel=[a,b];g.removeAllRanges();paint();}};
+        box.addEventListener("mouseup",grab);box.addEventListener("touchend",()=>setTimeout(grab,30));box.addEventListener("keyup",grab);
+        row.querySelector("button").onclick=()=>{sel=null;paint();};
+        return ()=>{const a0=full.indexOf(h.a),a1=a0+h.a.length;let c=0;
+          if(sel){const ov=Math.max(0,Math.min(sel[1],a1)-Math.max(sel[0],a0)),un=Math.max(sel[1],a1)-Math.min(sel[0],a0);c=ov/un;if(c>=.9)c=1;}
+          credit(c);if(c<1)fixes.push(`${tag}, ${esc(h.q)} ${sel?`You highlighted <span class="x">${esc(full.slice(sel[0],sel[1]))}</span>`:"No highlight."} <span class="f">${esc(h.a)}</span>`);};
+      }),
+      ()=>{ /* Identify the Idea */
+        S.body.append(el(`<p class="ask">Select the idea that is expressed in the passage.</p>`));
+        const sp=el(`<div class="split"></div>`),p=el(`<p class="text"></p>`);p.textContent=full;const ch=choice("id",R.idea.o);sp.append(p);sp.append(ch);S.body.append(sp);
+        return ()=>{const c=picked(ch,"id")===R.idea.a?1:0;credit(c);if(!c)fixes.push(`${tag}, main idea: <span class="f">${esc(R.idea.o[R.idea.a])}</span>`);};
+      },
+      ()=>{ /* Title the Passage */
+        S.body.append(el(`<p class="ask">Select the best title for the passage.</p>`));
+        const sp=el(`<div class="split"></div>`),p=el(`<p class="text"></p>`);p.textContent=full;const ch=choice("ti",R.title.o);sp.append(p);sp.append(ch);S.body.append(sp);
+        return ()=>{const c=picked(ch,"ti")===R.title.a?1:0;credit(c);if(!c)fixes.push(`${tag}, title: <span class="f">${esc(R.title.o[R.title.a])}</span>`);};
+      }
+    ];
+    let mark=null;
+    const show=()=>{S.body.innerHTML="";S.sub.textContent=`${tag} · Question ${q+1} of ${steps.length}`;mark=steps[q]();
+      const nb=btn(q===steps.length-1?"Finish text":"Continue");S.body.append(nb);nb.querySelector("button").onclick=()=>{mark();q++;q<steps.length?show():endSet(false);};};
+    const endSet=timeUp=>{if(ended)return;ended=true;stop();
+      if(timeUp){mark();for(let k=q+1;k<steps.length;k++){credit(0);fixes.push(`${tag}: time ran out before question ${k+1}.`);}}
+      set++;doSet();};
+    show();clock(S,R.secs,()=>endSet(true));
+  };doSet();
+}
+
+/* Write About the Photo: three photos, one minute each */
+function runPhoto(){
+  const sc=shuffle(T.photo.scenes);let i=0;const texts=[];
+  const step=()=>{
+    if(i>=sc.length){const n=texts.map(words);finish("photo",{label:`${n.join(" / ")} words`,texts:texts.map((t,k)=>`Photo ${k+1} (${SCENE_NAMES[sc[k]]}): ${t||"(nothing written)"}`),words:n});return;}
+    const S=screen("photo",`Photo ${i+1} of ${sc.length}`);
+    S.body.append(el(`<p class="ask">Write a description of the image below for 1 minute.</p>`));
+    S.body.append(el(SCENES[sc[i]]));const ta=area("ph"+i);ta.style.minHeight="130px";S.body.append(ta);
+    const nb=btn("Continue");S.body.append(nb);let done=false;
+    const go=()=>{if(done)return;done=true;stop();texts.push(ta.value.trim());i++;step();};
+    nb.querySelector("button").onclick=go;ta.focus();clock(S,T.photo.secs,go);
+  };step();
+}
+
+/* writing with a 30-second planning screen */
+function writeTask(id,sub,question,prep,secs,onDone){
+  const S=screen(id,sub);
+  const q=el(`<p class="ask"></p>`);q.textContent=question;S.body.append(q);
+  const holder=el(`<div class="stack"></div>`);S.body.append(holder);
+  const write=()=>{stop();holder.innerHTML="";const ta=area(id+"-"+sub.length);holder.append(ta);
+    const nb=btn("Continue");holder.append(nb);let done=false;
+    const go=()=>{if(done)return;done=true;stop();onDone(ta.value.trim());};
+    nb.querySelector("button").onclick=go;ta.focus();clock(S,secs,go);};
+  if(prep){holder.append(el(`<div class="prep">Read the question and plan your answer. Writing starts when the clock runs out, or press Start writing.</div>`));
+    const sb=btn("Start writing");holder.append(sb);sb.querySelector("button").onclick=write;clock(S,prep,write);}
+  else write();
+}
+function runIW(){
+  const W=T.iwriting;
+  writeTask("iwriting","Part 1 of 2",W.q1,W.prep,W.t1,a=>writeTask("iwriting","Part 2 of 2 · follow-up",W.q2,0,W.t2,b=>{
+    const n=[words(a),words(b)];finish("iwriting",{label:`${n[0]} + ${n[1]} words`,texts:[`Part 1: ${W.q1}\n${a||"(nothing written)"}`,`Part 2: ${W.q2}\n${b||"(nothing written)"}`],words:n});}));
+}
+function runSample(){
+  writeTask("sample","1 question",T.sample.q,T.sample.prep,T.sample.secs,a=>finish("sample",{label:`${words(a)} words`,texts:[`${T.sample.q}\n${a||"(nothing written)"}`],words:[words(a)]}));
+}
+
+/* ================= quick writing checks (shown after the test, not during it) ================= */
+function checks(txt){
+  const out=[],seen=new Set(),add=m=>{if(!seen.has(m)){seen.add(m);out.push(m);}};
+  const cut=s=>{const w=s.trim().split(/\s+/);return w.length>7?w.slice(0,7).join(" ")+"…":s.trim();};
+  const each=(re,fn)=>{for(const m of txt.matchAll(re))fn(m);};
+  each(/\bthere\s+(parents|kids|children|friends|family|families|teachers?|grades?|own|houses?|phones?|future|homes?|lives|life|school|work|team|money|time|country|city|cars?|rooms?|jobs?|ideas?|goals?|opinions?)\b/gi,m=>add(`"${esc(m[0])}": use <b>their</b> (it belongs to them).`));
+  each(/\btheir\s+(is|are|was|were)\b/gi,m=>add(`"${esc(m[0])}": use <b>there</b> ${m[1]}.`));
+  each(/\b(more|less|better|worse|bigger|smaller|faster|slower|cheaper|easier|harder|older|younger|higher|lower|longer|shorter|greater|safer|happier)\s+then\b/gi,m=>add(`"${esc(m[0])}": use <b>than</b> to compare.`));
+  each(/\bits\s+(a|an|the|very|so|not|too|really|been|going|important|good|bad|easy|hard|true|possible|difficult)\b/gi,m=>add(`"${esc(m[0])}": use <b>it's</b> (it is).`));
+  each(/\ba\s+(?!uni|use|usu|one|euro)([aeiou]\w*)/gi,m=>add(`"${esc(m[0])}": use <b>an</b> before a vowel sound.`));
+  if(/(?:^|\s)i(?=[\s,.!?']|$)/.test(txt))add(`"i": always write <b>I</b> as a capital.`);
+  txt.split(/(?<=[.!?])\s+/).filter(x=>x.trim()).forEach(x=>{const n=words(x),c=(x.match(/,/g)||[]).length;
+    if(/^[a-z]/.test(x.trim()))add(`"${esc(cut(x))}": start a sentence with a capital letter.`);
+    if(n>30&&c>=2)add(`"${esc(cut(x))}": a very long sentence. Split it with full stops.`);
+    else if(n>=20&&c===0)add(`"${esc(cut(x))}": a long sentence with no commas. Add commas or full stops.`);});
+  return out;
+}
+
+/* ================= home, part done, results ================= */
+function home(){
+  testing(false);stop();queue=[];app.innerHTML="";
+  const c=el(`<div class="card stack">
+    <p>This practice test runs like the reading and writing parts of the Duolingo English Test: the same tasks, in the same order, with the same time limits. The questions are new ones I wrote for you. Like the real test, the reading questions get harder when you answer well and easier when you don't, so don't worry if they feel difficult.</p>
+    <ul class="rules"><li>One question at a time. You can't go back.</li><li>The clock keeps running. When time runs out, the test moves on.</li><li>No spell check, no notes, no translator, and pasting is turned off.</li><li>Work somewhere quiet, on a computer if you can.</li></ul>
+    <div id="nf"></div>
+    <div class="row"><button type="button" id="all">Start the full test</button><span class="muted">or practise one part below</span></div></div>`);
+  c.querySelector("#nf").replaceWith(nameField("nm-home"));
+  c.querySelector("#all").onclick=()=>{for(const k in results)delete results[k];queue=PARTS.map(p=>p.id);next();};
+  const bn=banner();if(bn)app.append(bn);app.append(c);
+  const g=el(`<div class="parts"></div>`);
+  PARTS.forEach(p=>{const b=el(`<button type="button" class="part"><b>${p.name}</b><span>${p.skill} · ${p.time}</span>${results[p.id]?`<span class="done">Done · ${esc(results[p.id].label)}</span>`:""}</button>`);
+    b.onclick=()=>{queue=[];intro(p.id);};g.append(b);});
+  app.append(g);
+  if(Object.keys(results).length){const r=btn("See my results","ghost");r.classList.remove("end");r.querySelector("button").onclick=showResults;app.append(r);}
+}
+function partDone(id){
+  testing(false);app.innerHTML="";const r=results[id],p=PARTS.find(x=>x.id===id);
+  const c=el(`<div class="card stack"><div class="lab"><span class="dot"></span>${p.name}</div><h2>Done: ${esc(r.label)}</h2>${detail(r)}<div class="row"><button type="button" id="b">Back to all parts</button><button type="button" class="ghost" id="rs">See my results</button></div></div>`);
+  c.querySelector("#b").onclick=home;c.querySelector("#rs").onclick=showResults;
+  const bn=banner();if(bn)app.append(bn);app.append(c);
+}
+function detail(r){
+  if(r.texts){const ch=[...new Set(r.texts.flatMap(t=>checks(t.split("\n").slice(-1)[0])))];
+    return `${ch.length?`<p style="font-weight:700">Quick checks</p><ul class="hints">${ch.map(h=>`<li>${h}</li>`).join("")}</ul>`:`<p class="note">Quick checks: nothing found. I'll still read it carefully.</p>`}<pre class="copy">${esc(r.texts.join("\n\n"))}</pre><p class="note">I'll mark your writing myself.</p>`;}
+  if(!r.fixes.length)return `<p class="note">No mistakes. Well done.</p>`;
+  return `<div class="fix">${r.fixes.map(f=>`<div>${f}</div>`).join("")}</div>`;
+}
+function readingTotal(){let s=0,m=0;["select","blanks","complete","ireading"].forEach(id=>{const r=results[id];if(r){s+=r.score;m+=r.max;}});return m?{s:Math.round(s*10)/10,m,pct:Math.round(s/m*100)}:null;}
+/* practice score: reading and writing only. Reading weights each answer by its level (easy 1, medium 2, hard 3) and is calibrated so that
+   real students' DET Reading scores line up.
+   Writing is estimated from length against typical targets and the quick checks; Lenny still marks it. */
+const answerOf=t=>t.includes("\n")?t.slice(t.indexOf("\n")+1):t.replace(/^Photo \d+ \([^)]*\):\s*/,"");
+const r5=v=>Math.max(10,Math.min(160,Math.round(v/5)*5));
+function practiceScore(){
+  const rt=readingTotal();let R=null,W=null;
+  const all=ids=>ids.every(id=>results[id]);
+  if(rt&&all(["select","blanks","complete","ireading"])){const p=["select","blanks","complete","ireading"].flatMap(id=>results[id].pts||[]);const a=p.reduce((x,y)=>x+y,0)/p.length;R=r5(105+45.5*(a-2.6));}
+  const tgt={photo:[30,30,30],iwriting:[100,60],sample:[120]},ratios=[];let n=0,errs=0;
+  ["photo","iwriting","sample"].forEach(id=>{const r=results[id];if(!r)return;
+    r.words.forEach((w,k)=>ratios.push(Math.min(1.5,w/tgt[id][k])));n+=r.words.reduce((a,b)=>a+b,0);
+    r.texts.forEach(t=>{const a=answerOf(t);errs+=checks(a).length+(a.match(/[a-z][.!?][A-Z]/g)||[]).length;});});
+  if(all(["photo","iwriting","sample"])){const L=ratios.reduce((a,b)=>a+b,0)/ratios.length,E=n?errs/n*100:10;W=r5(85+35*L-4*E);}
+  const overall=(R!==null&&W!==null)?Math.min(160,Math.ceil((R+W)/2/5)*5):null;
+  return {R,W,overall,rt};
+}
+function resultsText(){
+  const rt=readingTotal();let t=`DET Practice Room · adaptive practice test (reading and writing)\nStudent: ${name||"(no name given)"}\n`;
+  const ps=practiceScore();
+  if(ps.overall!==null)t+=`Practice score (reading and writing only, an estimate): ${ps.overall}\n`;
+  if(ps.R!==null||ps.W!==null)t+=`Reading ${ps.R??"n/a"} · Writing ${ps.W??"n/a"}\n`;
+  if(rt)t+=`Reading: ${rt.s}/${rt.m} correct (${rt.pct}%)\n`;
+  PARTS.forEach(p=>{const r=results[p.id];if(!r)return;t+=`\n${p.name}: ${r.label}`;
+    if(r.texts){const ch=[...new Set(r.texts.flatMap(x=>checks(x.split("\n").slice(-1)[0])))];if(ch.length)t+="\n  Quick checks: "+ch.map(h=>h.replace(/<[^>]+>/g,"")).join(" | ");t+="\n"+r.texts.join("\n\n");}
+    else if(r.fixes.length)t+="\n  Mistakes: "+r.fixes.map(f=>f.replace(/<[^>]+>/g,"").replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&amp;/g,"&")).join(" | ");
+    t+="\n";});
+  return t;
+}
+function scoreBox(){
+  const ps=practiceScore();if(ps.R===null&&ps.W===null&&!ps.rt)return "";
+  const tile=(l,v)=>`<div class="tile"><div class="l" style="min-height:0">${l}</div><div class="v">${v===null?"Not done yet":v}</div></div>`;
+  return `<div class="total" style="flex-direction:column;flex-wrap:nowrap;align-items:stretch;gap:12px">
+    <div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap">${ps.overall!==null?`<span class="big">${ps.overall}</span><span>Practice score, reading and writing</span>`:`<span style="font-weight:700">Do every part of the test to see your practice score.</span>`}</div>
+    <div class="res">${tile("Reading",ps.R)}${tile("Writing",ps.W)}${ps.rt?tile("Reading correct",ps.rt.pct+"%"):""}</div>
+    <p class="note" style="margin:0">On the Duolingo 10 to 160 scale, from reading and writing only. Your writing score is a rough estimate from length and the quick checks; I'll mark it properly myself. This is practice, not an official Duolingo score.</p></div>`;
+}
+function showResults(){
+  testing(false);stop();app.innerHTML="";const rt=readingTotal();
+  const top=el(`<div class="card stack"><div class="lab"><span class="dot"></span>Your results</div><h2>Send these to me</h2>
+    ${scoreBox()}
+    <p class="note">Your writing answers are included, so I can mark them.</p>
+    <div id="nf2"></div><p class="note" id="nmerr" hidden style="color:var(--bad)">Add your name first, so I know these are yours.</p>
+    <div class="row"><button type="button" id="send">Send my results</button><button type="button" class="ghost" id="hm">Back to all parts</button></div>
+    <p class="note" id="sendmsg" role="status" hidden></p>
+    <div id="fb" class="stack" hidden><div class="row"><button type="button" class="ghost" id="cp">Copy results</button></div><pre class="copy" id="out" hidden></pre></div></div>`);
+  const tiles=el(`<div class="res"></div>`);
+  PARTS.forEach(p=>{const r=results[p.id];tiles.append(el(`<div class="tile"><div class="l">${p.name}</div><div class="v" style="${r&&r.texts?"font-size:17px":""}">${r?esc(r.label):"–"}</div></div>`));});
+  top.append(tiles);top.querySelector("#nf2").replaceWith(nameField("nm-res"));
+  const bn=banner();if(bn)app.append(bn);app.append(top);
+  const sb=top.querySelector("#send"),msg=top.querySelector("#sendmsg");
+  const say=t=>{msg.textContent=t;msg.hidden=false;};
+  const sentView=()=>{sb.textContent="Sent";sb.disabled=true;say("Sent. I'll mark your writing and get back to you.");const x=app.querySelector(".banner");if(x)x.remove();};
+  if(copied)sentView();
+  top.querySelector("#nm-res").addEventListener("input",()=>{top.querySelector("#nmerr").hidden=true;});
+  top.querySelector("#hm").onclick=home;
+  /* results go to Lenny through Netlify Forms (form "det-practice-results" below); Netlify emails each one on */
+  const send=async()=>{
+    if(copied||sb.disabled)return;
+    if(!name){top.querySelector("#nmerr").hidden=false;top.querySelector("#nm-res").focus();return;}
+    sb.disabled=true;sb.textContent="Sending…";msg.hidden=true;
+    const ps=practiceScore();
+    const body=new URLSearchParams({"form-name":"det-practice-results","subject":"DET practice results: "+name,"student-name":name,
+      "practice-score":ps.overall!==null?String(ps.overall):"not all parts done","results":resultsText(),"bot-field":""});
+    try{const res=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:body.toString()});
+      if(!res.ok)throw new Error(res.status);copied=true;sentView();}
+    catch(err){sb.disabled=false;sb.textContent="Try again";say("That didn't send. Check your internet and try again. If it still won't send, copy your results and email them to me at immersionenglish.ie@gmail.com.");top.querySelector("#fb").hidden=false;}
+  };
+  sb.onclick=send;
+  top.querySelector("#cp").onclick=async e=>{const b=e.currentTarget;
+    if(!name){top.querySelector("#nmerr").hidden=false;top.querySelector("#nm-res").focus();return;}
+    const txt=resultsText();
+    try{await navigator.clipboard.writeText(txt);b.textContent="Copied";}
+    catch(err){const o=top.querySelector("#out");o.hidden=false;o.textContent=txt;const r=document.createRange();r.selectNodeContents(o);const s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent="Selected: press Ctrl+C";}};
+  /* the full test sends itself as soon as it ends, if the student gave a name */
+  if(!copied&&name&&Object.keys(results).length===PARTS.length)send();
+  PARTS.forEach(p=>{const r=results[p.id];if(r)app.append(el(`<div class="card stack"><div class="lab"><span class="dot"></span>${p.name} · ${esc(r.label)}</div>${detail(r)}</div>`));});
+}
+
+/* ================= photos (drawn scenes) ================= */
+const SCENES={
+1:`<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="A young woman studying at a laptop by a rainy window in the evening, with a cat asleep on a pile of books, a lamp, a mug of tea and a plant">
+<rect width="400" height="300" fill="#E7DCC8"/><rect x="300" y="20" width="92" height="150" fill="#9C7A55"/><rect x="306" y="26" width="80" height="138" fill="#7E5F40"/>
+<rect x="306" y="68" width="80" height="5" fill="#9C7A55"/><rect x="306" y="114" width="80" height="5" fill="#9C7A55"/>
+<g><rect x="310" y="40" width="9" height="28" fill="#C0392B"/><rect x="320" y="36" width="8" height="32" fill="#2E86AB"/><rect x="329" y="44" width="11" height="24" fill="#F2C14E"/><rect x="341" y="38" width="7" height="30" fill="#3B7A57"/><rect x="310" y="86" width="10" height="28" fill="#5B4B8A"/><rect x="321" y="90" width="8" height="24" fill="#E07A5F"/><rect x="330" y="84" width="9" height="30" fill="#3D405B"/><circle cx="364" cy="102" r="10" fill="#81B29A"/><rect x="358" y="104" width="12" height="10" fill="#B5651D"/><rect x="312" y="134" width="22" height="30" fill="#F4F1DE"/><rect x="338" y="128" width="8" height="36" fill="#2E86AB"/></g>
+<rect x="28" y="22" width="190" height="140" fill="#3E5C76"/><rect x="28" y="110" width="190" height="52" fill="#2B4257"/>
+<g fill="#1F3243"><rect x="36" y="92" width="22" height="70"/><rect x="62" y="76" width="18" height="86"/><rect x="84" y="100" width="28" height="62"/><rect x="118" y="70" width="20" height="92"/><rect x="142" y="88" width="30" height="74"/><rect x="176" y="96" width="34" height="66"/></g>
+<g fill="#F2C14E" opacity=".85"><rect x="40" y="100" width="4" height="4"/><rect x="66" y="84" width="4" height="4"/><rect x="122" y="80" width="4" height="4"/><rect x="148" y="98" width="4" height="4"/><rect x="182" y="104" width="4" height="4"/><rect x="196" y="120" width="4" height="4"/></g>
+<g stroke="#C9D8E4" stroke-width="1.6" stroke-linecap="round" opacity=".8"><line x1="46" y1="30" x2="42" y2="44"/><line x1="80" y1="40" x2="76" y2="54"/><line x1="110" y1="28" x2="106" y2="42"/><line x1="150" y1="44" x2="146" y2="58"/><line x1="186" y1="30" x2="182" y2="44"/><line x1="100" y1="58" x2="96" y2="72"/><line x1="170" y1="66" x2="166" y2="80"/></g>
+<rect x="28" y="22" width="190" height="140" fill="none" stroke="#F4EFE6" stroke-width="8"/><line x1="123" y1="22" x2="123" y2="162" stroke="#F4EFE6" stroke-width="5"/><rect x="20" y="160" width="206" height="8" fill="#F4EFE6"/>
+<rect x="0" y="198" width="400" height="102" fill="#8A6A48"/><rect x="0" y="192" width="400" height="10" fill="#A9845C"/>
+<circle cx="268" cy="132" r="48" fill="#F7D774" opacity=".25"/><path d="M248 112 L288 112 L278 88 L258 88 Z" fill="#E9A21B"/><rect x="266" y="112" width="4" height="72" fill="#3D4A41"/><ellipse cx="268" cy="190" rx="16" ry="4" fill="#3D4A41"/>
+<path d="M128 150 L206 150 L212 190 L122 190 Z" fill="#4A5059"/><path d="M133 154 L201 154 L206 186 L128 186 Z" fill="#BFD9EA"/><rect x="112" y="190" width="112" height="6" fill="#2F343A"/>
+<rect x="232" y="170" width="20" height="22" rx="3" fill="#FFFFFF"/><path d="M252 175 q9 5 0 12" fill="none" stroke="#FFFFFF" stroke-width="3"/>
+<rect x="300" y="178" width="70" height="8" fill="#2E86AB"/><rect x="304" y="170" width="62" height="8" fill="#C0392B"/>
+<ellipse cx="335" cy="160" rx="26" ry="12" fill="#5B5B5B"/><circle cx="356" cy="152" r="9" fill="#5B5B5B"/><path d="M350 146 l2 -8 l5 6 Z M358 145 l4 -7 l3 8 Z" fill="#5B5B5B"/><path d="M309 162 q-12 6 -4 14" stroke="#5B5B5B" stroke-width="5" fill="none" stroke-linecap="round"/>
+<rect x="46" y="116" width="18" height="78" rx="5" fill="#3D4A41"/><rect x="50" y="176" width="60" height="8" rx="3" fill="#3D4A41"/>
+<path d="M66 128 q-6 26 2 50 l34 0 q6 -24 -4 -50 Z" fill="#2E8B57"/><path d="M96 146 q18 10 30 24" stroke="#2E8B57" stroke-width="10" fill="none" stroke-linecap="round"/><circle cx="128" cy="172" r="5" fill="#E0B08A"/>
+<circle cx="84" cy="114" r="15" fill="#E0B08A"/><path d="M68 112 q2 -20 20 -18 q14 2 12 14 q-8 -6 -18 -4 q-4 14 -10 22 q-6 -4 -4 -14 Z" fill="#3B2A20"/><path d="M70 110 q-10 18 -4 40 q8 2 11 -5 q-6 -16 1 -32 Z" fill="#3B2A20"/><path d="M70 176 l0 -2 l34 0 l14 14 l-6 6 l-14 -8 l-28 0 Z" fill="#33415C"/></svg>`,
+2:`<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="Two friends talking at a table outside a café on a sunny day while a waiter brings drinks, with a bicycle leaning on a tree">
+<rect width="400" height="300" fill="#BFE0F2"/><circle cx="356" cy="40" r="20" fill="#F7C948"/>
+<rect x="0" y="60" width="250" height="150" fill="#EFE3CF"/><rect x="0" y="60" width="250" height="14" fill="#D9C7A7"/>
+<rect x="10" y="84" width="230" height="22" fill="#2E4057"/><text x="125" y="100" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#FFFFFF" letter-spacing="3">CAFÉ</text>
+<path d="M10 106 h230 l-8 18 h-214 Z" fill="#C8553D"/><g fill="#FFFFFF"><path d="M30 106 h20 l-3 18 h-20 Z"/><path d="M70 106 h20 l-3 18 h-20 Z"/><path d="M110 106 h20 l-3 18 h-20 Z"/><path d="M150 106 h20 l-3 18 h-20 Z"/><path d="M190 106 h20 l-3 18 h-20 Z"/></g>
+<rect x="22" y="132" width="80" height="62" fill="#9DB4C0" stroke="#6B4F3A" stroke-width="4"/><rect x="148" y="132" width="44" height="78" fill="#6B4F3A"/><rect x="206" y="132" width="34" height="62" fill="#9DB4C0" stroke="#6B4F3A" stroke-width="4"/>
+<rect x="300" y="110" width="10" height="100" fill="#6B4F3A"/><circle cx="305" cy="90" r="36" fill="#3BA164"/><circle cx="282" cy="104" r="22" fill="#2E8B57"/><circle cx="328" cy="104" r="22" fill="#2E8B57"/>
+<rect x="0" y="210" width="400" height="90" fill="#CFC7B8"/><g stroke="#BDB4A3" stroke-width="2"><line x1="0" y1="240" x2="400" y2="240"/><line x1="0" y1="272" x2="400" y2="272"/><line x1="200" y1="210" x2="200" y2="300"/></g>
+<g fill="none" stroke="#2E4057" stroke-width="3.5"><circle cx="300" cy="236" r="18"/><circle cx="356" cy="236" r="18"/><path d="M300 236 L318 210 L344 210 L356 236 M318 210 L330 236 L344 210 M314 202 L324 202 M344 210 L348 198 L358 198"/></g>
+<path d="M70 150 L190 150 L170 128 L90 128 Z" fill="#E4572E"/><rect x="128" y="150" width="4" height="84" fill="#555"/>
+<ellipse cx="130" cy="232" rx="44" ry="8" fill="#FFFFFF"/><rect x="127" y="232" width="6" height="40" fill="#555"/><rect x="106" y="218" width="12" height="14" fill="#FFFFFF" stroke="#999" stroke-width="1.5"/><rect x="140" y="220" width="10" height="12" fill="#8B5A2B"/>
+<rect x="66" y="240" width="30" height="5" fill="#8A6A48"/><rect x="68" y="245" width="4" height="30" fill="#8A6A48"/><rect x="90" y="245" width="4" height="30" fill="#8A6A48"/>
+<path d="M72 196 q-4 22 2 44 l24 0 q4 -22 -2 -44 Z" fill="#5B4B8A"/><path d="M94 206 q12 8 16 20" stroke="#5B4B8A" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="86" cy="184" r="12" fill="#C68B59"/><path d="M74 182 q0 -16 14 -14 q10 2 10 10 q-12 -4 -24 4 Z" fill="#2C1E15"/><rect x="76" y="240" width="8" height="34" fill="#33415C"/><rect x="88" y="240" width="8" height="34" fill="#33415C"/>
+<rect x="164" y="240" width="30" height="5" fill="#8A6A48"/><rect x="166" y="245" width="4" height="30" fill="#8A6A48"/><rect x="188" y="245" width="4" height="30" fill="#8A6A48"/>
+<path d="M164 196 q-4 22 2 44 l24 0 q4 -22 -2 -44 Z" fill="#F2C14E"/><path d="M166 206 q-12 8 -16 20" stroke="#F2C14E" stroke-width="8" fill="none" stroke-linecap="round"/>
+<circle cx="176" cy="184" r="12" fill="#F1C9A5"/><path d="M164 186 q-2 -20 14 -18 q12 2 10 18 q-4 -10 -12 -10 q-6 2 -12 10 Z" fill="#B5651D"/><rect x="166" y="240" width="8" height="34" fill="#3D405B"/><rect x="178" y="240" width="8" height="34" fill="#3D405B"/>
+<rect x="218" y="180" width="26" height="40" fill="#FFFFFF"/><path d="M218 184 l9 0 l4 14 l4 -14 l9 0 l0 42 l-26 0 Z" fill="#2C2C2C"/><path d="M225 182 l6 3 l6 -3 l0 6 l-6 -3 l-6 3 Z" fill="#2C2C2C"/><circle cx="231" cy="168" r="11" fill="#E0B08A"/><path d="M220 166 q2 -14 12 -12 q10 2 10 12 q-10 -6 -22 0 Z" fill="#3B2A20"/><path d="M221 170 q10 12 20 0 q0 9 -10 10 q-10 -1 -10 -10 Z" fill="#3B2A20"/>
+<path d="M242 186 q14 -4 18 -16" stroke="#FFFFFF" stroke-width="7" fill="none" stroke-linecap="round"/><ellipse cx="262" cy="166" rx="16" ry="3" fill="#B0B0B0"/><rect x="254" y="154" width="7" height="11" fill="#FFFFFF" stroke="#999" stroke-width="1"/><rect x="264" y="152" width="7" height="13" fill="#E9A21B"/>
+<rect x="221" y="226" width="8" height="46" fill="#2C2C2C"/><rect x="233" y="226" width="8" height="46" fill="#2C2C2C"/></svg>`,
+3:`<svg class="scene" viewBox="0 0 400 300" role="img" aria-label="A park on a sunny afternoon: an older man reads a newspaper on a bench, a woman jogs along the path with a dog, a child flies a red kite, and two ducks swim on a pond">
+<rect width="400" height="300" fill="#CFE8F5"/><circle cx="345" cy="42" r="18" fill="#F7C948"/>
+<path d="M0 150 Q100 118 200 148 T400 140 V300 H0 Z" fill="#9AD08A"/><rect x="0" y="165" width="400" height="135" fill="#7DBE6B"/>
+<path d="M0 262 Q200 206 400 236 L400 262 Q200 236 0 292 Z" fill="#E5D3B3"/>
+<rect x="38" y="100" width="10" height="72" fill="#6B4F3A"/><circle cx="43" cy="92" r="32" fill="#3B8F4F"/><circle cx="24" cy="108" r="18" fill="#2E7D44"/>
+<rect x="368" y="96" width="10" height="70" fill="#6B4F3A"/><circle cx="373" cy="88" r="28" fill="#3B8F4F"/>
+<ellipse cx="300" cy="196" rx="72" ry="18" fill="#6FB3D9"/><ellipse cx="300" cy="192" rx="60" ry="10" fill="#8CC4E3"/>
+<ellipse cx="282" cy="192" rx="9" ry="5" fill="#FFFFFF"/><circle cx="290" cy="186" r="4" fill="#FFFFFF"/><path d="M293 186 l4 1 l-4 1 Z" fill="#E9A21B"/>
+<ellipse cx="318" cy="198" rx="9" ry="5" fill="#8B5A2B"/><circle cx="326" cy="192" r="4" fill="#2E7D44"/><path d="M329 192 l4 1 l-4 1 Z" fill="#E9A21B"/>
+<rect x="118" y="182" width="74" height="5" fill="#8A6A48"/><rect x="118" y="194" width="74" height="7" fill="#A9845C"/><rect x="122" y="201" width="5" height="20" fill="#6B4F3A"/><rect x="183" y="201" width="5" height="20" fill="#6B4F3A"/>
+<path d="M140 168 q-4 14 0 28 l22 0 q2 -14 -2 -28 Z" fill="#7A6A5A"/><rect x="142" y="196" width="22" height="6" fill="#3D405B"/><rect x="160" y="196" width="6" height="22" fill="#3D405B"/>
+<circle cx="151" cy="160" r="9" fill="#E0B08A"/><path d="M142 158 q2 -9 10 -8 q8 1 8 8 q-4 -4 -9 -4 q-5 0 -9 4 Z" fill="#D9D9D9"/>
+<rect x="156" y="170" width="24" height="18" fill="#FFFFFF" stroke="#BBBBBB" stroke-width="1"/><g stroke="#999" stroke-width="1"><line x1="159" y1="175" x2="177" y2="175"/><line x1="159" y1="179" x2="177" y2="179"/><line x1="159" y1="183" x2="171" y2="183"/></g>
+<path d="M232 190 q-3 10 0 20 l12 0 q2 -10 -1 -20 Z" fill="#F2C14E"/><circle cx="238" cy="183" r="7" fill="#C68B59"/><path d="M231 181 q1 -8 8 -7 q6 1 6 7 q-6 -3 -14 0 Z" fill="#2C1E15"/>
+<rect x="233" y="210" width="4" height="16" fill="#33415C"/><rect x="240" y="210" width="4" height="16" fill="#33415C"/><path d="M243 194 l10 -10" stroke="#C68B59" stroke-width="4" stroke-linecap="round"/>
+<path d="M253 184 Q262 120 258 64" stroke="#555" stroke-width="1" fill="none"/>
+<path d="M258 44 l14 16 l-14 18 l-14 -18 Z" fill="#D9534F"/><path d="M258 44 l0 34 M244 60 l28 0" stroke="#A93226" stroke-width="1.2"/>
+<path d="M258 78 q-6 8 2 14 q-6 6 2 12" stroke="#D9534F" stroke-width="2" fill="none"/>
+<g transform="rotate(-12 82 238)"><path d="M74 214 q-4 14 0 26 l16 0 q3 -13 -1 -26 Z" fill="#E4572E"/></g>
+<circle cx="80" cy="206" r="8" fill="#F1C9A5"/><path d="M73 204 q2 -9 9 -8 q7 1 6 8 q-4 -4 -9 -3 Z M86 200 q8 0 10 8 q-6 -2 -9 -3 Z" fill="#B5651D"/>
+<path d="M78 240 l-10 18 M86 240 l12 14" stroke="#33415C" stroke-width="5" stroke-linecap="round"/><path d="M76 222 l-12 8 M88 220 l14 6" stroke="#F1C9A5" stroke-width="4" stroke-linecap="round"/>
+<path d="M102 226 Q126 236 146 247" stroke="#2E4057" stroke-width="1.4" fill="none"/>
+<path d="M115 250 q-9 -6 -6 -18" stroke="#C68642" stroke-width="4" fill="none" stroke-linecap="round"/>
+<g stroke="#A0662F" stroke-width="4" stroke-linecap="round"><path d="M119 256 l-3 12"/><path d="M126 258 l0 11"/><path d="M137 258 l1 11"/><path d="M143 256 l3 12"/></g>
+<ellipse cx="131" cy="252" rx="18" ry="8" fill="#C68642"/><path d="M143 248 l6 -6" stroke="#C68642" stroke-width="8" stroke-linecap="round"/>
+<circle cx="152" cy="240" r="7.5" fill="#C68642"/><ellipse cx="160" cy="243" rx="6.5" ry="3.8" fill="#C68642"/><circle cx="166" cy="242" r="2" fill="#2C1E15"/>
+<path d="M148 235 q-6 2 -5 13 q5 0 7 -7 Z" fill="#8B4513"/><circle cx="154" cy="238" r="1.2" fill="#2C1E15"/>
+<ellipse cx="161" cy="247.5" rx="2" ry="2.6" fill="#E57373"/><path d="M144 246 l6 -5" stroke="#D9534F" stroke-width="2.5"/></svg>`
+};
+
+home();
+}
+</script>
+<!-- Netlify Forms reads this hidden form at deploy time to learn the fields. The page sends results with fetch, above. -->
+<form name="det-practice-results" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+  <input type="hidden" name="form-name" value="det-practice-results">
+  <input type="text" name="subject"><input type="text" name="student-name"><input type="text" name="practice-score">
+  <textarea name="results"></textarea><input type="text" name="bot-field">
+</form>
+</body>
+</html>
