@@ -92,6 +92,9 @@ export interface DublinProgramme {
    * nationals — do not imply it's relevant to our students.
    */
   visaRequired: boolean;
+  /** "DD/MM" start of a second group that opens only if the advertised
+   *  one fills; shown as a "places are limited" note. null = no note. */
+  secondGroupStart: string | null;
   /** Sourced from MLA's price list T&Cs: "Medical Staff provided with a minimum
    *  of 200 students on site." Applies to the centre overall, not exclusively
    *  to our group — phrase copy accordingly. */
@@ -218,7 +221,8 @@ export function formatStartDate(date: string): string {
  * options.
  */
 export function bestValueDuration(durations: DurationOption[]): DurationOption | null {
-  if (durations.length === 0) return null;
+  // One option on its own isn't a "best value" — only flag one among several.
+  if (durations.length < 2) return null;
   return durations.reduce((best, d) => (d.price / d.days < best.price / best.days ? d : best));
 }
 
@@ -325,20 +329,19 @@ export const dublin: DublinProgramme = {
   // out. 10-day has only 01/07 from this set: MLA's confirmed 2027 10-day
   // start dates are 01/07, 13/07, 22/07 only — 14/07 and 21/07 were never
   // valid 10-day starts, so they're not available here, not just unoffered.
+  //
+  // Narrowed to a single group, 14-day from 14/07, by site owner's
+  // instruction, 7 Dec 2026: one date fills one group to MLA's 12-student
+  // free-leader threshold instead of splitting bookings across three dates.
+  // A second 14-day group from 21/07 opens only if this one fills — add
+  // '21/07' back to startDates then. The 10-day option (€2,390, 01/07 only)
+  // goes with the 01/07 date: 14/07 is not a valid MLA 10-day start.
   durations: [
-    {
-      days: 10,
-      nights: 9,
-      price: 2390,
-      startDates: ['01/07'],
-      deposit: 500,
-      secondInstalment: 700,
-    },
     {
       days: 14,
       nights: 13,
       price: 3150,
-      startDates: ['01/07', '14/07', '21/07'],
+      startDates: ['14/07'],
       deposit: 600,
       secondInstalment: 1000,
     },
@@ -356,6 +359,9 @@ export const dublin: DublinProgramme = {
 
   // Confirmed in the approved copy.
   securityDeposit: { currency: 'EUR', amount: 50 },
+
+  // Site owner, 7 Dec 2026: advertise 14/07 only; open 21/07 if it fills.
+  secondGroupStart: '21/07',
 
   // Agreed with Lina, 24 Oct 2026. MLA 2027 T&Cs: 20% deposit non-refundable,
   // 50% charge 60–31 days before departure, 100% from 30 days. Ours run five

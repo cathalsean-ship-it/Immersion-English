@@ -4,10 +4,11 @@ import HeroCarousel from '../components/HeroCarousel.astro';
 import { det } from '../data/det';
 import { Image } from 'astro:assets';
 import studentsWalking from '../assets/dublin-welcome-group.jpg';
-import { dublin, durationOptionsLabel, priceFromLabel, startMonthsLabel } from '../data/dublin';
+import { dublin, durationOptionsLabel, priceFromLabel, startMonthsLabel, formatStartDate } from '../data/dublin';
 
 const { venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, excursions } = dublin;
-const datesLabel = `${startMonthsLabel(durations)} ${dublin.year}`;
+const allStarts = [...new Set(durations.flatMap(d => d.startDates))];
+const datesLabel = allStarts.length === 1 ? `${formatStartDate(allStarts[0])} ${dublin.year}` : `${startMonthsLabel(durations)} ${dublin.year}`;
 
 // Homepage teaser: three equal cards about what the fortnight is made of
 // (lessons, trips, evenings), not a list of places. Parents care about the
@@ -143,7 +144,7 @@ const teaserTrips = (() => {
               { label: 'Ages', value: `${ages.min}–${ages.max}` },
               { label: 'Lengths', value: durationOptionsLabel(durations) },
               { label: 'Av. class size', value: `${classSize.average}` },
-              { label: 'Programme fee', value: `From ${priceFromLabel(durations)}`, accent: true },
+              { label: 'Programme fee', value: durations.length > 1 ? `From ${priceFromLabel(durations)}` : priceFromLabel(durations), accent: true },
             ].map(({ label, value, accent, wide }) => (
               <div class={`px-4 py-5 md:px-7 md:py-6 ${accent || wide ? 'col-span-2' : ''}`} style="background: var(--green-soft);">
                 <dt class="font-heading text-[0.64rem] md:text-[0.74rem] uppercase tracking-[0.1em] md:tracking-[0.14em] mb-2 font-semibold" style="color: var(--green);">{label}</dt>

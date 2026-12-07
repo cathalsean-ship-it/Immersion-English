@@ -171,7 +171,10 @@ const sections = [
       {
         q: 'When are the 2027 dates?',
         // Dates are per duration now — list each length's own start dates.
-        a: durations.map(d => `${d.days} days: ${d.startDates.map(formatStartDate).join(', ')}`).join('. ') + '.',
+        a: (durations.length === 1
+          ? `${durations[0].startDates.map(formatStartDate).join(', ')} ${dublin.year}, for ${durations[0].days} days.`
+          : durations.map(d => `${d.days} days: ${d.startDates.map(formatStartDate).join(', ')}`).join('. ') + '.')
+          + (dublin.secondGroupStart ? ` Places are limited. If this group fills up, we'll open a second group from ${formatStartDate(dublin.secondGroupStart)}.` : ''),
       },
       {
         q: 'How long is the programme?',
@@ -180,7 +183,9 @@ const sections = [
         // group travels out or comes home together: flights are booked
         // separately by each family and students may not travel on the same
         // flight at all.
-        a: `${durationOptionsLabel(durations)}. Each length has its own fixed set of 2027 start dates, shown above.`,
+        a: durations.length === 1
+          ? `${durationOptionsLabel(durations)} (${durations[0].nights} nights).`
+          : `${durationOptionsLabel(durations)}. Each length has its own fixed set of 2027 start dates, shown above.`,
       },
       {
         q: 'How do I hold a place?',

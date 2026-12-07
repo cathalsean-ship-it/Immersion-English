@@ -102,7 +102,7 @@ Immersion English is a booking agent, and accompanies its own group at an intern
 - **Dates:** ${datesLine}
 - **Price:** ${priceLine}
 - **Payment plan:** ${durations.map(d => { const p = paymentPlan(d); return `${d.days} days: ${euros(p.deposit)} non-refundable deposit at booking, ${euros(p.secondInstalment)} by ${formatIsoDate(price.secondInstalmentDue)}, ${euros(p.balance)} balance by ${formatIsoDate(price.balanceDue)}`; }).join('; ')}
-- **Duration:** ${durationOptionsLabel(durations)} — two fixed lengths, each with its own 2027 start dates
+- **Duration:** ${durationOptionsLabel(durations)}${durations.length > 1 ? ' — fixed lengths, each with its own 2027 start dates' : ''}${dublin.secondGroupStart ? ` — places limited; a second group from ${formatStartDate(dublin.secondGroupStart)} opens only if the first fills` : ''}
 - **Ages:** ${ages.min}–${ages.max} (our group; the centre itself takes a wider range)
 - **Class size:** ${classSize.average} average, ${classSize.maximum} maximum
 - **Lessons:** ${hoursPerWeek} hours of English classes a week, taught by the centre's qualified English teachers
@@ -134,7 +134,7 @@ ${notIncluded.map(i => `- ${i}`).join('\n')}
 - International centre — students from across Europe, not a single-nationality group
 - ${groupLeader.name} (${groupLeader.role.toLowerCase()})${secondChaperone?.name ? ` or ${secondChaperone.name} (${secondChaperone.role.replace('Native ', 'native ')})` : ''} ${groupLeaderTravelPhrase(groupLeader)}, and both are with them throughout
 ${secondChaperone ? `- ${secondChaperone.role} with the group throughout\n` : ''}- Full board and en-suite campus accommodation included
-- Two fixed lengths — ${durationOptionsLabel(durations)} — each with its own set of 2027 dates
+- ${durations.length > 1 ? `Fixed lengths — ${durationOptionsLabel(durations)} — each with its own set of 2027 dates` : `One group, ${durationOptionsLabel(durations)} from ${durations[0].startDates.map(formatStartDate).join(', ')} ${dublin.year}`}
 - British Council credentials of both founders
 
 ## Contact

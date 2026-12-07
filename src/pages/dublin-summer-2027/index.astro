@@ -127,7 +127,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
         <p>Return airport transfers are already included. Families book and pay for their own flights to and from Dublin.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[760px] mx-auto">
+      <div class={`grid grid-cols-1 gap-5 mx-auto ${durations.length > 1 ? 'sm:grid-cols-2 max-w-[760px]' : 'max-w-[400px]'}`}>
         {durations.map((option) => {
           const { days, nights, price: optionPrice, startDates: optionDates } = option;
           const plan = paymentPlan(option);
@@ -145,8 +145,9 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
               </div>
               <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange);"></div>
               <div>
-                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">{dublin.year} start dates</p>
+                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">{dublin.year} start {optionDates.length === 1 ? 'date' : 'dates'}</p>
                 <p class="text-[0.88rem] text-ink-soft leading-relaxed m-0">{optionDates.map(formatStartDate).join(' · ')}</p>
+                {dublin.secondGroupStart && <p class="text-[0.82rem] text-ink-soft leading-relaxed m-0 mt-1">Places are limited. If this group fills up, we'll open a second group from {formatStartDate(dublin.secondGroupStart)}.</p>}
               </div>
               <div>
                 <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">Payment plan</p>
@@ -262,7 +263,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
            banner's "sample timetable" link. -->
       <div id="timetable" class="mb-16 md:mb-20" style="scroll-margin-top: 80px;">
         <p class="text-ink-soft text-[0.95rem] leading-relaxed max-w-[62ch] mb-6">
-          Lessons in the mornings or afternoons, an excursion or activity in the other half of the day, and something different every evening. Sample 14-day / 13-night programme; shorter stays follow a shorter schedule.
+          Lessons in the mornings or afternoons, an excursion or activity in the other half of the day, and something different every evening. Sample 14-day / 13-night programme.
         </p>
 
         <ProgrammeTimetable />

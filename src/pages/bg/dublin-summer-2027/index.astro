@@ -130,7 +130,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
         <p>Летищните трансфери в двете посоки са включени. Семействата сами резервират и заплащат полетите си до и от Дъблин.</p>
       </div>
 
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-[760px] mx-auto">
+      <div class={`grid grid-cols-1 gap-5 mx-auto ${durations.length > 1 ? 'sm:grid-cols-2 max-w-[760px]' : 'max-w-[400px]'}`}>
         {durations.map((option) => {
           const { days, nights, price: optionPrice, startDates: optionDates } = option;
           const plan = paymentPlan(option);
@@ -148,8 +148,9 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
               </div>
               <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange);"></div>
               <div>
-                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">Начални дати {dublin.year}</p>
+                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">{optionDates.length === 1 ? 'Начална дата' : 'Начални дати'} {dublin.year}</p>
                 <p class="text-[0.88rem] text-ink-soft leading-relaxed m-0">{optionDates.map(formatStartDateBg).join(' · ')}</p>
+                {dublin.secondGroupStart && <p class="text-[0.82rem] text-ink-soft leading-relaxed m-0 mt-1">Местата са ограничени. Ако групата се запълни, ще отворим втора група от {formatStartDateBg(dublin.secondGroupStart)}.</p>}
               </div>
               <div>
                 <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">План за плащане</p>
@@ -255,7 +256,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
            banner's "sample timetable" link. -->
       <div id="timetable" class="mb-16 md:mb-20" style="scroll-margin-top: 80px;">
         <p class="text-ink-soft text-[0.95rem] leading-relaxed max-w-[62ch] mb-6">
-          Уроци сутрин или следобед, екскурзия или занимание през другата половина на деня и различни забавления всяка вечер. Примерна програма за 14 дни / 13 нощувки; по-кратките престои следват по-кратък график.
+          Уроци сутрин или следобед, екскурзия или занимание през другата половина на деня и различни забавления всяка вечер. Примерна програма за 14 дни / 13 нощувки.
         </p>
 
         <ProgrammeTimetable lang="bg" />

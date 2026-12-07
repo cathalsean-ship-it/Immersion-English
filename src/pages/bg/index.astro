@@ -5,13 +5,14 @@ import { det } from '../../data/det';
 import { Image } from 'astro:assets';
 import studentsWalking from '../../assets/dublin-welcome-group.jpg';
 import { dublin } from '../../data/dublin';
-import { durationOptionsLabelBg, startMonthsLabelBg, priceFromLabelBg } from '../../data/dublin-bg';
+import { durationOptionsLabelBg, startMonthsLabelBg, priceFromLabelBg, formatStartDateBg } from '../../data/dublin-bg';
 
 // Bulgarian homepage (live since 22 Oct 2026). Mirrors src/pages/index.astro section for
 // section; if the English page changes layout, change this one too.
 
 const { venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, excursions } = dublin;
-const datesLabel = `${startMonthsLabelBg(durations)} ${dublin.year}`;
+const allStarts = [...new Set(durations.flatMap(d => d.startDates))];
+const datesLabel = allStarts.length === 1 ? `${formatStartDateBg(allStarts[0])} ${dublin.year}` : `${startMonthsLabelBg(durations)} ${dublin.year}`;
 
 // Homepage teaser: three equal cards about what the fortnight is made of
 // (lessons, trips, evenings), not a list of places. Mirrors the English
@@ -148,7 +149,7 @@ const teaserTrips = (() => {
               { label: 'Възраст', value: `${ages.min}–${ages.max}` },
               { label: 'Продължителност', value: durationOptionsLabelBg(durations) },
               { label: 'Ср. брой в клас', value: `${classSize.average}` },
-              { label: 'Цена', value: `От ${priceFromLabelBg(durations)}`, accent: true },
+              { label: 'Цена', value: durations.length > 1 ? `От ${priceFromLabelBg(durations)}` : priceFromLabelBg(durations), accent: true },
             ].map(({ label, value, accent, wide }) => (
               <div class={`px-4 py-5 md:px-7 md:py-6 ${accent || wide ? 'col-span-2' : ''}`} style="background: var(--green-soft);">
                 <dt class="font-heading text-[0.64rem] md:text-[0.74rem] uppercase tracking-[0.1em] md:tracking-[0.14em] mb-2 font-semibold" style="color: var(--green);">{label}</dt>
