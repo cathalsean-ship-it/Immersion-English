@@ -88,6 +88,16 @@
   status = 302
 
 [[redirects]]
+  from = "/rakovodstvo-reel"
+  to = "/bg/duolingo-english-test?utm_source=facebook&utm_medium=organic&utm_campaign=det_guide_bg&utm_content=reel#downloads"
+  status = 302
+
+[[redirects]]
+  from = "/rakovodstvo-reel-ig"
+  to = "/bg/duolingo-english-test?utm_source=instagram&utm_medium=organic&utm_campaign=det_guide_bg&utm_content=reel#downloads"
+  status = 302
+
+[[redirects]]
   from = "/rakovodstvo-story"
   to = "/bg/duolingo-english-test?utm_source=meta_stories&utm_medium=organic&utm_campaign=det_guide_bg&utm_content=reel_stories#downloads"
   status = 302
