@@ -214,7 +214,7 @@ document.addEventListener('keydown',e=>{if($('rsPlay').classList.contains('hide'
 
 /* ---- Fill in the Blanks ---- */
 const FB=[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","comm","ent","on the rumours."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]];
-const box=(n,id)=>`<input class="lt" id="${id}" maxlength="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n} missing letters" style="width:calc(${n}*1.32ch + 14px)">`;
+const box=(n,id)=>`<input class="lt" id="${id}" maxlength="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n} missing letters" style="width:calc(${n}*(1ch + .32em) + 16px)">`;
 let fi=0,fAns=[],fT=null;
 function fbShow(){if(fi>=FB.length)return fbEnd();const [a,p,m,b]=FB[fi];$('fbN').textContent=`Sentence ${fi+1} of ${FB.length}`;
  $('fbS').innerHTML=`${esc(a)} <span style="white-space:nowrap"><span class="pre">${esc(p)}</span>${box(m.length,'fbIn')}</span> ${esc(b)}`;
