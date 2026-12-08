@@ -363,7 +363,7 @@ function runIR(){
         box.addEventListener("mouseup",grab);box.addEventListener("touchend",()=>setTimeout(grab,30));box.addEventListener("keyup",grab);
         row.querySelector("button").onclick=()=>{sel=null;paint();};
         return ()=>{const a0=full.indexOf(h.a),a1=a0+h.a.length;let c=0;
-          if(sel){const ov=Math.max(0,Math.min(sel[1],a1)-Math.max(sel[0],a0)),un=Math.max(sel[1],a1)-Math.min(sel[0],a0);c=ov/un;if(c>=.9)c=1;}
+          if(sel){/* word-level overlap, as on the reading-lessons page: 0.8 or more = full mark, 0.4 or more = half */const W=[...full.matchAll(/[A-Za-z0-9’'-]+/g)].map(m=>[m.index,m.index+m[0].length]),inS=W.filter(w=>w[1]>sel[0]&&w[0]<sel[1]),inA=W.filter(w=>w[1]>a0&&w[0]<a1),hit=inS.filter(w=>w[1]>a0&&w[0]<a1).length,pr=inS.length?hit/inS.length:0,rc=inA.length?hit/inA.length:0,f=pr+rc?2*pr*rc/(pr+rc):0;c=f>=.8?1:f>=.4?.5:0;}
           credit(c);if(c<1)fixes.push(`${tag}, ${esc(h.q)} ${sel?`You highlighted <span class="x">${esc(full.slice(sel[0],sel[1]))}</span>`:"No highlight."} <span class="f">${esc(h.a)}</span>`);};
       }),
       ()=>{ /* Identify the Idea */
