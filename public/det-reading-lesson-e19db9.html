@@ -4,9 +4,11 @@
 <meta name="robots" content="noindex, nofollow">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm, exam-room clear, encouraging. IDEA: the DET reading section, one question on screen at a time.
-   PICTURE: the live question card itself. COLOUR/TYPE: Immersion English green, orange accent; Montserrat + Lato.
-   LAYOUT: one column of task cards, each with a start button, a timer bar and a result line. */
+/* VOICE: calm, exam-room clear, encouraging, written as Lenny talking to his student.
+   IDEA: three reading lessons that follow Duolingo's Short Course Syllabus (Units 2, 3 and 4): try, review, try again.
+   PICTURE: the live question card itself, with its timer bar.
+   COLOUR/TYPE: Immersion English green, orange accent; Montserrat + Lato.
+   LAYOUT: lesson tabs in the header, one column of round cards, a results card at the end of each lesson. */
 :root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#0F1713);--card:light-dark(#FFFFFF,#18231D);--ink:light-dark(#14201A,#EAF0EB);--mute:light-dark(#5E6A62,#A3B0A7);--line:light-dark(rgba(20,32,26,.14),rgba(234,240,235,.16));--g:light-dark(#008037,#3DBE7A);--gs:light-dark(#E3F2E8,#1D3A29);--o:#FF914C;--bad:light-dark(#C0392B,#F07B6E);--badbg:light-dark(#FBE7E4,#3A2220)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -15,296 +17,321 @@ h1,h2,h3{font-family:Montserrat,system-ui,sans-serif;line-height:1.1;margin:0}
 .wrap{max-width:860px;margin:0 auto;padding:0 max(4vw,16px)}
 button{font:700 16px Montserrat,system-ui,sans-serif;border-radius:10px;border:2px solid #008037;background:#008037;color:#fff;padding:11px 20px;min-height:44px;cursor:pointer}
 button.ghost{background:transparent;color:var(--g);border-color:var(--g)}button:disabled{opacity:.45;cursor:default}
-button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--o);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--o);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
 
 <style>
-header{background:#008037;color:#fff;padding:clamp(26px,5vw,52px) 0 clamp(22px,4vw,40px)}
+header{background:#008037;color:#fff;padding:clamp(26px,5vw,48px) 0 clamp(20px,4vw,34px)}
 header .brand{display:flex;align-items:center;gap:10px;font:700 15px Montserrat,sans-serif;margin-bottom:18px}
 header .brand svg{width:30px;height:30px}
 header h1{font-size:clamp(34px,6vw,52px);font-weight:800;text-wrap:balance}
 header p{margin:10px 0 0;max-width:60ch;opacity:.92}
-nav.steps{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-nav.steps a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.55);border-radius:99px;padding:6px 14px;font:600 14px Montserrat,sans-serif}
-nav.steps a.done{background:#fff;color:#008037}
+nav.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
+nav.tabs a{color:#fff;text-decoration:none;border:1.5px solid rgba(255,255,255,.6);border-radius:99px;padding:7px 16px;font:600 15px Montserrat,sans-serif}
+nav.tabs a.on{background:#fff;color:#008037}
 </style>
 <header><div class="wrap">
-<div class="brand"><svg viewBox="0 0 2048 2048" aria-hidden="true"><rect width="2048" height="2048" rx="200" fill="#fff"/><rect x="584" y="833" width="165" height="573" fill="#008036"/><circle cx="667.5" cy="667.5" r="105.5" fill="#ff914c"/><rect x="915" y="660" width="171" height="746" fill="#008036"/><rect x="915" y="660" width="563" height="138" fill="#008036"/><rect x="915" y="961" width="516" height="134" fill="#008036"/><rect x="915" y="1268" width="577" height="138" fill="#008036"/></svg>Immersion English</div>
+<div class="brand"><svg viewBox="0 0 2048 2048" aria-hidden="true"><rect width="2048" height="2048" fill="#fff"/><rect x="584" y="833" width="165" height="573" fill="#008036"/><circle cx="667.5" cy="667.5" r="105.5" fill="#ff914c"/><rect x="915" y="660" width="171" height="746" fill="#008036"/><rect x="915" y="660" width="563" height="138" fill="#008036"/><rect x="915" y="961" width="516" height="134" fill="#008036"/><rect x="915" y="1268" width="577" height="138" fill="#008036"/></svg>Immersion English</div>
 <h1>Reading for 130</h1>
-<p>Four reading tasks, timed like the Duolingo English Test. Press start, answer, and send me your results at the end.</p>
-<nav class="steps" id="steps"><a href="#t1" data-k="t1">Warm-up</a><a href="#t2" data-k="rs">Read and Select</a><a href="#t3" data-k="fb">Fill in the Blanks</a><a href="#t4" data-k="rc">Read and Complete</a><a href="#t5" data-k="ir">Interactive Reading</a><a href="#t6" data-k="res">Results</a></nav>
+<p>Three reading lessons, timed like the Duolingo English Test. In each one you try, we look at your mistakes together, and you try again.</p>
+<nav class="tabs" id="tabs"><a href="#lesson-1" data-l="1">Lesson 1 · Words</a><a href="#lesson-2" data-l="2">Lesson 2 · Texts</a><a href="#lesson-3" data-l="3">Lesson 3 · Longer texts</a></nav>
 </div></header>
 
 <style>
-main{padding:28px 0 60px}
+main{padding:28px 0 40px}
+.lesson[hidden]{display:none}
 .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,30px);margin-bottom:22px}
 .lab{font:700 13px Montserrat,sans-serif;color:var(--o);margin-bottom:6px}
 .card h2{font-size:clamp(24px,3.4vw,32px);margin-bottom:8px}
-.card>p{margin:0 0 14px;color:var(--mute)}
+.card>p,.card .note{margin:0 0 14px;color:var(--mute)}
+.intro{background:var(--gs);border-color:transparent}
+.intro h2{color:var(--g)}
+.intro ul{margin:8px 0 0;padding-left:22px}.intro li{margin:4px 0}
 .bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:14px 0}
 .bar i{display:block;height:100%;width:100%;background:var(--g);transition:width .2s linear}
 .bar.warn i{background:var(--o)}
 .top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:600 15px Montserrat,sans-serif;color:var(--mute)}
 .clock{font:800 22px Montserrat,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
-.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:16px;align-items:center}
 .score{background:var(--gs);border-radius:12px;padding:14px 18px;margin-top:16px}
 .score b{font:800 22px Montserrat,sans-serif;color:var(--g)}
 .bad{color:var(--bad);font-weight:700}.ok{color:var(--g);font-weight:700}
 .hide{display:none!important}
 ul.rev{margin:10px 0 0;padding-left:20px}ul.rev li{margin:3px 0}
-</style>
-<main><div class="wrap">
-
-<section class="card" id="t1">
-<div class="lab">Task 1 · Warm-up</div>
-<h2>Your recent tests</h2>
-<p>Tell me: which reading questions felt hardest? Did you run out of time anywhere? Which ones did you guess?</p>
-</section>
-
-<style>
+.hint{font-size:14px;color:var(--mute)}
 .word{font:800 clamp(34px,7vw,56px) Montserrat,sans-serif;text-align:center;padding:26px 0 10px;letter-spacing:.01em;overflow-wrap:anywhere}
 .yn{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:8px}
 .yn button{font-size:20px;min-height:64px}
 .yn .no{background:var(--card);color:var(--ink);border-color:var(--line)}
-.hint{font-size:14px;color:var(--mute);text-align:center;margin-top:10px}
-</style>
-<section class="card" id="t2">
-<div class="lab">Task 2 · Read and Select</div>
-<h2>Real word or fake word?</h2>
-<p>24 words, five seconds each. If the time runs out, it counts as wrong.</p>
-<div id="rsIntro"><button id="rsGo">Start</button></div>
-<div id="rsPlay" class="hide">
-<div class="top"><span id="rsN"></span><span class="clock" id="rsT"></span></div>
-<div class="bar" id="rsBarW"><i id="rsBar"></i></div>
-<div class="word" id="rsW"></div>
-<div class="yn"><button id="rsY">Yes, real</button><button class="no" id="rsNo">No, fake</button></div>
-<div class="hint">Keyboard: Y for yes, N for no</div>
-</div>
-<div id="rsOut" class="hide"></div>
-</section>
-
-<style>
 .sent{font-size:clamp(19px,2.6vw,23px);line-height:1.8;padding:18px 0 4px}
 .lt{font:700 1em ui-monospace,Menlo,Consolas,monospace;letter-spacing:.32em;border:0;border-bottom:2px dashed var(--g);background:var(--gs);color:var(--ink);padding:0 2px 0 6px;border-radius:4px 4px 0 0;height:1.5em}
 .pre{font-weight:700;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.04em}
-.lt.r{border-bottom-style:solid;background:var(--gs)}.lt.w{border-bottom:2px solid var(--bad);background:var(--badbg)}
-</style>
-<section class="card" id="t3">
-<div class="lab">Task 3 · Fill in the Blanks</div>
-<h2>Finish the word</h2>
-<p>8 sentences, 20 seconds each. Type the missing letters, then press Enter or Next. Spelling must be correct.</p>
-<div id="fbIntro"><button id="fbGo">Start</button></div>
-<div id="fbPlay" class="hide">
-<div class="top"><span id="fbN"></span><span class="clock" id="fbT"></span></div>
-<div class="bar" id="fbBarW"><i id="fbBar"></i></div>
-<div class="sent" id="fbS"></div>
-<div class="row"><button id="fbNext">Next</button></div>
-</div>
-<div id="fbOut" class="hide"></div>
-</section>
-
-<style>
+.lt.r{border-bottom-style:solid}.lt.w{border-bottom:2px solid var(--bad);background:var(--badbg)}
 .pass{font-size:18px;line-height:2.3;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin-top:12px}
 .pass h3{font-size:18px;text-align:center;margin:4px 0 6px}
 .fix{font-size:13px;color:var(--bad);font-weight:700;margin-left:3px}
-</style>
-<section class="card" id="t4">
-<div class="lab">Task 4 · Read and Complete</div>
-<h2>City Bees</h2>
-<p>Three minutes. Read the whole text first, do the easy words first, then press Check.</p>
-<div id="rcIntro"><button id="rcGo">Start</button></div>
-<div id="rcPlay" class="hide">
-<div class="top"><span>14 words</span><span class="clock" id="rcT"></span></div>
-<div class="bar" id="rcBarW"><i id="rcBar"></i></div>
-<div class="pass"><h3>City Bees</h3><div id="rcP"></div></div>
-<div class="row"><button id="rcCheck">Check</button></div>
-</div>
-<div id="rcOut" class="hide"></div>
-</section>
-
-<style>
 .irp{font-size:17.5px;line-height:1.95;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
 .irp select{font:700 16px Lato,sans-serif;color:var(--ink);background:var(--gs);border:1.5px solid var(--g);border-radius:8px;padding:2px 6px;min-height:36px}
 .gapbox{display:inline-block;background:var(--gs);border:1.5px dashed var(--g);border-radius:6px;padding:0 10px;font-weight:700;color:var(--g)}
 .tok{cursor:pointer;border-radius:4px;padding:1px 0}
 .tok.on{background:var(--o);color:#14201A}
-.tok.tgt{outline:2px solid var(--g);outline-offset:1px}
 .q{font:700 18px Montserrat,sans-serif;margin:18px 0 10px}
 .opts{display:grid;gap:10px}
 .opts button{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font:400 17px Lato,sans-serif;padding:12px 16px}
 .opts button.sel{border-color:var(--g);background:var(--gs);font-weight:700}
+.habits h3{font-size:20px;margin-bottom:6px}.habits p{margin:8px 0}
+.res table{width:100%;border-collapse:collapse;margin-top:8px}
+.res td{padding:10px 4px;border-bottom:1px solid var(--line)}.res td:last-child{text-align:right;font:700 17px Montserrat,sans-serif;white-space:nowrap}
+.fl{display:block;font:700 15px Montserrat,sans-serif;margin:18px 0 6px}
+.fin{font:16px Lato,sans-serif;width:100%;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
+.fin.nm{max-width:360px}
+textarea.fin{min-height:64px;resize:vertical}
+.msg{font-size:15px;color:var(--mute);margin:10px 0 0}
+footer{padding:10px 0 40px;color:var(--mute);font:600 13px Montserrat,sans-serif}
 </style>
-<section class="card" id="t5">
-<div class="lab">Task 5 · Interactive Reading</div>
-<h2>Why We Put Things Off</h2>
-<p>Six questions about one text, one at a time, eight minutes for all six. You can’t go back.</p>
-<div id="irIntro"><button id="irGo">Start</button></div>
-<div id="irPlay" class="hide">
-<div class="top"><span id="irN"></span><span class="clock" id="irT"></span></div>
-<div class="bar" id="irBarW"><i id="irBar"></i></div>
-<div class="q" id="irQ"></div>
-<div class="irp" id="irText"></div>
-<div class="opts" id="irOpts"></div>
-<div class="row"><button id="irNext">Continue</button></div>
+<main><div class="wrap">
+
+<!-- ================= LESSON 1 ================= -->
+<section class="lesson" id="lesson-1">
+<div class="card intro">
+<div class="lab">Lesson 1 · Reading quickly and accurately</div>
+<h2>Real words and missing words</h2>
+<p class="note" style="color:var(--ink)">By the end of this lesson you should be better at:</p>
+<ul><li>spotting real English words fast in Read and Select;</li><li>using spelling and word endings to decide quickly;</li><li>using grammar, meaning and the words around a gap in Fill in the Blanks.</li></ul>
 </div>
-<div id="irOut" class="hide"></div>
+<div class="card"><div class="lab">Warm-up</div><h2>Your recent tests</h2>
+<p>Tell me: which reading questions felt hardest? Did you run out of time anywhere? Which ones did you guess?</p></div>
+<div class="card" id="L1rs1"></div>
+<div class="card" id="L1rs2"></div>
+<div class="card" id="L1fb1"></div>
+<div class="card" id="L1rs3"></div>
+<div class="card" id="L1fb2"></div>
+<div class="card habits"><h3>Habits for this lesson</h3>
+<p><strong>Read and Select:</strong> decide fast. Say the word in your head. If you know it or have seen it before, click Yes. Many fake words have a real beginning and a wrong ending, so check the end of the word. Don’t try to translate.</p>
+<p><strong>Fill in the Blanks:</strong> read the whole sentence first. What kind of word fits: a noun, a verb, an adjective? Count the boxes, then check your spelling.</p>
+<p><strong>Never leave a gap empty:</strong> a wrong answer costs you no more than an empty one.</p></div>
+<div class="card res" data-lesson="1"></div>
 </section>
 
-<style>
-#resBox table{width:100%;border-collapse:collapse;margin-top:8px}
-#resBox td{padding:10px 4px;border-bottom:1px solid var(--line)}#resBox td:last-child{text-align:right;font:700 17px Montserrat,sans-serif;white-space:nowrap}
-.habits p{margin:8px 0}
-.nm{display:block;font:700 15px Montserrat,sans-serif;margin:18px 0 6px}
-.nmin{font:16px Lato,sans-serif;width:min(100%,360px);padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:44px}
-.mailnote{font-size:15px;color:var(--mute);margin:10px 0 0}
-footer{padding:22px 0 40px;color:var(--mute);font:600 13px Montserrat,sans-serif}
-</style>
-<section class="card" id="t6">
-<div class="lab">Task 6 · Results</div>
-<h2>Send me your results</h2>
-<div id="resBox"><p>Your scores appear here as you finish each task.</p></div>
-<label class="nm" for="nm">Your name</label><input id="nm" class="nmin" autocomplete="name" maxlength="80">
-<div class="row"><button id="send">Send my results</button><button class="ghost" id="copy">Copy results</button><span id="copied" class="hint"></span></div>
-<p class="mailnote" id="sendmsg">Your scores and mistakes come straight to me.</p>
-<div class="habits">
-<h3 style="font-size:20px;margin-top:22px">Three habits for a higher reading score</h3>
-<p><strong>Read and Select:</strong> decide fast. Many fake words have a real beginning and a wrong ending, so check the end of the word.</p>
-<p><strong>Read and Complete and Fill in the Blanks:</strong> read the whole sentence first, then check grammar (singular or plural? adjective or adverb?) and spelling before you move on.</p>
-<p><strong>Interactive Reading:</strong> read the sentences on both sides of a gap before you choose.</p>
-<p><strong>Homework:</strong> do one free practice test at <a href="https://englishtest.duolingo.com" style="color:var(--g)">https://englishtest.duolingo.com</a> and send me your reading results.</p>
+<!-- ================= LESSON 2 ================= -->
+<section class="lesson" id="lesson-2" hidden>
+<div class="card intro">
+<div class="lab">Lesson 2 · Completing texts</div>
+<h2>Read and Complete</h2>
+<p class="note" style="color:var(--ink)">By the end of this lesson you should be better at:</p>
+<ul><li>using the whole sentence to predict a missing word;</li><li>using meaning, grammar, the first letters and the words before and after the gap;</li><li>spotting your own common mistakes: wrong word form, spelling, or guessing too fast.</li></ul>
 </div>
+<div class="card" id="L2rc1"></div>
+<div class="card" id="L2rc2"></div>
+<div class="card" id="L2rc3"></div>
+<div class="card habits"><h3>Habits for this lesson</h3>
+<p><strong>Read the whole text first</strong>, then do the easy words.</p>
+<p><strong>Use the clues:</strong> the meaning, the grammar (singular or plural? adjective or adverb?), the first letters and the words before and after the gap.</p>
+<p><strong>Check the word form and spelling</strong> before you move on.</p>
+<p><strong>Never leave a gap empty:</strong> a wrong answer costs you no more than an empty one.</p></div>
+<div class="card res" data-lesson="2"></div>
 </section>
+
+<!-- ================= LESSON 3 ================= -->
+<section class="lesson" id="lesson-3" hidden>
+<div class="card intro">
+<div class="lab">Lesson 3 · Reading longer texts</div>
+<h2>Interactive Reading</h2>
+<p class="note" style="color:var(--ink)">By the end of this lesson you should be better at:</p>
+<ul><li>seeing how the six questions all use the same text;</li><li>skimming for the topic and main idea;</li><li>proving each answer with words from the text.</li></ul>
+</div>
+<div class="card" id="L3ir1"></div>
+<div class="card" id="L3ir2"></div>
+<div class="card" id="L3ir3"></div>
+<div class="card habits"><h3>Habits for this lesson</h3>
+<p><strong>Skim first:</strong> what is the text about, and how is it organised?</p>
+<p><strong>Complete the Sentences and Complete the Passage:</strong> read the sentences on both sides of a gap. The answer must fit the whole passage, not just one sentence.</p>
+<p><strong>Highlight the Answer:</strong> look for keywords from the question in the text. Highlight only the words that answer it: not too much, not too little.</p>
+<p><strong>Identify the Idea and Title the Passage:</strong> choose the answer that fits the whole text, not one small detail.</p></div>
+<div class="card res" data-lesson="3"></div>
+</section>
+
 </div></main>
-<footer><div class="wrap">Immersion English · English. For Living.<br>Practice built on the official DET question guide. Not an official Duolingo test.</div></footer>
+<footer><div class="wrap">Immersion English · English. For Living.<br>Practice built on the official DET question guide and teaching syllabus. Not an official Duolingo test.</div></footer>
 
 <script>
 {
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const R={},M={};
-function timer(sec,clock,bar,barW,onEnd){const t0=Date.now();let done=false;
+const R={},M={},NAMES={};
+function timer(sec,root,onEnd){const t0=Date.now();let done=false;const clock=root.querySelector('.clock'),bar=root.querySelector('.bar i'),barW=root.querySelector('.bar');
  const tick=()=>{if(done)return;const left=Math.max(0,sec-(Date.now()-t0)/1000);
-  $(clock).textContent=sec>=60?`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}`:`${Math.ceil(left)}s`;
-  $(bar).style.width=(left/sec*100)+'%';$(barW).classList.toggle('warn',left<sec*0.25);
+  clock.textContent=sec>=60?`${Math.floor(left/60)}:${String(Math.floor(left%60)).padStart(2,'0')}`:`${Math.ceil(left)}s`;
+  bar.style.width=(left/sec*100)+'%';barW.classList.toggle('warn',left<sec*0.25);
   if(left<=0){stop();onEnd();}};
- const iv=setInterval(tick,100);tick();
- function stop(){done=true;clearInterval(iv);}return {stop};}
-function mark(k){const a=document.querySelector(`#steps a[data-k="${k}"]`);if(a)a.classList.add('done');}
-function results(){
- const rows=[['Read and Select','rs'],['Fill in the Blanks','fb'],['Read and Complete','rc'],['Interactive Reading','ir']];
- const done=rows.filter(r=>R[r[1]]);
- $('resBox').innerHTML=done.length?'<table>'+rows.map(([n,k])=>`<tr><td>${n}</td><td>${R[k]?R[k][0]+' / '+R[k][1]:'not done yet'}</td></tr>`).join('')+'</table>':'<p>Your scores appear here as you finish each task.</p>';
- if(done.length===4)mark('res');resetSend();}
+ const iv=setInterval(tick,100);tick();function stop(){done=true;clearInterval(iv);}return {stop};}
+const head=(lab,h,p)=>`<div class="lab">${lab}</div><h2>${h}</h2><p>${p}</p>`;
+const play=(top)=>`<div class="play hide"><div class="top"><span class="cnt">${top||''}</span><span class="clock"></span></div><div class="bar"><i></i></div><div class="body"></div><div class="ctl row"></div></div><div class="out hide"></div>`;
+function finish(card,id,ok,tot,list,ret){R[id]=[ok,tot];results(id.slice(0,2));
+ const o=card.querySelector('.out');o.innerHTML=`<div class="score"><b>${ok} / ${tot}</b> correct${list}</div><div class="row"><button class="ghost again">Try again</button></div>`;
+ o.classList.remove('hide');o.querySelector('.again').onclick=ret;}
+const box=(n,cls)=>`<input class="lt ${cls||''}" maxlength="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n} missing letters" style="width:calc(${n}*(1ch + .32em) + 16px)">`;
 
-/* ---- Read and Select ---- */
-const RS=[['profound',1],['dilemmant',0],['notorious',1],['elaborous',0],['fluctuent',0],['inevitable',1],['compelling',1],['mandatious',0],['subtle',1],['transparal',0],['arbitrary',1],['prevalish',0],['fragile',1],['relevible',0],['substantial',1],['ambiguent',0],['persistent',1],['resilitude',0],['robust',1],['tranquine',0],['tremendous',1],['plorent',0],['cautious',1],['gratulous',0]];
-let ri=0,rAns=[],rT=null;
-function rsShow(){if(ri>=RS.length)return rsEnd();$('rsN').textContent=`Word ${ri+1} of ${RS.length}`;$('rsW').textContent=RS[ri][0];
- rT=timer(5,'rsT','rsBar','rsBarW',()=>rsAnswer(null));}
-function rsAnswer(v){if(ri>=RS.length)return;rT&&rT.stop();rAns.push(v);ri++;rsShow();}
-function rsEnd(){$('rsPlay').classList.add('hide');let ok=0;const wrong=[];
- RS.forEach(([w,real],i)=>{const a=rAns[i];if(a===real)ok++;else wrong.push(`<li><strong>${esc(w)}</strong> is ${real?'real':'fake'}${a===null?' (time ran out)':''}</li>`)});
- M.rs=RS.map(([w,real],i)=>rAns[i]===real?null:`${w}: ${real?'real':'fake'} (${rAns[i]===null?'time ran out':'you said '+(rAns[i]?'real':'fake')})`).filter(Boolean);R.rs=[ok,RS.length];mark('rs');results();
- $('rsOut').innerHTML=`<div class="score"><b>${ok} / ${RS.length}</b> correct${wrong.length?`<ul class="rev">${wrong.join('')}</ul>`:'<p class="ok">Perfect round!</p>'}</div><div class="row"><button class="ghost" id="rsAgain">Try again</button></div>`;
- $('rsOut').classList.remove('hide');$('rsAgain').onclick=rsStart;}
-function rsStart(){ri=0;rAns=[];$('rsIntro').classList.add('hide');$('rsOut').classList.add('hide');$('rsPlay').classList.remove('hide');rsShow();}
-$('rsGo').onclick=rsStart;$('rsY').onclick=()=>rsAnswer(1);$('rsNo').onclick=()=>rsAnswer(0);
-document.addEventListener('keydown',e=>{if($('rsPlay').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.repeat)return;const k=e.key.toLowerCase();if(k==='y')rsAnswer(1);if(k==='n')rsAnswer(0);});
+/* ---------- Read and Select ---------- */
+let rsLive=null;
+function RS(id,lab,h,p,words){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+ card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
+ const pl=card.querySelector('.play');pl.querySelector('.body').innerHTML='<div class="word"></div>';
+ pl.querySelector('.ctl').outerHTML='<div class="yn"><button class="y">Yes, real</button><button class="no n">No, fake</button></div><div class="hint" style="text-align:center;margin-top:10px">Keyboard: Y for yes, N for no</div>';
+ let i=0,ans=[],t=null;
+ const show=()=>{if(i>=words.length)return end();pl.querySelector('.cnt').textContent=`Word ${i+1} of ${words.length}`;pl.querySelector('.word').textContent=words[i][0];t=timer(5,pl,()=>answer(null));};
+ const answer=v=>{if(i>=words.length)return;t&&t.stop();ans.push(v);i++;show();};
+ const end=()=>{rsLive=null;pl.classList.add('hide');let ok=0;const wr=[],li=[];
+  words.forEach(([w,real],k)=>{const a=ans[k];if(a===real)ok++;else{li.push(`<li><strong>${esc(w)}</strong> is ${real?'real':'fake'}${a===null?' (time ran out)':''}</li>`);wr.push(`${w}: ${real?'real':'fake'} (${a===null?'time ran out':'you said '+(a?'real':'fake')})`);}});
+  M[id]=wr;finish(card,id,ok,words.length,li.length?`<ul class="rev">${li.join('')}</ul>`:'<p class="ok">Perfect round!</p>',start);};
+ const start=()=>{i=0;ans=[];card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');rsLive={answer};show();};
+ card.querySelector('.go').onclick=start;pl.querySelector('.y').onclick=()=>answer(1);pl.querySelector('.n').onclick=()=>answer(0);}
+document.addEventListener('keydown',e=>{if(!rsLive||e.repeat||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='y')rsLive.answer(1);if(k==='n')rsLive.answer(0);});
 
-/* ---- Fill in the Blanks ---- */
-const FB=[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","dis","close","details of the deal."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]];
-const box=(n,id)=>`<input class="lt" id="${id}" maxlength="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n} missing letters" style="width:calc(${n}*(1ch + .32em) + 16px)">`;
-let fi=0,fAns=[],fT=null;
-function fbShow(){if(fi>=FB.length)return fbEnd();const [a,p,m,b]=FB[fi];$('fbN').textContent=`Sentence ${fi+1} of ${FB.length}`;
- $('fbS').innerHTML=`${esc(a)} <span style="white-space:nowrap"><span class="pre">${esc(p)}</span>${box(m.length,'fbIn')}</span> ${esc(b)}`;
- const inp=$('fbIn');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')fbNext();};
- fT=timer(20,'fbT','fbBar','fbBarW',fbNext);}
-function fbNext(){if(fi>=FB.length)return;fT&&fT.stop();fAns.push(($('fbIn')?.value||'').trim().toLowerCase());fi++;fbShow();}
-function fbEnd(){$('fbPlay').classList.add('hide');let ok=0;const li=FB.map(([a,p,m,b],i)=>{const r=fAns[i]===m;if(r)ok++;
-  return `<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} ${esc(p)}<strong>${esc(m)}</strong>${r?'':` <span class="hint">(you typed: ${esc(p+(fAns[i]||'…'))})</span>`}</li>`}).join('');
- M.fb=FB.map(([a,p,m],i)=>fAns[i]===m?null:`${p}${m} (you typed: ${fAns[i]?p+fAns[i]:'nothing'})`).filter(Boolean);R.fb=[ok,FB.length];mark('fb');results();
- $('fbOut').innerHTML=`<div class="score"><b>${ok} / ${FB.length}</b> correct<ul class="rev">${li}</ul></div><div class="row"><button class="ghost" id="fbAgain">Try again</button></div>`;
- $('fbOut').classList.remove('hide');$('fbAgain').onclick=fbStart;}
-function fbStart(){fi=0;fAns=[];$('fbIntro').classList.add('hide');$('fbOut').classList.add('hide');$('fbPlay').classList.remove('hide');fbShow();}
-$('fbGo').onclick=fbStart;$('fbNext').onclick=fbNext;
+/* ---------- Fill in the Blanks ---------- */
+function FB(id,lab,h,p,items){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+ card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
+ const pl=card.querySelector('.play');pl.querySelector('.ctl').innerHTML='<button class="nx">Next</button>';
+ let i=0,ans=[],t=null;
+ const show=()=>{if(i>=items.length)return end();const [a,pf,m,b]=items[i];pl.querySelector('.cnt').textContent=`Sentence ${i+1} of ${items.length}`;
+  pl.querySelector('.body').innerHTML=`<div class="sent">${esc(a)} <span style="white-space:nowrap"><span class="pre">${esc(pf)}</span>${box(m.length,'fbin')}</span> ${esc(b)}</div>`;
+  const inp=pl.querySelector('.fbin');inp.focus();inp.onkeydown=e=>{if(e.key==='Enter')next();};t=timer(20,pl,next);};
+ const next=()=>{if(i>=items.length)return;t&&t.stop();const inp=pl.querySelector('.fbin');ans.push((inp?inp.value:'').trim().toLowerCase());i++;show();};
+ const end=()=>{pl.classList.add('hide');let ok=0;const wr=[];
+  const li=items.map(([a,pf,m],k)=>{const r=ans[k]===m;if(r)ok++;else wr.push(`${pf}${m} (you typed: ${ans[k]?pf+ans[k]:'nothing'})`);
+   return `<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} ${esc(pf)}<strong>${esc(m)}</strong>${r?'':` <span class="hint">(you typed: ${esc(ans[k]?pf+ans[k]:'nothing')})</span>`}</li>`}).join('');
+  M[id]=wr;finish(card,id,ok,items.length,`<ul class="rev">${li}</ul>`,start);};
+ const start=()=>{i=0;ans=[];card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');show();};
+ card.querySelector('.go').onclick=start;pl.querySelector('.nx').onclick=next;}
 
-/* ---- Read and Complete ---- */
-const RCT="In recent years, beekeeping has become surprisingly popular in large cities. Many people [presume] that bees need open countryside, but urban hives often [thrive]. Parks, gardens and balconies offer an [abundance] of flowers, and cities are [typically] warmer than the [surrounding] land. However, [experts] warn that too many hives in one area can [intensify] competition for food. Wild bees, whose numbers are already in [decline], may [struggle] to find [sufficient] pollen, and losing their natural [habitat] makes them even more [vulnerable]. Some beekeepers are [reluctant] to [acknowledge] the problem. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.";
-const RCW=[...RCT.matchAll(/\[(\w+)\]/g)].map(m=>m[1]);let rcT=null,rcDone=false;
-function rcBuild(){let n=0;$('rcP').innerHTML=esc(RCT).replace(/\[(\w+)\]/g,(_,w)=>{const k=Math.floor(w.length/2);return `<span style="white-space:nowrap"><span class="pre">${w.slice(0,k)}</span>${box(w.length-k,'rc'+(n++))}</span>`;});}
-function rcCheck(){if(rcDone)return;rcDone=true;rcT&&rcT.stop();let ok=0;
- RCW.forEach((w,i)=>{const k=Math.floor(w.length/2),el=$('rc'+i),v=el.value.trim().toLowerCase(),r=v===w.slice(k);if(r)ok++;el.disabled=true;el.classList.add(r?'r':'w');
-  if(!r)el.insertAdjacentHTML('afterend',`<span class="fix">${esc(w.slice(k))}</span>`);});
- M.rc=RCW.map((w,i)=>{const k=Math.floor(w.length/2),v=$('rc'+i).value.trim().toLowerCase();return v===w.slice(k)?null:`${w} (you typed: ${v?w.slice(0,k)+v:'nothing'})`;}).filter(Boolean);$('rcCheck').disabled=true;R.rc=[ok,RCW.length];mark('rc');results();
- $('rcOut').innerHTML=`<div class="score"><b>${ok} / ${RCW.length}</b> words correct. Corrections are in red in the text.</div><div class="row"><button class="ghost" id="rcAgain">Try again</button></div>`;
- $('rcOut').classList.remove('hide');$('rcAgain').onclick=rcStart;}
-function rcStart(){rcDone=false;rcBuild();$('rcCheck').disabled=false;$('rcIntro').classList.add('hide');$('rcOut').classList.add('hide');$('rcPlay').classList.remove('hide');$('rc0').focus();
- document.querySelectorAll('#rcP input').forEach((el,i,a)=>el.addEventListener('input',()=>{if(el.value.length>=el.maxLength&&a[i+1])a[i+1].focus();}));
- rcT=timer(180,'rcT','rcBar','rcBarW',rcCheck);}
-$('rcGo').onclick=rcStart;$('rcCheck').onclick=rcCheck;
+/* ---------- Read and Complete ---------- */
+function RC(id,lab,h,p,title,text){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+ card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
+ const pl=card.querySelector('.play');const words=[...text.matchAll(/\[(\w+)\]/g)].map(m=>m[1]);
+ pl.querySelector('.cnt').textContent=`${words.length} words`;pl.querySelector('.ctl').innerHTML='<button class="ck">Check</button>';
+ let t=null,done=false;
+ const build=()=>{let n=0;pl.querySelector('.body').innerHTML=`<div class="pass"><h3>${esc(title)}</h3><div>${esc(text).replace(/\[(\w+)\]/g,(_,w)=>{const k=Math.floor(w.length/2);n++;return `<span style="white-space:nowrap"><span class="pre">${w.slice(0,k)}</span>${box(w.length-k,'rcin')}</span>`;})}</div></div>`;
+  const ins=[...pl.querySelectorAll('.rcin')];ins.forEach((el,k)=>el.addEventListener('input',()=>{if(el.value.length>=el.maxLength&&ins[k+1])ins[k+1].focus();}));return ins;};
+ const check=()=>{if(done)return;done=true;t&&t.stop();let ok=0;const wr=[];
+  [...pl.querySelectorAll('.rcin')].forEach((el,k)=>{const w=words[k],c=Math.floor(w.length/2),v=el.value.trim().toLowerCase(),r=v===w.slice(c);if(r)ok++;else wr.push(`${w} (you typed: ${v?w.slice(0,c)+v:'nothing'})`);
+   el.disabled=true;el.classList.add(r?'r':'w');if(!r)el.insertAdjacentHTML('afterend',`<span class="fix">${esc(w.slice(c))}</span>`);});
+  pl.querySelector('.ck').disabled=true;M[id]=wr;finish(card,id,ok,words.length,'. Corrections are in red in the text.',start);};
+ const start=()=>{done=false;const ins=build();pl.querySelector('.ck').disabled=false;card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');ins[0].focus();t=timer(180,pl,check);};
+ card.querySelector('.go').onclick=start;pl.querySelector('.ck').onclick=check;}
 
-/* ---- Interactive Reading ---- */
-const G=[['misunderstood','misled','mistaken'],['regard','think','believe'],['inadequate','insufficient','incapable'],['short-lived','shortened','short-handed'],['target','aim','point']];
-const MISS=['This is why simply buying a planner or downloading a new app rarely solves the problem.','Many famous writers were known for missing their deadlines.','Time management courses have become popular in many companies.','Some tasks, of course, are genuinely enjoyable.'];
-const IDEA=['Procrastination is mainly caused by poor planning.','Procrastination is linked to feelings, so the best solutions deal with those feelings.','People who procrastinate are usually lazy.','Apps are the best way to stop procrastinating.'];
-const TITLE=['The History of Time Management','How Our Feelings Make Us Put Things Off','Lazy People at Work','Planning Your Week'];
-const P=['Almost everyone puts things off from time to time, but procrastination is often ','{0}','. Many people see it as a sign of laziness or poor time management. Psychologists, however, increasingly ','{1}',' it as a problem of emotion rather than organisation. When a task makes us feel anxious, bored or ','{2}',', putting it off brings immediate relief. Unfortunately, this relief is ','{3}',', and the task usually becomes more stressful the longer we avoid it. ','{GAP}',' Researchers suggest that the most effective strategies ','{4}',' these feelings directly. Breaking a task into very small steps, for example, makes it seem less threatening. Being kind to ourselves after we have procrastinated also appears to help, because guilt tends to make the next delay more likely.'];
-const KEY={gaps:G.map(g=>g[0]),miss:0,h3:['brings','immediate','relief'],h4:['guilt'],idea:1,title:1};
-let qi=0,irA={},irT=null,pick=null,hl=new Set();
-const shuf=(a,seed)=>a.map((v,i)=>[v,(i*7+seed)%a.length]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
-function fullText(){return P.map(s=>s==='{GAP}'?MISS[KEY.miss]:/^\{\d\}$/.test(s)?G[+s[1]][0]:s).join('');}
-function tokens(){const words=fullText().split(/(\s+)/);let n=0;return words.map(w=>/\s+/.test(w)?w:`<span class="tok" data-i="${n++}" data-w="${esc(w.replace(/[^\w’'-]/g,'').toLowerCase())}">${esc(w)}</span>`).join('');}
-const QS=['Complete the sentences: choose the best word for each gap.','Complete the passage: choose the sentence that fills the gap.','Highlight the answer: why does putting a task off feel good at first? Click the words in the text.','Highlight the answer: what makes the next delay more likely? Click the word in the text.','Identify the idea: which idea is expressed in the text?','Title the passage: choose the best title.'];
-function irShow(){$('irN').textContent=`Question ${qi+1} of 6`;$('irQ').textContent=QS[qi];$('irOpts').innerHTML='';pick=null;hl=new Set();
- if(qi===0){$('irText').innerHTML=P.map(s=>s==='{GAP}'?'<span class="gapbox">[ gap ]</span>':/^\{\d\}$/.test(s)?`<select id="g${s[1]}" aria-label="Gap ${+s[1]+1}"><option value="">(${+s[1]+1}) choose…</option>${shuf(G[+s[1]],+s[1]+1).map(o=>`<option>${o}</option>`).join('')}</select>`:esc(s)).join('');}
- else if(qi===1){$('irText').innerHTML=P.map(s=>s==='{GAP}'?'<span class="gapbox">[ gap ]</span>':/^\{\d\}$/.test(s)?`<strong>${G[+s[1]][0]}</strong>`:esc(s)).join('');opts(MISS.map((m,i)=>'ABCD'[i]+'. '+m));}
- else if(qi<4){$('irText').innerHTML=tokens();$('irText').querySelectorAll('.tok').forEach(t=>t.onclick=()=>{const i=t.dataset.i;hl.has(i)?hl.delete(i):hl.add(i);t.classList.toggle('on');});}
- else{$('irText').innerHTML=esc(fullText());opts((qi===4?IDEA:TITLE).map((m,i)=>'ABCD'[i]+'. '+m));}}
-function opts(list){$('irOpts').innerHTML=list.map((t,i)=>`<button data-i="${i}">${esc(t)}</button>`).join('');$('irOpts').querySelectorAll('button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;$('irOpts').querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));});}
-function hlWords(){return [...hl].sort((a,b)=>a-b).map(i=>$('irText').querySelector(`.tok[data-i="${i}"]`).dataset.w);}
-function irNext(){
- if(qi===0)irA.gaps=G.map((_,i)=>$('g'+i).value);
- else if(qi===1)irA.miss=pick;
- else if(qi===2)irA.h3=hlWords();else if(qi===3)irA.h4=hlWords();
- else if(qi===4)irA.idea=pick;else if(qi===5)irA.title=pick;
- qi++;if(qi>=6)irEnd();else irShow();}
-function hlOk(sel,tgt){return tgt.every(w=>sel.includes(w))&&sel.length<=tgt.length+2;}
-function irEnd(){irT&&irT.stop();$('irPlay').classList.add('hide');const g=irA.gaps||[];let ok=0,tot=10;const li=[],wr=[];
- G.forEach((o,i)=>{const r=g[i]===o[0];if(r)ok++;else wr.push(`Gap ${i+1}: ${o[0]} (you chose: ${g[i]||'nothing'})`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} Gap ${i+1}: <strong>${o[0]}</strong>${r?'':` (you chose: ${esc(g[i]||'nothing')})`}</li>`);});
- const one=(lab,r,ans)=>{if(r)ok++;else wr.push(`${lab}: the answer is ${ans}`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} ${lab}: <strong>${esc(ans)}</strong></li>`);};
- one('Missing sentence',irA.miss===KEY.miss,'A. '+MISS[0]);
- one('Highlight 1',hlOk(irA.h3||[],KEY.h3),'brings immediate relief');
- one('Highlight 2',hlOk(irA.h4||[],KEY.h4),'guilt');
- one('Main idea',irA.idea===KEY.idea,'B. '+IDEA[1]);
- one('Title',irA.title===KEY.title,'B. '+TITLE[1]);
- M.ir=wr;R.ir=[ok,tot];mark('ir');results();
- $('irOut').innerHTML=`<div class="score"><b>${ok} / ${tot}</b> correct<ul class="rev">${li.join('')}</ul></div><div class="row"><button class="ghost" id="irAgain">Try again</button></div>`;
- $('irOut').classList.remove('hide');$('irAgain').onclick=irStart;}
-function irStart(){qi=0;irA={};$('irIntro').classList.add('hide');$('irOut').classList.add('hide');$('irPlay').classList.remove('hide');irShow();
- irT=timer(480,'irT','irBar','irBarW',()=>{while(qi<6){irNext();}});}
-$('irGo').onclick=irStart;$('irNext').onclick=irNext;
+/* ---------- Interactive Reading ---------- */
+/* d: {mins, p1 (with {0}.. gaps), opts [[correct,wrong,wrong]..], miss [4], missKey, p2, hl [[question,[answer words]],x2], idea [4], ideaKey, titles [4], titleKey} */
+function IR(id,lab,h,p,d){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+ card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
+ const pl=card.querySelector('.play');pl.querySelector('.body').innerHTML='<div class="q"></div><div class="irp"></div><div class="opts"></div>';pl.querySelector('.ctl').innerHTML='<button class="nx">Continue</button>';
+ const Q=['Complete the sentences: choose the best word for each gap.','Complete the passage: choose the sentence that fills the gap.','Highlight the answer: '+d.hl[0][0]+' Click the words in the text.','Highlight the answer: '+d.hl[1][0]+' Click the words in the text.','Identify the idea: which idea is expressed in the text?','Title the passage: choose the best title.'];
+ const shuf=(a,s)=>a.map((v,k)=>[v,(k*7+s)%a.length]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
+ const fill1=()=>d.p1.replace(/\{(\d)\}/g,(_,n)=>d.opts[+n][0]);
+ const full=()=>fill1()+' '+d.miss[d.missKey]+' '+d.p2;
+ let q=0,A={},t=null,pick=null,hl=new Set();
+ const txt=pl.querySelector('.irp'),ops=pl.querySelector('.opts');
+ const opts=list=>{ops.innerHTML=list.map((s,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(s)}</button>`).join('');ops.querySelectorAll('button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;ops.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));});};
+ const show=()=>{pl.querySelector('.cnt').textContent=`Question ${q+1} of 6`;pl.querySelector('.q').textContent=Q[q];ops.innerHTML='';pick=null;hl=new Set();
+  if(q===0){txt.innerHTML=esc(d.p1).replace(/\{(\d)\}/g,(_,n)=>`<select class="gs" aria-label="Gap ${+n+1}"><option value="">(${+n+1}) choose…</option>${shuf(d.opts[+n],+n+1).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`);}
+  else if(q===1){txt.innerHTML=esc(fill1())+' <span class="gapbox">[ missing sentence ]</span> '+esc(d.p2);opts(d.miss);}
+  else if(q<4){let n=0;txt.innerHTML=full().split(/(\s+)/).map(w=>/\s+/.test(w)?w:`<span class="tok" data-i="${n++}" data-w="${esc(w.replace(/[^\w’'-]/g,'').toLowerCase())}">${esc(w)}</span>`).join('');
+   txt.querySelectorAll('.tok').forEach(s=>s.onclick=()=>{const k=s.dataset.i;hl.has(k)?hl.delete(k):hl.add(k);s.classList.toggle('on');});}
+  else{txt.innerHTML=esc(full());opts(q===4?d.idea:d.titles);}};
+ const hlw=()=>[...hl].sort((a,b)=>a-b).map(k=>txt.querySelector(`.tok[data-i="${k}"]`).dataset.w);
+ const next=()=>{if(q===0)A.g=[...txt.querySelectorAll('.gs')].map(s=>s.value);else if(q===1)A.m=pick;else if(q===2)A.h1=hlw();else if(q===3)A.h2=hlw();else if(q===4)A.i=pick;else A.t=pick;
+  q++;if(q>=6)end();else show();};
+ const hlOk=(sel,tg)=>tg.every(w=>sel.includes(w))&&sel.length<=tg.length+2;
+ const end=()=>{t&&t.stop();pl.classList.add('hide');const g=A.g||[];let ok=0;const li=[],wr=[];
+  d.opts.forEach((o,k)=>{const r=g[k]===o[0];if(r)ok++;else wr.push(`Gap ${k+1}: ${o[0]} (you chose: ${g[k]||'nothing'})`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} Gap ${k+1}: <strong>${esc(o[0])}</strong>${r?'':` (you chose: ${esc(g[k]||'nothing')})`}</li>`);});
+  const one=(lab,r,ans)=>{if(r)ok++;else wr.push(`${lab}: the answer is ${ans}`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} ${lab}: <strong>${esc(ans)}</strong></li>`);};
+  one('Missing sentence',A.m===d.missKey,'ABCD'[d.missKey]+'. '+d.miss[d.missKey]);
+  one('Highlight 1',hlOk(A.h1||[],d.hl[0][1]),d.hl[0][2]);one('Highlight 2',hlOk(A.h2||[],d.hl[1][1]),d.hl[1][2]);
+  one('Main idea',A.i===d.ideaKey,'ABCD'[d.ideaKey]+'. '+d.idea[d.ideaKey]);one('Title',A.t===d.titleKey,'ABCD'[d.titleKey]+'. '+d.titles[d.titleKey]);
+  M[id]=wr;finish(card,id,ok,d.opts.length+5,`<ul class="rev">${li.join('')}</ul>`,start);};
+ const start=()=>{q=0;A={};card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');show();
+  t=timer(d.mins*60,pl,()=>{while(q<6)next();});};
+ card.querySelector('.go').onclick=start;pl.querySelector('.nx').onclick=next;}
 
-/* ---- Results ---- */
-const names={rs:'Read and Select',fb:'Fill in the Blanks',rc:'Read and Complete',ir:'Interactive Reading'};
-function resText(){return 'Reading for 130: my results\n\n'+Object.keys(names).map(k=>`${names[k]}: ${R[k]?R[k][0]+'/'+R[k][1]:'not done'}`+(M[k]&&M[k].length?'\nMistakes:\n'+M[k].map(x=>'- '+x).join('\n'):'')).join('\n\n');}
-/* results go to Lenny through Netlify Forms (the same "det-practice-results" form as the DET Practice Room) */
-let sent=false;
-const say=t=>{$('sendmsg').textContent=t;};
-function resetSend(){if(sent){sent=false;$('send').disabled=false;$('send').textContent='Send my results';say('You have new results. Send them to me again.');}}
-$('send').onclick=async()=>{const nm=$('nm').value.trim();
- if(!nm){say('Type your name first, so I know who sent it.');$('nm').focus();return;}
- if(sent)return;const b=$('send');b.disabled=true;b.textContent='Sending…';
- const body=new URLSearchParams({'form-name':'det-practice-results','subject':'Reading for 130 results: '+nm,'student-name':nm,
-  'practice-score':Object.keys(names).map(k=>`${names[k]} ${R[k]?R[k][0]+'/'+R[k][1]:'not done'}`).join(', '),'results':resText(),'bot-field':''});
- try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});
-  if(!r.ok)throw new Error(r.status);sent=true;b.textContent='Sent';say('Sent. Thank you! We\'ll go through your mistakes together.');}
- catch(e){b.disabled=false;b.textContent='Try again';say('That didn\'t send. Check your internet and try again. If it still won\'t send, press Copy results and email them to me at immersionenglish.ie@gmail.com.');}};
-$('copy').onclick=async()=>{
- const txt=resText();
- try{await navigator.clipboard.writeText(txt);$('copied').textContent='Copied. Paste it into a message to me.';}
- catch(e){$('copied').textContent=txt.replace(/\n/g,' · ');}};
-document.querySelector('#steps a[data-k="t1"]').addEventListener('click',()=>mark('t1'));
+/* ================= CONTENT ================= */
+RS('L1rs1','Round 1 · Read and Select, first try','Real word or fake word?','18 words, five seconds each, like the real test. If the time runs out, it counts as wrong. Afterwards, tell me which words you weren’t sure about.',
+[['profound',1],['dilemmant',0],['notorious',1],['elaborous',0],['fluctuent',0],['inevitable',1],['compelling',1],['mandatious',0],['subtle',1],['transparal',0],['arbitrary',1],['prevalish',0],['fragile',1],['relevible',0],['substantial',1],['ambiguent',0],['persistent',1],['tranquine',0]]);
+RS('L1rs2','Round 2 · Read and Select, second try','Read, check, decide','18 new words. This time use the process: read the word, ask if it looks like a real English word, notice the spelling and the ending, then decide quickly.',
+[['robust',1],['resilitude',0],['eloquate',0],['tremendous',1],['cautious',1],['plorent',0],['fierce',1],['gratulous',0],['hostile',1],['obstinal',0],['diligous',0],['immense',1],['mediocrate',0],['vibrant',1],['frivolant',0],['genuine',1],['versatial',0],['thorough',1]]);
+FB('L1fb1','Round 3 · Fill in the Blanks','Finish the word','8 sentences, 20 seconds each. Try it on your own first. Type the missing letters, then press Enter or Next. Spelling must be correct.',
+[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","dis","close","details of the deal."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]]);
+RS('L1rs3','Final round, part 1 · Read and Select','Show what you’ve learned','9 words. Use everything from today.',
+[['viable',1],['lucidate',0],['mutual',1],['pragmatous',0],['ambivalish',0],['prominent',1],['rapidous',0],['evident',1],['intactual',0]]);
+FB('L1fb2','Final round, part 2 · Fill in the Blanks','Last four sentences','4 sentences, 20 seconds each.',
+[["Prices have risen","ste","adily","over the past decade."],["The report was based on a","deta","iled","analysis of the data."],["Volunteers play a","cru","cial","role in the festival."],["She was","relu","ctant","to admit that she had made a mistake."]]);
+
+RC('L2rc1','Round 1 · Read and Complete, first try','City Bees','Three minutes. Try it on your own first: read the whole text, do the easy words first, then press Check.','City Bees',
+'In recent years, beekeeping has become surprisingly popular in large cities. Many people [presume] that bees need open countryside, but urban hives often [thrive]. Parks, gardens and balconies offer an [abundance] of flowers, and cities are [typically] warmer than the [surrounding] land. However, [experts] warn that too many hives in one area can [intensify] competition for food. Wild bees, whose numbers are already in [decline], may [struggle] to find [sufficient] pollen, and losing their natural [habitat] makes them even more [vulnerable]. Some beekeepers are [reluctant] to [acknowledge] the problem. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.');
+RC('L2rc2','Round 2 · Read and Complete, find the clues','The Four-Day Week','Three minutes. Before you type each word, tell me which words in the sentence helped you: the meaning, the grammar or the words around the gap.','The Four-Day Week',
+'Several companies have recently tested a four-day working week. The [outcomes] have been [largely] positive. Most employees reported feeling less [anxious], and many firms found that [productivity] remained [stable] or even [rose]. Critics, however, [argue] that the model is not [viable] for every [sector]. Hospitals and schools, for [instance], cannot simply close for an extra day. Supporters [respond] that [flexible] rotas could [overcome] this [obstacle]. It remains to be seen whether the idea will spread more widely.');
+RC('L2rc3','Final round · Read and Complete','Learning a Language as an Adult','Three minutes, like the real test. When you finish, compare this score with Round 1.','Learning a Language as an Adult',
+'Many people believe that adults find it harder than children to learn a new language. Research [suggests] that this is only [partly] true. Children [tend] to achieve a more natural [accent], but adults often learn grammar more [rapidly] because they can [apply] rules [consciously]. For adults, the main [barrier] is often [limited] time rather than [ability]. Learners who study a little every day [generally] make [consistent] progress. In short, it is never too late to start.');
+
+IR('L3ir1','Round 1 · Interactive Reading, first try','Why We Put Things Off','Six questions about one text, seven minutes for all six. Try it on your own first. You can’t go back.',
+{mins:7,p1:'Almost everyone puts things off from time to time, but procrastination is often {0}. Many people see it as a sign of laziness or poor time management. Psychologists, however, increasingly {1} it as a problem of emotion rather than organisation. When a task makes us feel anxious, bored or {2}, putting it off brings immediate relief. Unfortunately, this relief is {3}, and the task usually becomes more stressful the longer we avoid it.',
+opts:[['misunderstood','misled','mistaken'],['regard','think','believe'],['inadequate','insufficient','incapable'],['short-lived','shortened','short-handed']],
+miss:['This is why simply buying a planner or downloading a new app rarely solves the problem.','Many famous writers were known for missing their deadlines.','Time management courses have become popular in many companies.','Some tasks, of course, are genuinely enjoyable.'],missKey:0,
+p2:'Researchers suggest that the most effective strategies target these feelings directly. Breaking a task into very small steps, for example, makes it seem less threatening. Being kind to ourselves after we have procrastinated also appears to help, because guilt tends to make the next delay more likely.',
+hl:[['Why does putting a task off feel good at first?',['brings','immediate','relief'],'brings immediate relief'],['What makes the next delay more likely?',['guilt'],'guilt']],
+idea:['Procrastination is mainly caused by poor planning.','Procrastination is linked to feelings, so the best solutions deal with those feelings.','People who procrastinate are usually lazy.','Apps are the best way to stop procrastinating.'],ideaKey:1,
+titles:['The History of Time Management','How Our Feelings Make Us Put Things Off','Lazy People at Work','Planning Your Week'],titleKey:1});
+IR('L3ir2','Round 2 · Interactive Reading, prove it','The Last Bus','Seven minutes. This time, for every answer, show me the words in the text that prove it.',
+{mins:7,p1:'When Maria missed the last bus home, she was {0} with herself. She had stayed late at the library to {1} her essay, and now she faced a long walk through an {2} part of the city. Her phone battery was almost {3}, so she could not call a taxi. She set off {4}, following the river towards the centre.',
+opts:[['furious','delighted','careless'],['finish','close','stop'],['unfamiliar','unaware','uncertain'],['dead','died','killed'],['reluctantly','reluctance','reluctant']],
+miss:['The library was open until ten o’clock every evening.','Taxis in the city are expensive at night.','Halfway there, she noticed a small light shining from a boat on the water.','She had never enjoyed writing essays.'],missKey:2,
+p2:'An old man was sitting on the deck, mending a fishing net. He waved and asked if she was lost. When she explained, he laughed and offered to take her across the river, which would save her almost an hour. Ten minutes later she was standing outside her own front door. She never missed the last bus again, but she often walked along the river, hoping to see the old man and thank him properly.',
+hl:[['Why could Maria not call a taxi?',['phone','battery','almost','dead'],'her phone battery was almost dead'],['How much time did the boat trip save her?',['an','hour'],'almost an hour']],
+idea:['A stranger’s kindness turned a bad evening into a good one.','Missing the last bus can be dangerous.','Old boats are often used to carry passengers at night.','Students should not stay late at the library.'],ideaKey:0,
+titles:['A Long Night at the Library','How to Choose a Taxi','The History of River Boats','Help from the River'],titleKey:3});
+IR('L3ir3','Final round · Interactive Reading','Tiny Forests','Eight minutes, like the real test. Use every habit from today.',
+{mins:8,p1:'In crowded cities, there is rarely space for large parks. However, a growing number of councils are {0} with “tiny forests”, which are no bigger than a tennis court. Hundreds of native trees are planted close together, so they {1} for light and grow {2} quickly. Within a few years, these small woods can {3} birds, insects and other wildlife, {4} a habitat in the middle of the city. They also help to cool the {5} streets in summer.',
+opts:[['experimenting','experiencing','expecting'],['compete','complete','compare'],['remarkably','remarkable','remark'],['attract','attend','attach'],['creating','creation','creative'],['surrounding','surrounded','surroundings']],
+miss:['Tennis is a popular sport in many European countries.','Not everyone, however, is convinced that they are worth the cost.','Birds usually build their nests in spring.','Large parks are the best place to go for a walk.'],missKey:1,
+p2:'Critics point out that the trees need regular care in their first years, and that a small wood cannot replace a large, mature forest. Supporters accept this, but they argue that tiny forests are a cheap and practical way to bring nature closer to people who would otherwise rarely see it. For many residents, simply watching the trees grow has become a source of pride.',
+hl:[['How big is a tiny forest?',['no','bigger','than','tennis','court'],'no bigger than a tennis court'],['What do the trees need in their first years?',['regular','care'],'regular care']],
+idea:['Tiny forests are replacing large parks in most cities.','Tiny forests are too expensive to be useful.','Tiny forests bring several benefits to cities, although they have limits.','Birds and insects prefer cities to the countryside.'],ideaKey:2,
+titles:['Small Woods, Big Benefits','How to Grow a Tennis Court','Why Cities Are Too Hot','The End of the City Park'],titleKey:0});
+
+/* ================= RESULTS (one card per lesson) ================= */
+const LESSON={1:['L1rs1','L1rs2','L1fb1','L1rs3','L1fb2'],2:['L2rc1','L2rc2','L2rc3'],3:['L3ir1','L3ir2','L3ir3']};
+const LTITLE={1:'Lesson 1 · Reading quickly and accurately',2:'Lesson 2 · Completing texts',3:'Lesson 3 · Reading longer texts'};
+let savedName='';try{savedName=localStorage.getItem('ie-reading-name')||'';}catch(e){}
+document.querySelectorAll('.res').forEach(card=>{const L=card.dataset.lesson;
+ card.innerHTML=`<div class="lab">Results</div><h2>Send me your results</h2><div class="tbl"><p class="note">Your scores appear here as you finish each round.</p></div>
+ <label class="fl" for="b${L}">One thing I did better by the end of the lesson</label><textarea class="fin" id="b${L}"></textarea>
+ <label class="fl" for="p${L}">One thing I still need to practise</label><textarea class="fin" id="p${L}"></textarea>
+ <label class="fl" for="n${L}">Your name</label><input class="fin nm" id="n${L}" autocomplete="name" maxlength="80">
+ <div class="row"><button class="send">Send my results</button><button class="ghost copy">Copy results</button><span class="hint copied"></span></div>
+ <p class="msg">Your scores, mistakes and notes come straight to me.</p>`;
+ const nm=card.querySelector('.nm');nm.value=savedName;nm.addEventListener('input',()=>document.querySelectorAll('.res .nm').forEach(x=>{if(x!==nm)x.value=nm.value;}));
+ const text=()=>{const ids=LESSON[L];return `Reading for 130: ${LTITLE[L]}\n\n`+ids.map(id=>`${NAMES[id]}: ${R[id]?R[id][0]+'/'+R[id][1]:'not done'}`+(M[id]&&M[id].length?'\nMistakes:\n'+M[id].map(x=>'- '+x).join('\n'):'')).join('\n\n')
+  +`\n\nOne thing I did better: ${card.querySelector('#b'+L).value.trim()||'-'}\nOne thing I still need to practise: ${card.querySelector('#p'+L).value.trim()||'-'}`;};
+ const msg=t=>{card.querySelector('.msg').textContent=t;};let sent=false;const sb=card.querySelector('.send');
+ card.reset=()=>{if(sent){sent=false;sb.disabled=false;sb.textContent='Send my results';msg('You have new results. Send them to me again.');}};
+ sb.onclick=async()=>{const n=nm.value.trim();if(!n){msg('Type your name first, so I know who sent it.');nm.focus();return;}
+  try{localStorage.setItem('ie-reading-name',n);}catch(e){}
+  if(sent)return;sb.disabled=true;sb.textContent='Sending…';
+  const body=new URLSearchParams({'form-name':'det-practice-results','subject':`Reading for 130, lesson ${L} results: ${n}`,'student-name':n,
+   'practice-score':LESSON[L].map(id=>`${NAMES[id]} ${R[id]?R[id][0]+'/'+R[id][1]:'not done'}`).join(', '),'results':text(),'bot-field':''});
+  try{const r=await fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:body.toString()});if(!r.ok)throw new Error(r.status);
+   sent=true;sb.textContent='Sent';msg('Sent. Thank you! We’ll go through your mistakes together.');}
+  catch(e){sb.disabled=false;sb.textContent='Try again';msg('That didn’t send. Check your internet and try again. If it still won’t send, press Copy results and email them to me at immersionenglish.ie@gmail.com.');}};
+ card.querySelector('.copy').onclick=async()=>{const t=text();try{await navigator.clipboard.writeText(t);card.querySelector('.copied').textContent='Copied.';}catch(e){card.querySelector('.copied').textContent=t.replace(/\n/g,' · ');}};
+});
+function results(pref){const L=pref[1],card=document.querySelector(`.res[data-lesson="${L}"]`);if(!card)return;
+ const ids=LESSON[L];card.querySelector('.tbl').innerHTML='<table>'+ids.map(id=>`<tr><td>${esc(NAMES[id])}</td><td>${R[id]?R[id][0]+' / '+R[id][1]:'not done yet'}</td></tr>`).join('')+'</table>';
+ card.reset&&card.reset();}
+
+/* ================= lesson tabs (#lesson-1, #lesson-2, #lesson-3) ================= */
+function route(){const m=/^#lesson-([123])$/.exec(location.hash);const L=m?m[1]:'1';
+ document.querySelectorAll('.lesson').forEach(s=>s.hidden=s.id!=='lesson-'+L);
+ document.querySelectorAll('#tabs a').forEach(a=>a.classList.toggle('on',a.dataset.l===L));}
+window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});route();
 }
 </script>
 <!-- Netlify Forms reads this hidden form at deploy time to learn the fields. The page sends results with fetch, above. -->
