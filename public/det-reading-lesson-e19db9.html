@@ -230,7 +230,7 @@ function RC(id,lab,h,p,title,text){const card=$(id);NAMES[id]=lab.replace(' · '
  const check=()=>{if(done)return;done=true;t&&t.stop();let ok=0;const wr=[];
   [...pl.querySelectorAll('.rcin')].forEach((el,k)=>{const g=gaps[k],v=el.value.trim(),r=uk(g.pre+v)===uk(g.w);if(r)ok++;else wr.push(`${g.w} (you typed: ${v?g.pre+v:'nothing'})`);
    el.disabled=true;el.classList.add(r?'r':'w');if(!r)el.insertAdjacentHTML('afterend',`<span class="fix">${esc(g.rest)}</span>`);});
-  pl.querySelector('.ck').disabled=true;M[id]=wr;finish(card,id,ok,gaps.length,'. Corrections are in red in the text.',start);};
+  pl.querySelector('.ck').disabled=true;M[id]=wr;finish(card,id,ok,gaps.length,wr.length?'. Corrections are in red in the text.':'. Well done.',start);};
  const start=()=>{done=false;const ins=build();pl.querySelector('.ck').disabled=false;card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');ins[0].focus();t=timer(180,pl,check);};
  card.querySelector('.go').onclick=start;pl.querySelector('.ck').onclick=check;}
 
