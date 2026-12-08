@@ -198,7 +198,7 @@ function results(){
  if(done.length===4)mark('res');resetSend();}
 
 /* ---- Read and Select ---- */
-const RS=[['meticulous',1],['conspicable',0],['ubiquitous',1],['tenacitous',0],['cumbersome',1],['frugative',0],['plausible',1],['discernate',0],['deterious',0],['lucrative',1],['perplexity',1],['meticulant',0],['conspicuous',1],['ubiquent',0],['frugal',1],['resilitude',0],['tenacious',1],['inadvertal',0],['discern',1],['cumbersive',0],['deleterious',1],['plausitive',0],['inadvertent',1],['perplexage',0]];
+const RS=[['profound',1],['fragilous',0],['notorious',1],['substantic',0],['robustive',0],['inevitable',1],['compelling',1],['persistate',0],['subtle',1],['cautiate',0],['arbitrary',1],['notorive',0],['fragile',1],['tremendant',0],['substantial',1],['profoundate',0],['persistent',1],['inevitive',0],['robust',1],['compellant',0],['tremendous',1],['subtlous',0],['cautious',1],['arbitrous',0]];
 let ri=0,rAns=[],rT=null;
 function rsShow(){if(ri>=RS.length)return rsEnd();$('rsN').textContent=`Word ${ri+1} of ${RS.length}`;$('rsW').textContent=RS[ri][0];
  rT=timer(5,'rsT','rsBar','rsBarW',()=>rsAnswer(null));}
@@ -213,7 +213,7 @@ $('rsGo').onclick=rsStart;$('rsY').onclick=()=>rsAnswer(1);$('rsNo').onclick=()=
 document.addEventListener('keydown',e=>{if($('rsPlay').classList.contains('hide')||e.target.tagName==='INPUT')return;if(e.repeat)return;const k=e.key.toLowerCase();if(k==='y')rsAnswer(1);if(k==='n')rsAnswer(0);});
 
 /* ---- Fill in the Blanks ---- */
-const FB=[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","comm","ent","on the rumours."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]];
+const FB=[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","dis","close","details of the deal."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]];
 const box=(n,id)=>`<input class="lt" id="${id}" maxlength="${n}" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="${n} missing letters" style="width:calc(${n}*(1ch + .32em) + 16px)">`;
 let fi=0,fAns=[],fT=null;
 function fbShow(){if(fi>=FB.length)return fbEnd();const [a,p,m,b]=FB[fi];$('fbN').textContent=`Sentence ${fi+1} of ${FB.length}`;
@@ -230,7 +230,7 @@ function fbStart(){fi=0;fAns=[];$('fbIntro').classList.add('hide');$('fbOut').cl
 $('fbGo').onclick=fbStart;$('fbNext').onclick=fbNext;
 
 /* ---- Read and Complete ---- */
-const RCT="In recent years, beekeeping has become surprisingly popular in large cities. Many [people] assume that [bees] need open [countryside], but urban [hives] often do [remarkably] well. Parks, [gardens] and balconies [offer] a wide [variety] of flowers, and cities are usually [warmer] than the surrounding land. However, [experts] warn that too many hives in one area can [create] competition for food. Wild bees, which are [already] declining, may [struggle] to find [enough] pollen. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.";
+const RCT="In recent years, beekeeping has become surprisingly popular in large cities. Many people [presume] that bees need open countryside, but urban hives often [thrive]. Parks, gardens and balconies offer an [abundance] of flowers, and cities are [typically] warmer than the [surrounding] land. However, [experts] warn that too many hives in one area can [intensify] competition for food. Wild bees, whose numbers are already in [decline], may [struggle] to find [sufficient] pollen, and losing their natural [habitat] makes them even more [vulnerable]. Some beekeepers are [reluctant] to [acknowledge] the problem. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.";
 const RCW=[...RCT.matchAll(/\[(\w+)\]/g)].map(m=>m[1]);let rcT=null,rcDone=false;
 function rcBuild(){let n=0;$('rcP').innerHTML=esc(RCT).replace(/\[(\w+)\]/g,(_,w)=>{const k=Math.floor(w.length/2);return `<span style="white-space:nowrap"><span class="pre">${w.slice(0,k)}</span>${box(w.length-k,'rc'+(n++))}</span>`;});}
 function rcCheck(){if(rcDone)return;rcDone=true;rcT&&rcT.stop();let ok=0;
