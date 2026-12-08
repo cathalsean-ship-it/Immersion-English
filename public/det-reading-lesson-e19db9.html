@@ -198,7 +198,7 @@ function results(){
  if(done.length===4)mark('res');resetSend();}
 
 /* ---- Read and Select ---- */
-const RS=[['profound',1],['fragilous',0],['notorious',1],['substantic',0],['robustive',0],['inevitable',1],['compelling',1],['persistate',0],['subtle',1],['cautiate',0],['arbitrary',1],['notorive',0],['fragile',1],['tremendant',0],['substantial',1],['profoundate',0],['persistent',1],['inevitive',0],['robust',1],['compellant',0],['tremendous',1],['subtlous',0],['cautious',1],['arbitrous',0]];
+const RS=[['profound',1],['dilemmant',0],['notorious',1],['elaborous',0],['fluctuent',0],['inevitable',1],['compelling',1],['mandatious',0],['subtle',1],['transparal',0],['arbitrary',1],['prevalish',0],['fragile',1],['relevible',0],['substantial',1],['ambiguent',0],['persistent',1],['resilitude',0],['robust',1],['tranquine',0],['tremendous',1],['plorent',0],['cautious',1],['gratulous',0]];
 let ri=0,rAns=[],rT=null;
 function rsShow(){if(ri>=RS.length)return rsEnd();$('rsN').textContent=`Word ${ri+1} of ${RS.length}`;$('rsW').textContent=RS[ri][0];
  rT=timer(5,'rsT','rsBar','rsBarW',()=>rsAnswer(null));}
