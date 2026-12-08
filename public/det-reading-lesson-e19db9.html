@@ -324,14 +324,11 @@ const LTITLE={1:'Lesson 1 · Reading quickly and accurately',2:'Lesson 2 · Comp
 let savedName='';try{savedName=localStorage.getItem('ie-reading-name')||'';}catch(e){}
 document.querySelectorAll('.res').forEach(card=>{const L=card.dataset.lesson;
  card.innerHTML=`<div class="lab">Results</div><h2>Send me your results</h2><div class="tbl"><p class="note">Your scores appear here as you finish each round.</p></div>
- <label class="fl" for="b${L}">One thing I did better by the end of the lesson</label><textarea class="fin" id="b${L}"></textarea>
- <label class="fl" for="p${L}">One thing I still need to practise</label><textarea class="fin" id="p${L}"></textarea>
  <label class="fl" for="n${L}">Your name</label><input class="fin nm" id="n${L}" autocomplete="name" maxlength="80">
  <div class="row"><button class="send">Send my results</button><button class="ghost copy">Copy results</button><span class="hint copied"></span></div>
- <p class="msg">Your scores, mistakes and notes come straight to me.</p>`;
+ <p class="msg">Your scores and mistakes come straight to me.</p>`;
  const nm=card.querySelector('.nm');nm.value=savedName;nm.addEventListener('input',()=>document.querySelectorAll('.res .nm').forEach(x=>{if(x!==nm)x.value=nm.value;}));
- const text=()=>{const ids=LESSON[L];return `Reading for 130: ${LTITLE[L]}\n\n`+ids.map(id=>`${NAMES[id]}: ${R[id]?R[id][0]+'/'+R[id][1]:'not done'}`+(M[id]&&M[id].length?'\nMistakes:\n'+M[id].map(x=>'- '+x).join('\n'):'')).join('\n\n')
-  +`\n\nOne thing I did better: ${card.querySelector('#b'+L).value.trim()||'-'}\nOne thing I still need to practise: ${card.querySelector('#p'+L).value.trim()||'-'}`;};
+ const text=()=>{const ids=LESSON[L];return `Reading for 130: ${LTITLE[L]}\n\n`+ids.map(id=>`${NAMES[id]}: ${R[id]?R[id][0]+'/'+R[id][1]:'not done'}`+(M[id]&&M[id].length?'\nMistakes:\n'+M[id].map(x=>'- '+x).join('\n'):'')).join('\n\n');};
  const msg=t=>{card.querySelector('.msg').textContent=t;};let sent=false;const sb=card.querySelector('.send');
  card.reset=()=>{if(sent){sent=false;sb.disabled=false;sb.textContent='Send my results';msg('You have new results. Send them to me again.');}};
  sb.onclick=async()=>{const n=nm.value.trim();if(!n){msg('Type your name first, so I know who sent it.');nm.focus();return;}
