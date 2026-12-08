@@ -74,8 +74,9 @@ ul.rev{margin:10px 0 0;padding-left:20px}ul.rev li{margin:3px 0}
 .irp{font-size:17.5px;line-height:1.95;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin-top:12px}
 .irp select{font:700 16px Lato,sans-serif;color:var(--ink);background:var(--gs);border:1.5px solid var(--g);border-radius:8px;padding:2px 6px;min-height:36px}
 .gapbox{display:inline-block;background:var(--gs);border:1.5px dashed var(--g);border-radius:6px;padding:0 10px;font-weight:700;color:var(--g)}
-.tok{cursor:pointer;border-radius:4px;padding:1px 0}
-.tok.on{background:var(--o);color:#14201A}
+.hlbox{margin:0 0 4px;padding:10px 14px;border:1.5px dashed var(--g);border-radius:10px;color:var(--mute);min-height:46px;font-size:16px}
+.hlbox.has{color:var(--ink);border-style:solid;background:var(--gs);font-weight:700}
+.irp::selection,.irp ::selection{background:var(--o);color:#14201A}
 .q{font:700 18px Montserrat,sans-serif;margin:18px 0 10px}
 .opts{display:grid;gap:10px}
 .opts button{text-align:left;background:var(--card);color:var(--ink);border:1.5px solid var(--line);font:400 17px Lato,sans-serif;padding:12px 16px}
@@ -108,8 +109,8 @@ footer{padding:10px 0 40px;color:var(--mute);font:600 13px Montserrat,sans-serif
 <div class="card" id="L1rs3"></div>
 <div class="card" id="L1fb2"></div>
 <div class="card habits"><h3>Habits for this lesson</h3>
-<p><strong>Read and Select:</strong> decide fast. Say the word in your head. If you know it or have seen it before, click Yes. Many fake words have a real beginning and a wrong ending, so check the end of the word. Don’t try to translate.</p>
-<p><strong>Fill in the Blanks:</strong> read the whole sentence first. What kind of word fits: a noun, a verb, an adjective? Count the boxes, then check your spelling.</p>
+<p><strong>Read and Select:</strong> decide fast. Click Yes if you know the word or think you’ve seen it before, and No if you haven’t. Say the word silently in your head. Fake words look like real words with small differences, so check the spelling and the ending. Don’t try to translate.</p>
+<p><strong>Fill in the Blanks:</strong> the second half of the word is missing. Use the rest of the sentence: what kind of word fits (a noun, verb, adjective or adverb)? Look for a word with the same or opposite meaning, or a common phrase. Count the boxes, and spell it exactly.</p>
 <p><strong>Never leave a gap empty:</strong> a wrong answer costs you no more than an empty one.</p></div>
 <div class="card res" data-lesson="1"></div>
 </section>
@@ -120,15 +121,15 @@ footer{padding:10px 0 40px;color:var(--mute);font:600 13px Montserrat,sans-serif
 <div class="lab">Lesson 2 · Completing texts</div>
 <h2>Read and Complete</h2>
 <p class="note" style="color:var(--ink)">By the end of this lesson you should be better at:</p>
-<ul><li>using the whole sentence to predict a missing word;</li><li>using meaning, grammar, the first letters and the words before and after the gap;</li><li>spotting your own common mistakes: wrong word form, spelling, or guessing too fast.</li></ul>
+<ul><li>seeing that every second word is unfinished, and using the whole sentence to predict it;</li><li>using meaning, grammar, the first letters and the words before and after the gap;</li><li>spotting your own common mistakes: wrong word form, spelling, or guessing too fast.</li></ul>
 </div>
 <div class="card" id="L2rc1"></div>
 <div class="card" id="L2rc2"></div>
 <div class="card" id="L2rc3"></div>
 <div class="card habits"><h3>Habits for this lesson</h3>
-<p><strong>Read the whole text first</strong>, then do the easy words.</p>
-<p><strong>Use the clues:</strong> the meaning, the grammar (singular or plural? adjective or adverb?), the first letters and the words before and after the gap.</p>
-<p><strong>Check the word form and spelling</strong> before you move on.</p>
+<p><strong>Read the whole paragraph first.</strong> The title and the first and last sentences are complete, so use them to see what the text is about.</p>
+<p><strong>Use the clues:</strong> the meaning, the grammar and tense, the first half of the word and the words before and after it.</p>
+<p><strong>Do the easiest words first</strong> and the harder ones last. Check the word form and spelling.</p>
 <p><strong>Never leave a gap empty:</strong> a wrong answer costs you no more than an empty one.</p></div>
 <div class="card res" data-lesson="2"></div>
 </section>
@@ -145,9 +146,10 @@ footer{padding:10px 0 40px;color:var(--mute);font:600 13px Montserrat,sans-serif
 <div class="card" id="L3ir2"></div>
 <div class="card" id="L3ir3"></div>
 <div class="card habits"><h3>Habits for this lesson</h3>
-<p><strong>Skim first:</strong> what is the text about, and how is it organised?</p>
-<p><strong>Complete the Sentences and Complete the Passage:</strong> read the sentences on both sides of a gap. The answer must fit the whole passage, not just one sentence.</p>
-<p><strong>Highlight the Answer:</strong> look for keywords from the question in the text. Highlight only the words that answer it: not too much, not too little.</p>
+<p><strong>Skim first:</strong> what is the text about, and how is it organised? Allow roughly one minute per question and watch the time.</p>
+<p><strong>Complete the Sentences:</strong> read the whole sentence and use the context. Do the easiest words first.</p>
+<p><strong>Complete the Passage:</strong> the right sentence joins the two parts. Read the sentences before and after the gap, and check that pronouns like “this” and “they” refer to something.</p>
+<p><strong>Highlight the Answer:</strong> look for keywords from the question in the text. Click and drag over only the words that answer it: not too much, not too little.</p>
 <p><strong>Identify the Idea and Title the Passage:</strong> choose the answer that fits the whole text, not one small detail.</p></div>
 <div class="card res" data-lesson="3"></div>
 </section>
@@ -190,7 +192,8 @@ function RS(id,lab,h,p,words){const card=$(id);NAMES[id]=lab.replace(' · ',': '
 document.addEventListener('keydown',e=>{if(!rsLive||e.repeat||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==='y')rsLive.answer(1);if(k==='n')rsLive.answer(0);});
 
 /* ---------- Fill in the Blanks ---------- */
-function FB(id,lab,h,p,items){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+function FB(id,lab,h,p,raw){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
+ const items=raw.map(([a,w,b])=>{const k=Math.floor(w.length/2);return [a,w.slice(0,k),w.slice(k),b];});
  card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
  const pl=card.querySelector('.play');pl.querySelector('.ctl').innerHTML='<button class="nx">Next</button>';
  let i=0,ans=[],t=null;
@@ -206,49 +209,65 @@ function FB(id,lab,h,p,items){const card=$(id);NAMES[id]=lab.replace(' · ',': '
  card.querySelector('.go').onclick=start;pl.querySelector('.nx').onclick=next;}
 
 /* ---------- Read and Complete ---------- */
+/* Duolingo format: the title, first and last sentences are complete; in between, every second word loses its second half.
+   One-letter words are skipped; names, numbers and words with apostrophes or hyphens are counted but left whole. */
+const uk=w=>w.toLowerCase().replace(/our/g,'or').replace(/is(e|ed|es|ing)$/,'iz$1').replace(/yse/,'yze').replace(/tre$/,'ter');
+function ctest(text){const sents=text.match(/[^.!?]+[.!?]+\s*/g);const first=sents[0],last=sents[sents.length-1],mid=sents.slice(1,-1).join('');
+ let n=0,newSent=true;const parts=[first];
+ mid.split(/(\s+)/).forEach(tok=>{if(!tok||/^\s+$/.test(tok)){parts.push(tok);return;}
+  const m=/^([“"‘(]*)([A-Za-z]+)([.,;:!?”"’)]*)$/.exec(tok),start=newSent;newSent=/[.!?]["”’)]*$/.test(tok);
+  if(!m){n++;parts.push(tok);return;}const w=m[2];if(w.length<2){parts.push(tok);return;}n++;
+  if(n%2===0&&!(/^[A-Z]/.test(w)&&!start)){const k=Math.floor(w.length/2);parts.push({lead:m[1],w,pre:w.slice(0,k),rest:w.slice(k),tail:m[3]});}else parts.push(tok);});
+ parts.push(last);return parts;}
 function RC(id,lab,h,p,title,text){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
  card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
- const pl=card.querySelector('.play');const words=[...text.matchAll(/\[(\w+)\]/g)].map(m=>m[1]);
- pl.querySelector('.cnt').textContent=`${words.length} words`;pl.querySelector('.ctl').innerHTML='<button class="ck">Check</button>';
+ const pl=card.querySelector('.play');const parts=ctest(text),gaps=parts.filter(x=>typeof x==='object');
+ pl.querySelector('.cnt').textContent=`${gaps.length} unfinished words`;pl.querySelector('.ctl').innerHTML='<button class="ck">Check</button>';
  let t=null,done=false;
- const build=()=>{let n=0;pl.querySelector('.body').innerHTML=`<div class="pass"><h3>${esc(title)}</h3><div>${esc(text).replace(/\[(\w+)\]/g,(_,w)=>{const k=Math.floor(w.length/2);n++;return `<span style="white-space:nowrap"><span class="pre">${w.slice(0,k)}</span>${box(w.length-k,'rcin')}</span>`;})}</div></div>`;
+ const build=()=>{pl.querySelector('.body').innerHTML=`<div class="pass"><h3>${esc(title)}</h3><div>${parts.map(x=>typeof x==='string'?esc(x):`${esc(x.lead)}<span style="white-space:nowrap"><span class="pre">${esc(x.pre)}</span>${box(x.rest.length,'rcin')}${esc(x.tail)}</span>`).join('')}</div></div>`;
   const ins=[...pl.querySelectorAll('.rcin')];ins.forEach((el,k)=>el.addEventListener('input',()=>{if(el.value.length>=el.maxLength&&ins[k+1])ins[k+1].focus();}));return ins;};
  const check=()=>{if(done)return;done=true;t&&t.stop();let ok=0;const wr=[];
-  [...pl.querySelectorAll('.rcin')].forEach((el,k)=>{const w=words[k],c=Math.floor(w.length/2),v=el.value.trim().toLowerCase(),r=v===w.slice(c);if(r)ok++;else wr.push(`${w} (you typed: ${v?w.slice(0,c)+v:'nothing'})`);
-   el.disabled=true;el.classList.add(r?'r':'w');if(!r)el.insertAdjacentHTML('afterend',`<span class="fix">${esc(w.slice(c))}</span>`);});
-  pl.querySelector('.ck').disabled=true;M[id]=wr;finish(card,id,ok,words.length,'. Corrections are in red in the text.',start);};
+  [...pl.querySelectorAll('.rcin')].forEach((el,k)=>{const g=gaps[k],v=el.value.trim(),r=uk(g.pre+v)===uk(g.w);if(r)ok++;else wr.push(`${g.w} (you typed: ${v?g.pre+v:'nothing'})`);
+   el.disabled=true;el.classList.add(r?'r':'w');if(!r)el.insertAdjacentHTML('afterend',`<span class="fix">${esc(g.rest)}</span>`);});
+  pl.querySelector('.ck').disabled=true;M[id]=wr;finish(card,id,ok,gaps.length,'. Corrections are in red in the text.',start);};
  const start=()=>{done=false;const ins=build();pl.querySelector('.ck').disabled=false;card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');ins[0].focus();t=timer(180,pl,check);};
  card.querySelector('.go').onclick=start;pl.querySelector('.ck').onclick=check;}
 
 /* ---------- Interactive Reading ---------- */
-/* d: {mins, p1 (with {0}.. gaps), opts [[correct,wrong,wrong]..], miss [4], missKey, p2, hl [[question,[answer words]],x2], idea [4], ideaKey, titles [4], titleKey} */
+/* d: {mins, p1 (with {0}.. gaps), opts [[correct, 4 wrong]..], miss [4], missKey, p2, hl [[question, answer text],x2], idea [4], ideaKey, titles [4], titleKey} */
+const toks=s=>s.toLowerCase().replace(/[^a-z0-9’'\s-]/g,' ').split(/\s+/).filter(Boolean);
+function overlap(sel,ans){const a=toks(sel),b=toks(ans);if(!a.length)return 0;const pool=[...b];let hit=0;a.forEach(w=>{const k=pool.indexOf(w);if(k>-1){hit++;pool.splice(k,1);}});
+ const pr=hit/a.length,rc=hit/b.length;return pr+rc?2*pr*rc/(pr+rc):0;}
 function IR(id,lab,h,p,d){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
  card.innerHTML=head(lab,h,p)+`<div class="intro0"><button class="go">Start</button></div>`+play();
- const pl=card.querySelector('.play');pl.querySelector('.body').innerHTML='<div class="q"></div><div class="irp"></div><div class="opts"></div>';pl.querySelector('.ctl').innerHTML='<button class="nx">Continue</button>';
- const Q=['Complete the sentences: choose the best word for each gap.','Complete the passage: choose the sentence that fills the gap.','Highlight the answer: '+d.hl[0][0]+' Click the words in the text.','Highlight the answer: '+d.hl[1][0]+' Click the words in the text.','Identify the idea: which idea is expressed in the text?','Title the passage: choose the best title.'];
+ const pl=card.querySelector('.play');pl.querySelector('.body').innerHTML='<div class="q"></div><div class="hlbox hide"></div><div class="irp"></div><div class="opts"></div>';pl.querySelector('.ctl').innerHTML='<button class="nx">Continue</button>';
+ const Q=['Complete the Sentences: select the best option for each missing word.','Complete the Passage: select the best sentence to fill the gap.','Highlight the Answer: '+d.hl[0][0],'Highlight the Answer: '+d.hl[1][0],'Identify the Idea: select the idea that is expressed in the passage.','Title the Passage: select the best title for the passage.'];
  const shuf=(a,s)=>a.map((v,k)=>[v,(k*7+s)%a.length]).sort((x,y)=>x[1]-y[1]).map(x=>x[0]);
  const fill1=()=>d.p1.replace(/\{(\d)\}/g,(_,n)=>d.opts[+n][0]);
  const full=()=>fill1()+' '+d.miss[d.missKey]+' '+d.p2;
- let q=0,A={},t=null,pick=null,hl=new Set();
- const txt=pl.querySelector('.irp'),ops=pl.querySelector('.opts');
- const opts=list=>{ops.innerHTML=list.map((s,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(s)}</button>`).join('');ops.querySelectorAll('button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;ops.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));});};
- const show=()=>{pl.querySelector('.cnt').textContent=`Question ${q+1} of 6`;pl.querySelector('.q').textContent=Q[q];ops.innerHTML='';pick=null;hl=new Set();
-  if(q===0){txt.innerHTML=esc(d.p1).replace(/\{(\d)\}/g,(_,n)=>`<select class="gs" aria-label="Gap ${+n+1}"><option value="">(${+n+1}) choose…</option>${shuf(d.opts[+n],+n+1).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`);}
-  else if(q===1){txt.innerHTML=esc(fill1())+' <span class="gapbox">[ missing sentence ]</span> '+esc(d.p2);opts(d.miss);}
-  else if(q<4){let n=0;txt.innerHTML=full().split(/(\s+)/).map(w=>/\s+/.test(w)?w:`<span class="tok" data-i="${n++}" data-w="${esc(w.replace(/[^\w’'-]/g,'').toLowerCase())}">${esc(w)}</span>`).join('');
-   txt.querySelectorAll('.tok').forEach(s=>s.onclick=()=>{const k=s.dataset.i;hl.has(k)?hl.delete(k):hl.add(k);s.classList.toggle('on');});}
+ let q=0,A={},t=null,pick=null,sel='';
+ const txt=pl.querySelector('.irp'),ops=pl.querySelector('.opts'),hb=pl.querySelector('.hlbox');
+ const opts=(list,cb)=>{ops.innerHTML=list.map((s,k)=>`<button data-i="${k}">${'ABCD'[k]}. ${esc(s)}</button>`).join('');ops.querySelectorAll('button').forEach(b=>b.onclick=()=>{pick=+b.dataset.i;ops.querySelectorAll('button').forEach(x=>x.classList.toggle('sel',x===b));cb&&cb(pick);});};
+ const grab=()=>{if(q!==2&&q!==3)return;const g=getSelection();if(!g.rangeCount||!txt.contains(g.anchorNode))return;const v=g.toString().replace(/\s+/g,' ').trim();if(v){sel=v;hb.textContent=v;hb.classList.add('has');}};
+ ['mouseup','touchend','keyup'].forEach(ev=>txt.addEventListener(ev,()=>setTimeout(grab,0)));
+ const show=()=>{pl.querySelector('.cnt').textContent=`Question ${q+1} of 6`;pl.querySelector('.q').textContent=Q[q];ops.innerHTML='';pick=null;sel='';
+  hb.classList.toggle('hide',!(q===2||q===3));hb.classList.remove('has');hb.textContent='Click and drag in the text to highlight your answer. It appears here.';
+  if(q===0){txt.innerHTML=esc(d.p1).replace(/\{(\d)\}/g,(_,n)=>`<select class="gs" aria-label="Gap ${+n+1}"><option value="">(${+n+1}) select a word</option>${shuf(d.opts[+n],+n+1).map(o=>`<option>${esc(o)}</option>`).join('')}</select>`);}
+  else if(q===1){txt.innerHTML=esc(fill1())+' <span class="gapbox">[ missing sentence ]</span> '+esc(d.p2);const gb=txt.querySelector('.gapbox');opts(d.miss,k=>{gb.textContent=d.miss[k];});}
+  else if(q<4){txt.innerHTML=esc(full());}
   else{txt.innerHTML=esc(full());opts(q===4?d.idea:d.titles);}};
- const hlw=()=>[...hl].sort((a,b)=>a-b).map(k=>txt.querySelector(`.tok[data-i="${k}"]`).dataset.w);
- const next=()=>{if(q===0)A.g=[...txt.querySelectorAll('.gs')].map(s=>s.value);else if(q===1)A.m=pick;else if(q===2)A.h1=hlw();else if(q===3)A.h2=hlw();else if(q===4)A.i=pick;else A.t=pick;
+ const next=()=>{if(q===0)A.g=[...txt.querySelectorAll('.gs')].map(s=>s.value);else if(q===1)A.m=pick;else if(q===2)A.h1=sel;else if(q===3)A.h2=sel;else if(q===4)A.i=pick;else A.t=pick;
   q++;if(q>=6)end();else show();};
- const hlOk=(sel,tg)=>tg.every(w=>sel.includes(w))&&sel.length<=tg.length+2;
- const end=()=>{t&&t.stop();pl.classList.add('hide');const g=A.g||[];let ok=0;const li=[],wr=[];
-  d.opts.forEach((o,k)=>{const r=g[k]===o[0];if(r)ok++;else wr.push(`Gap ${k+1}: ${o[0]} (you chose: ${g[k]||'nothing'})`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} Gap ${k+1}: <strong>${esc(o[0])}</strong>${r?'':` (you chose: ${esc(g[k]||'nothing')})`}</li>`);});
-  const one=(lab,r,ans)=>{if(r)ok++;else wr.push(`${lab}: the answer is ${ans}`);li.push(`<li>${r?'<span class="ok">✓</span>':'<span class="bad">✗</span>'} ${lab}: <strong>${esc(ans)}</strong></li>`);};
-  one('Missing sentence',A.m===d.missKey,'ABCD'[d.missKey]+'. '+d.miss[d.missKey]);
-  one('Highlight 1',hlOk(A.h1||[],d.hl[0][1]),d.hl[0][2]);one('Highlight 2',hlOk(A.h2||[],d.hl[1][1]),d.hl[1][2]);
-  one('Main idea',A.i===d.ideaKey,'ABCD'[d.ideaKey]+'. '+d.idea[d.ideaKey]);one('Title',A.t===d.titleKey,'ABCD'[d.titleKey]+'. '+d.titles[d.titleKey]);
-  M[id]=wr;finish(card,id,ok,d.opts.length+5,`<ul class="rev">${li.join('')}</ul>`,start);};
+ const end=()=>{t&&t.stop();pl.classList.add('hide');getSelection().removeAllRanges();const g=A.g||[];let ok=0;const li=[],wr=[];
+  const mk=c=>c===1?'<span class="ok">✓</span>':c?'<span class="ok">½</span>':'<span class="bad">✗</span>';
+  d.opts.forEach((o,k)=>{const r=g[k]===o[0];if(r)ok++;else wr.push(`Gap ${k+1}: ${o[0]} (you chose: ${g[k]||'nothing'})`);li.push(`<li>${mk(r?1:0)} Gap ${k+1}: <strong>${esc(o[0])}</strong>${r?'':` (you chose: ${esc(g[k]||'nothing')})`}</li>`);});
+  const one=(lab,c,ans,yours)=>{ok+=c;if(c<1)wr.push(`${lab}: the answer is "${ans}"${yours!==undefined?` (you highlighted: ${yours?'"'+yours+'"':'nothing'})`:''}`);
+   li.push(`<li>${mk(c)} ${lab}: <strong>${esc(ans)}</strong>${yours!==undefined&&c<1?` <span class="hint">(you highlighted: ${esc(yours||'nothing')})</span>`:''}</li>`);};
+  const hc=(s,a)=>{const f=overlap(s||'',a);return f>=0.8?1:f>=0.4?0.5:0;};
+  one('Missing sentence',A.m===d.missKey?1:0,'ABCD'[d.missKey]+'. '+d.miss[d.missKey]);
+  one('Highlight 1',hc(A.h1,d.hl[0][1]),d.hl[0][1],A.h1||'');one('Highlight 2',hc(A.h2,d.hl[1][1]),d.hl[1][1],A.h2||'');
+  one('Main idea',A.i===d.ideaKey?1:0,'ABCD'[d.ideaKey]+'. '+d.idea[d.ideaKey]);one('Title',A.t===d.titleKey?1:0,'ABCD'[d.titleKey]+'. '+d.titles[d.titleKey]);
+  M[id]=wr;finish(card,id,ok,d.opts.length+5,`<ul class="rev">${li.join('')}</ul><p class="hint">Highlighting earns half a point when it is close, as in the real test.</p>`,start);};
  const start=()=>{q=0;A={};card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');show();
   t=timer(d.mins*60,pl,()=>{while(q<6)next();});};
  card.querySelector('.go').onclick=start;pl.querySelector('.nx').onclick=next;}
@@ -258,42 +277,42 @@ RS('L1rs1','Round 1 · Read and Select, first try','Real word or fake word?','18
 [['profound',1],['dilemmant',0],['notorious',1],['elaborous',0],['fluctuent',0],['inevitable',1],['compelling',1],['mandatious',0],['subtle',1],['transparal',0],['arbitrary',1],['prevalish',0],['fragile',1],['relevible',0],['substantial',1],['ambiguent',0],['persistent',1],['tranquine',0]]);
 RS('L1rs2','Round 2 · Read and Select, second try','Read, check, decide','18 new words. This time use the process: read the word, ask if it looks like a real English word, notice the spelling and the ending, then decide quickly.',
 [['robust',1],['resilitude',0],['eloquate',0],['tremendous',1],['cautious',1],['plorent',0],['fierce',1],['gratulous',0],['hostile',1],['obstinal',0],['diligous',0],['immense',1],['mediocrate',0],['vibrant',1],['frivolant',0],['genuine',1],['versatial',0],['thorough',1]]);
-FB('L1fb1','Round 3 · Fill in the Blanks','Finish the word','8 sentences, 20 seconds each. Try it on your own first. Type the missing letters, then press Enter or Next. Spelling must be correct.',
-[["The company has seen a sharp","dec","line","in sales since March."],["Scientists remain","sce","ptical","about the new findings."],["Rents have risen so much that many young people can no longer","aff","ord","to live in the city centre."],["The minister refused to","dis","close","details of the deal."],["Regular exercise can","sig","nificantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","val","uable","paintings."],["His explanation was so","vag","ue","that nobody understood what he meant."],["The festival attracts thousands of visitors, which gives a welcome","boo","st","to the local economy."]]);
+FB('L1fb1','Round 3 · Fill in the Blanks','Finish the word','8 sentences, 20 seconds each. Try it on your own first. The second half of the word is missing: type it, then press Enter or Next. Spelling must be correct.',
+[["The company has seen a sharp","decline","in sales since March."],["Scientists remain","sceptical","about the new findings."],["Rents have risen so much that many young people can no longer","afford","to live in the city centre."],["The minister refused to","disclose","any details of the deal."],["Regular exercise can","significantly","reduce the risk of heart disease."],["The museum’s collection includes several rare and","valuable","paintings."],["His explanation was so","vague","that nobody understood what he meant."],["The festival attracts thousands of visitors every year, which helps to","boost","the local economy."]]);
 RS('L1rs3','Final round, part 1 · Read and Select','Show what you’ve learned','9 words. Use everything from today.',
 [['viable',1],['lucidate',0],['mutual',1],['pragmatous',0],['ambivalish',0],['prominent',1],['rapidous',0],['evident',1],['intactual',0]]);
 FB('L1fb2','Final round, part 2 · Fill in the Blanks','Last four sentences','4 sentences, 20 seconds each.',
-[["Prices have risen","ste","adily","over the past decade."],["The report was based on a","deta","iled","analysis of the data."],["Volunteers play a","cru","cial","role in the festival."],["She was","relu","ctant","to admit that she had made a mistake."]]);
+[["Prices have risen","steadily","over the past decade."],["The report was based on a","detailed","analysis of the data."],["Volunteers play a","crucial","role in organising the festival."],["She was","reluctant","to admit that she had made a mistake."]]);
 
-RC('L2rc1','Round 1 · Read and Complete, first try','City Bees','Three minutes. Try it on your own first: read the whole text, do the easy words first, then press Check.','City Bees',
-'In recent years, beekeeping has become surprisingly popular in large cities. Many people [presume] that bees need open countryside, but urban hives often [thrive]. Parks, gardens and balconies offer an [abundance] of flowers, and cities are [typically] warmer than the [surrounding] land. However, [experts] warn that too many hives in one area can [intensify] competition for food. Wild bees, whose numbers are already in [decline], may [struggle] to find [sufficient] pollen, and losing their natural [habitat] makes them even more [vulnerable]. Some beekeepers are [reluctant] to [acknowledge] the problem. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.');
-RC('L2rc2','Round 2 · Read and Complete, find the clues','The Four-Day Week','Three minutes. Before you type each word, tell me which words in the sentence helped you: the meaning, the grammar or the words around the gap.','The Four-Day Week',
-'Several companies have recently tested a four-day working week. The [outcomes] have been [largely] positive. Most employees reported feeling less [anxious], and many firms found that [productivity] remained [stable] or even [rose]. Critics, however, [argue] that the model is not [viable] for every [sector]. Hospitals and schools, for [instance], cannot simply close for an extra day. Supporters [respond] that [flexible] rotas could [overcome] this [obstacle]. It remains to be seen whether the idea will spread more widely.');
+RC('L2rc1','Round 1 · Read and Complete, first try','City Bees','Three minutes. Try it on your own first: read the whole paragraph, do the easy words first, then press Check.','City Bees',
+'In recent years, beekeeping has become surprisingly popular in large cities. Many people assume that bees need open countryside, but urban hives often thrive. Parks, gardens and balconies offer an abundance of flowers, and cities are usually warmer than the surrounding land. However, experts warn that too many hives in one area can increase competition for food. Wild bees, whose numbers are already in decline, may struggle to find enough pollen. For this reason, some cities now encourage residents to plant more flowers rather than simply adding more hives.');
+RC('L2rc2','Round 2 · Read and Complete, find the clues','The Four-Day Week','Three minutes. Before you type each word, tell me what helped you: the meaning, the grammar, the first letters or the words around it.','The Four-Day Week',
+'Several companies have recently tested a four-day working week. The results have been largely positive. Most employees reported feeling less anxious, and many firms found that productivity remained stable or even rose. Critics, however, argue that the model is not practical for every sector. Hospitals and schools, for instance, cannot simply close for an extra day. Supporters respond that flexible rotas could overcome this obstacle. It remains to be seen whether the idea will spread more widely.');
 RC('L2rc3','Final round · Read and Complete','Learning a Language as an Adult','Three minutes, like the real test. When you finish, compare this score with Round 1.','Learning a Language as an Adult',
-'Many people believe that adults find it harder than children to learn a new language. Research [suggests] that this is only [partly] true. Children [tend] to achieve a more natural [accent], but adults often learn grammar more [rapidly] because they can [apply] rules [consciously]. For adults, the main [barrier] is often [limited] time rather than [ability]. Learners who study a little every day [generally] make [consistent] progress. In short, it is never too late to start.');
+'Many people believe that adults find it harder than children to learn a new language. Research suggests that this is only partly true. Children tend to develop a more natural accent, but adults often learn grammar more quickly because they can apply rules consciously. For adults, the main barrier is usually limited time rather than limited ability. Learners who study a little every day generally make steady progress. In short, it is never too late to start.');
 
 IR('L3ir1','Round 1 · Interactive Reading, first try','Why We Put Things Off','Six questions about one text, seven minutes for all six. Try it on your own first. You can’t go back.',
 {mins:7,p1:'Almost everyone puts things off from time to time, but procrastination is often {0}. Many people see it as a sign of laziness or poor time management. Psychologists, however, increasingly {1} it as a problem of emotion rather than organisation. When a task makes us feel anxious, bored or {2}, putting it off brings immediate relief. Unfortunately, this relief is {3}, and the task usually becomes more stressful the longer we avoid it.',
-opts:[['misunderstood','misled','mistaken'],['regard','think','believe'],['inadequate','insufficient','incapable'],['short-lived','shortened','short-handed']],
+opts:[['misunderstood','misled','mistaken','misunderstanding','misplaced'],['regard','think','believe','suppose','realise'],['inadequate','insufficient','incapable','inaccurate','inactive'],['short-lived','shortened','short-handed','short-sighted','shortage']],
 miss:['This is why simply buying a planner or downloading a new app rarely solves the problem.','Many famous writers were known for missing their deadlines.','Time management courses have become popular in many companies.','Some tasks, of course, are genuinely enjoyable.'],missKey:0,
 p2:'Researchers suggest that the most effective strategies target these feelings directly. Breaking a task into very small steps, for example, makes it seem less threatening. Being kind to ourselves after we have procrastinated also appears to help, because guilt tends to make the next delay more likely.',
-hl:[['Why does putting a task off feel good at first?',['brings','immediate','relief'],'brings immediate relief'],['What makes the next delay more likely?',['guilt'],'guilt']],
+hl:[['Why does putting off a task feel good at first?','putting it off brings immediate relief'],['What makes the next delay more likely?','guilt']],
 idea:['Procrastination is mainly caused by poor planning.','Procrastination is linked to feelings, so the best solutions deal with those feelings.','People who procrastinate are usually lazy.','Apps are the best way to stop procrastinating.'],ideaKey:1,
 titles:['The History of Time Management','How Our Feelings Make Us Put Things Off','Lazy People at Work','Planning Your Week'],titleKey:1});
 IR('L3ir2','Round 2 · Interactive Reading, prove it','The Last Bus','Seven minutes. This time, for every answer, show me the words in the text that prove it.',
 {mins:7,p1:'When Maria missed the last bus home, she was {0} with herself. She had stayed late at the library to {1} her essay, and now she faced a long walk through an {2} part of the city. Her phone battery was almost {3}, so she could not call a taxi. She set off {4}, following the river towards the centre.',
-opts:[['furious','delighted','careless'],['finish','close','stop'],['unfamiliar','unaware','uncertain'],['dead','died','killed'],['reluctantly','reluctance','reluctant']],
+opts:[['furious','delighted','careless','famous','fortunate'],['finish','close','stop','closing','finished'],['unfamiliar','unaware','uncertain','unable','unwilling'],['dead','died','killed','death','deadly'],['reluctantly','reluctance','reluctant','relevantly','reliably']],
 miss:['The library was open until ten o’clock every evening.','Taxis in the city are expensive at night.','Halfway there, she noticed a small light shining from a boat on the water.','She had never enjoyed writing essays.'],missKey:2,
 p2:'An old man was sitting on the deck, mending a fishing net. He waved and asked if she was lost. When she explained, he laughed and offered to take her across the river, which would save her almost an hour. Ten minutes later she was standing outside her own front door. She never missed the last bus again, but she often walked along the river, hoping to see the old man and thank him properly.',
-hl:[['Why could Maria not call a taxi?',['phone','battery','almost','dead'],'her phone battery was almost dead'],['How much time did the boat trip save her?',['an','hour'],'almost an hour']],
+hl:[['Why could Maria not call a taxi?','Her phone battery was almost dead'],['How much time did the boat trip save her?','almost an hour']],
 idea:['A stranger’s kindness turned a bad evening into a good one.','Missing the last bus can be dangerous.','Old boats are often used to carry passengers at night.','Students should not stay late at the library.'],ideaKey:0,
 titles:['A Long Night at the Library','How to Choose a Taxi','The History of River Boats','Help from the River'],titleKey:3});
 IR('L3ir3','Final round · Interactive Reading','Tiny Forests','Eight minutes, like the real test. Use every habit from today.',
 {mins:8,p1:'In crowded cities, there is rarely space for large parks. However, a growing number of councils are {0} with “tiny forests”, which are no bigger than a tennis court. Hundreds of native trees are planted close together, so they {1} for light and grow {2} quickly. Within a few years, these small woods can {3} birds, insects and other wildlife, {4} a habitat in the middle of the city. They also help to cool the {5} streets in summer.',
-opts:[['experimenting','experiencing','expecting'],['compete','complete','compare'],['remarkably','remarkable','remark'],['attract','attend','attach'],['creating','creation','creative'],['surrounding','surrounded','surroundings']],
+opts:[['experimenting','experiencing','expecting','experiment','expressing'],['compete','complete','compare','complain','competition'],['remarkably','remarkable','remark','remarked','remarking'],['attract','attend','attach','attack','attempt'],['creating','creation','creative','create','creator'],['surrounding','surrounded','surroundings','surround','surrounds']],
 miss:['Tennis is a popular sport in many European countries.','Not everyone, however, is convinced that they are worth the cost.','Birds usually build their nests in spring.','Large parks are the best place to go for a walk.'],missKey:1,
 p2:'Critics point out that the trees need regular care in their first years, and that a small wood cannot replace a large, mature forest. Supporters accept this, but they argue that tiny forests are a cheap and practical way to bring nature closer to people who would otherwise rarely see it. For many residents, simply watching the trees grow has become a source of pride.',
-hl:[['How big is a tiny forest?',['no','bigger','than','tennis','court'],'no bigger than a tennis court'],['What do the trees need in their first years?',['regular','care'],'regular care']],
+hl:[['How big is a tiny forest?','no bigger than a tennis court'],['What do the trees need in their first years?','regular care']],
 idea:['Tiny forests are replacing large parks in most cities.','Tiny forests are too expensive to be useful.','Tiny forests bring several benefits to cities, although they have limits.','Birds and insects prefer cities to the countryside.'],ideaKey:2,
 titles:['Small Woods, Big Benefits','How to Grow a Tennis Court','Why Cities Are Too Hot','The End of the City Park'],titleKey:0});
 
