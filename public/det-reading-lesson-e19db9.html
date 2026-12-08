@@ -267,7 +267,7 @@ function IR(id,lab,h,p,d){const card=$(id);NAMES[id]=lab.replace(' · ',': ');
   one('Missing sentence',A.m===d.missKey?1:0,'ABCD'[d.missKey]+'. '+d.miss[d.missKey]);
   one('Highlight 1',hc(A.h1,d.hl[0][1]),d.hl[0][1],A.h1||'');one('Highlight 2',hc(A.h2,d.hl[1][1]),d.hl[1][1],A.h2||'');
   one('Main idea',A.i===d.ideaKey?1:0,'ABCD'[d.ideaKey]+'. '+d.idea[d.ideaKey]);one('Title',A.t===d.titleKey?1:0,'ABCD'[d.titleKey]+'. '+d.titles[d.titleKey]);
-  M[id]=wr;finish(card,id,ok,d.opts.length+5,`<ul class="rev">${li.join('')}</ul><p class="hint">Highlighting earns half a point when it is close, as in the real test.</p>`,start);};
+  M[id]=wr;finish(card,id,ok,d.opts.length+5,`<ul class="rev">${li.join('')}</ul><p class="hint">A close highlight earns half a point here. The real test also gives part marks for a close highlight.</p>`,start);};
  const start=()=>{q=0;A={};card.querySelector('.intro0').classList.add('hide');card.querySelector('.out').classList.add('hide');pl.classList.remove('hide');show();
   t=timer(d.mins*60,pl,()=>{while(q<6)next();});};
  card.querySelector('.go').onclick=start;pl.querySelector('.nx').onclick=next;}
