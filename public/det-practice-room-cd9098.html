@@ -283,7 +283,7 @@ function runBlanks(){
     const inp=el(`<input class="gap" type="text" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="End of the word ${esc(stem)}" maxlength="${rest.length}" placeholder="${"·".repeat(rest.length)}" style="width:${rest.length+2}ch">`);
     p.append(inp);p.append(post);S.body.append(p);
     const nb=btn("Continue");S.body.append(nb);let done=false;
-    const go=()=>{if(done)return;done=true;stop();const t=inp.value.trim().toLowerCase(),c=ok2.includes(t);
+    const go=()=>{if(done)return;done=true;stop();const t=inp.value.trim().toLowerCase(),c=ok2.includes(t)||usuk(stem+t)===usuk(stem+rest);
       if(c)ok++;else fixes.push(`<span class="x">${esc(stem+(t||"…"))}</span> <span class="f">${esc(stem+rest)}</span>`);
       pts.push(d-.5+(c?1:0));irt.push([dW(stem+rest),0,c?1:0]);lvs.push(d);lv=step(lv,c);i++;next();};
     nb.querySelector("button").onclick=go;inp.addEventListener("keydown",e=>{if(e.key==="Enter")go();});inp.focus();
@@ -306,7 +306,7 @@ function runComplete(){
       gaps.push([inp,stem,rest]);p.append(inp);});
     S.body.append(p);const nb=btn("Continue");S.body.append(nb);let done=false;
     const go=()=>{if(done)return;done=true;stop();let here=0;
-      gaps.forEach(([inp,stem,rest])=>{max++;const t=inp.value.trim().toLowerCase(),c=t===rest;if(c){ok++;here++;}else fixes.push(`<span class="x">${esc(stem+(t||"…"))}</span> <span class="f">${esc(stem+rest)}</span>`);pts.push(d-.5+(c?1:0));irt.push([.5*dW(stem+rest)+.5*dP(R.title),0,c?1:0]);});
+      gaps.forEach(([inp,stem,rest])=>{max++;const t=inp.value.trim().toLowerCase(),c=t===rest||usuk(stem+t)===usuk(stem+rest);if(c){ok++;here++;}else fixes.push(`<span class="x">${esc(stem+(t||"…"))}</span> <span class="f">${esc(stem+rest)}</span>`);pts.push(d-.5+(c?1:0));irt.push([.5*dW(stem+rest)+.5*dP(R.title),0,c?1:0]);});
       lvs.push(d);cl.push(cefrOf(dP(R.title)));const f=here/gaps.length;lv=f>=.8?Math.min(4,d+1):f<.5?Math.max(1,d-1):d;i++;next();};
     nb.querySelector("button").onclick=go;gaps[0][0].focus();
     clock(S,T.complete.secs,go);
@@ -314,6 +314,7 @@ function runComplete(){
 }
 
 /* Interactive Reading: two texts, six questions each, one clock per text */
+const usuk=w=>(w=String(w).toLowerCase()).length<7?w:w.replace(/is(e|es|ed|ing|ation|ations)$/,"iz$1").replace(/ys(e|es|ed|ing)$/,"yz$1").replace(/^adviser/,"advisor");
 const plain=parts=>parts.map(x=>typeof x==="string"?x:x.o[x.a]).join("");
 function runIR(){
   let set=0,score=0,max=0,sScore=0,sMax=0;const fixes=[],pts=[],lvs=[],irt=[],cl=[];
