@@ -363,4 +363,46 @@ window.addEventListener('hashchange',()=>{route();window.scrollTo(0,0);});route(
   <input type="text" name="subject"><input type="text" name="student-name"><input type="text" name="practice-score">
   <textarea name="results"></textarea><input type="text" name="bot-field">
 </form>
+<style id="det-boxes">
+/* Letter boxes, like the real DET: one box per letter, the shown letters filled in (Dec 2026) */
+.bxw{position:relative;display:inline-flex;gap:3px;vertical-align:-.3em;margin:0 2px;cursor:text;white-space:nowrap}
+.bxw .bx{box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;width:1.2em;height:1.5em;border:1.5px solid var(--g,var(--green,#008037));border-radius:0;font-weight:700;line-height:1;color:inherit;background:transparent}
+.bxw .bx.giv{border-color:var(--line,var(--rule,rgba(20,32,26,.25)));background:var(--gs,var(--tint,rgba(0,128,55,.07)))}
+.bxw .bx.cur{border:2px solid var(--o,var(--orange,#FF914D))}
+.bxw.r .bx:not(.giv){background:var(--gs,var(--okbg,#E3F2E8))}
+.bxw.w .bx:not(.giv){border-color:var(--bad,#B42318);background:var(--badbg,transparent)}
+.bxw input{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;opacity:0!important;padding:0!important;margin:0!important;border:0!important;font-size:16px!important;cursor:text}
+.bxw .sr,.bx-sr{position:absolute!important;width:1px!important;height:1px!important;overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important}
+@media (max-width:480px){.bxw{gap:2px}.bxw .bx{width:1.05em}}
+</style>
+<script>
+(function(){
+  const SEL='input.gap,input.lt';
+  const make=inp=>{
+    if(inp.dataset.bx)return;inp.dataset.bx="1";
+    const n=Math.max(1,parseInt(inp.getAttribute("maxlength")||"1",10));
+    const w=document.createElement("span");w.className="bxw";
+    const prev=inp.previousElementSibling;let given="";
+    if(prev&&(prev.matches("b")||prev.classList.contains("pre"))&&prev.nextElementSibling===inp){given=prev.textContent;prev.classList.add("bx-sr");}
+    for(const ch of given){const s=document.createElement("span");s.className="bx giv";s.setAttribute("aria-hidden","true");s.textContent=ch;w.append(s);}
+    const bs=[];for(let k=0;k<n;k++){const s=document.createElement("span");s.className="bx";s.setAttribute("aria-hidden","true");bs.push(s);w.append(s);}
+    const had=document.activeElement===inp;inp.replaceWith(w);w.append(inp);inp.removeAttribute("placeholder");if(had)inp.focus();
+    const paint=()=>{const v=inp.value,f=document.activeElement===inp&&!inp.disabled&&!inp.readOnly;
+      bs.forEach((b,k)=>{b.textContent=v[k]||"";b.classList.toggle("cur",f&&k===Math.min(v.length,n-1));});
+      w.classList.toggle("r",inp.classList.contains("r"));w.classList.toggle("w",inp.classList.contains("w"));};
+    const toEnd=()=>{try{const l=inp.value.length;inp.setSelectionRange(l,l);}catch(e){}paint();};
+    ["input","keyup","blur"].forEach(e=>inp.addEventListener(e,paint));
+    ["focus","click"].forEach(e=>inp.addEventListener(e,toEnd));
+    new MutationObserver(paint).observe(inp,{attributes:true,attributeFilter:["class","disabled","readonly"]});
+    /* a value set by a script fires no event: watch it */
+    const d=Object.getOwnPropertyDescriptor(HTMLInputElement.prototype,"value");
+    Object.defineProperty(inp,"value",{get(){return d.get.call(this);},set(x){d.set.call(this,x);paint();},configurable:true});
+    paint();
+  };
+  const scan=r=>{if(r.querySelectorAll)r.querySelectorAll(SEL).forEach(make);};
+  new MutationObserver(ms=>ms.forEach(m=>m.addedNodes.forEach(nd=>{if(nd.nodeType===1){if(nd.matches(SEL))make(nd);scan(nd);}}))).observe(document.documentElement,{childList:true,subtree:true});
+  scan(document);
+})();
+</script>
+
 </body></html>
