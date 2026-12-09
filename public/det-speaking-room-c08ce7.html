@@ -1,0 +1,1003 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>DET Speaking Room · Immersion English</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700&family=Lato:ital,wght@0,400;0,700;1,400&display=swap">
+<style>
+/* VOICE: calm exam room, clear and grown-up, written as Lenny talking to his student.
+   IDEA: the speaking part of the real test: prepare, Record now, one take, the clock runs on.
+   PICTURE: the question screen with its timer bar and a red recording light.
+   COLOUR and TYPE: Immersion English kit: paper, Irish Green, Forest, one orange touch; Montserrat + Lato.
+   LAYOUT: one 760px column; header lockup, test card, footer crediting Duolingo's practice books and saying it is not an official Duolingo test */
+:root{
+  --bg:#FBF8F2;--surface:#FFFFFF;--ink:#14201A;--soft:#3D4A41;--muted:#6C746C;
+  --green:#008037;--forest:#0A5C3A;--orange:#FF914D;--rule:rgba(20,32,26,.12);
+  --okbg:#E8F1EA;--ok:#00682C;--badbg:#FBEAE8;--bad:#B42318;--tint:#F1F5F0;--mark:#FFE3CF;
+  --display:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --body:"Lato",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#0F1712;--surface:#16211A;--ink:#E8EEE9;--soft:#C3CCC5;--muted:#93A096;
+  --green:#3DBB72;--forest:#9AD9B3;--orange:#FF9D5E;--rule:rgba(232,238,233,.14);
+  --okbg:#173525;--ok:#7FE0A6;--badbg:#3A1C1A;--bad:#FF9C92;--tint:#1B2A21;--mark:#5A3A1E;color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0F1712;--surface:#16211A;--ink:#E8EEE9;--soft:#C3CCC5;--muted:#93A096;
+  --green:#3DBB72;--forest:#9AD9B3;--orange:#FF9D5E;--rule:rgba(232,238,233,.14);
+  --okbg:#173525;--ok:#7FE0A6;--badbg:#3A1C1A;--bad:#FF9C92;--tint:#1B2A21;--mark:#5A3A1E;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip;
+  padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 48px}
+.hd{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--rule);padding-bottom:10px}
+.hd svg{width:34px;height:34px;flex:none}
+.wm{font:700 15px var(--display);flex:1}
+.lab{font:600 12px var(--display);color:var(--green);text-transform:uppercase;letter-spacing:.18em}
+.dot{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--orange);margin-right:8px;vertical-align:2px}
+h1{font:700 clamp(28px,5vw,38px)/1.1 var(--display);margin:18px 0 4px;text-wrap:balance}
+h2{font:700 21px/1.25 var(--display);margin:0;text-wrap:balance}
+.meta{font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+p{margin:0}
+.muted{color:var(--muted)}.note{font-size:15px;color:var(--soft)}
+.stack{display:flex;flex-direction:column;gap:14px}
+.card{background:var(--surface);border:1px solid var(--rule);padding:18px 18px 20px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.end{justify-content:flex-end}
+button{font:600 16px var(--display);border:1px solid var(--green);background:var(--green);color:#fff;padding:11px 20px;min-height:44px;cursor:pointer}
+button.ghost{background:transparent;color:var(--green)}
+button[disabled]{opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,label:focus-within{outline:2px solid var(--orange);outline-offset:2px}
+input[type=text],textarea,select{font:inherit;font-size:17px;color:var(--ink);background:var(--surface);border:1px solid var(--rule);padding:9px 11px;width:100%}
+select{width:auto;max-width:100%;padding:3px 6px}
+textarea{min-height:220px;resize:vertical;line-height:1.6}
+/* test screen */
+.test{background:var(--surface);border:1px solid var(--rule)}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;padding:14px 18px 10px}
+.sub{font:600 14px var(--display);color:var(--muted)}
+.clock{font:700 22px var(--display);font-variant-numeric:tabular-nums;color:var(--forest)}
+.clock.low{color:var(--orange)}
+.topr{display:flex;align-items:center;gap:14px;flex-shrink:0}.top>div:first-child{min-width:0}
+button.cancel{min-height:36px;padding:5px 12px;font-size:14px}
+button.cancel.armed{border-color:var(--orange);color:var(--ink)}
+.bar{position:sticky;top:0;z-index:2;background:var(--surface)}
+body.testing h1,body.testing .meta{display:none}
+body.testing .hd{margin-bottom:16px}
+.prog{height:6px;background:var(--tint)}.prog i{display:block;height:100%;width:100%;background:var(--green);transition:width 1s linear}
+.clock.low~.prog i,.test.low .prog i{background:var(--orange)}
+.body{padding:20px 18px 22px;display:flex;flex-direction:column;gap:18px}
+.ask{font:700 19px/1.4 var(--display)}
+.bigword{font:700 clamp(34px,8vw,52px)/1.1 var(--display);text-align:center;padding:26px 0 8px;letter-spacing:.01em}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:0 auto;width:100%}
+.yn button{font-size:18px;padding:14px}
+.sent{font-size:20px;line-height:2}
+.passage{line-height:2.15}
+input.gap[type=text]{display:inline;width:auto;border:0;border-bottom:2px solid var(--green);background:var(--tint);padding:0 3px;margin-left:1px;line-height:1.3;font-size:inherit;letter-spacing:.06em}
+input.gap[type=text]:focus-visible{outline:none;border-bottom-color:var(--orange);background:var(--okbg)}
+.text{line-height:1.85;font-size:17px}
+.slot{display:inline;background:var(--tint);border-bottom:2px dashed var(--green);padding:1px 4px}
+.slot.empty{color:var(--muted)}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--rule);padding:10px 12px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--green);background:var(--okbg)}
+.opt input{margin-top:5px;accent-color:var(--green);flex:none}
+.hl{user-select:text;-webkit-user-select:text;cursor:text;line-height:1.85;border:1px solid var(--rule);padding:12px 14px;background:var(--bg)}
+.hl mark{background:var(--mark);color:inherit;padding:1px 0}
+.split{display:flex;flex-direction:column;gap:18px}
+@media (min-width:860px){.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:start}}
+.scene{width:100%;max-width:440px;height:auto;aspect-ratio:4/3;border:1px solid var(--rule);display:block;margin:0 auto}
+.prep{border:1px solid var(--rule);background:var(--tint);padding:12px 14px;font-size:15px}
+/* home + results */
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.part{background:var(--surface);border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:3px;text-align:left;font:inherit;color:inherit;min-height:44px}
+.part:hover{border-color:var(--green)}
+.part b{font:700 15px var(--display)}.part span{font-size:14px;color:var(--muted)}
+.part .done{color:var(--ok);font:600 13px var(--display)}
+.rules{margin:0;padding-left:20px;display:flex;flex-direction:column;gap:4px;font-size:16px}
+.namefield{display:flex;flex-direction:column;gap:4px;max-width:360px}
+.namefield label{font:600 14px var(--display);color:var(--soft)}
+.banner{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border:1px solid var(--orange);border-left-width:4px;padding:10px 12px;font-size:15px}
+.banner b{font-family:var(--display)}
+.res{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:10px}
+.tile{border:1px solid var(--rule);padding:10px 12px;background:var(--surface)}
+.tile .l{font:600 13px var(--display);color:var(--muted);min-height:2.6em}
+.tile .v{font:700 24px var(--display);font-variant-numeric:tabular-nums}
+.total{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;border:1px solid var(--green);padding:14px 16px}
+.total .big{font:700 clamp(32px,7vw,44px)/1 var(--display);color:var(--forest);font-variant-numeric:tabular-nums}
+.fix{display:flex;flex-direction:column;gap:4px;font-size:16px}
+.x{color:var(--bad);text-decoration:line-through}.f{background:var(--okbg);color:var(--ok);font-weight:700;padding:0 3px}
+.hints{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hints li{padding-left:14px;position:relative;font-size:15px;line-height:1.45}
+.hints li::before{content:"";position:absolute;left:0;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--orange)}
+pre.copy{white-space:pre-wrap;font:15px/1.55 var(--body);background:var(--tint);padding:10px 12px;border:1px solid var(--rule);max-height:280px;overflow:auto;margin:0}
+.ft{margin-top:28px;padding-top:10px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;font:600 12px var(--display);color:var(--muted);text-transform:uppercase;letter-spacing:.18em}
+.ft span:last-child{letter-spacing:.06em}
+@media (prefers-reduced-motion:reduce){.prog i{transition:none}}
+@media (max-width:600px){.top{padding:12px 14px 8px}.body{padding:16px 14px 18px}.sent{font-size:18px}}
+/* speaking room */
+.recrow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;border-top:1px solid var(--rule);padding-top:14px}
+.live{display:inline-flex;align-items:center;gap:8px;font:600 14px var(--display);color:var(--muted)}
+.live i{width:12px;height:12px;border-radius:50%;background:var(--muted);display:inline-block}
+.live.on{color:var(--bad)}.live.on i{background:#D92D20;animation:blink 1.2s ease-in-out infinite}
+@keyframes blink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.live.on i{animation:none}}
+button.rec{background:var(--green)}
+.qbox{border:1px solid var(--rule);background:var(--bg);padding:14px 16px}
+.qbox p{font:700 18px/1.45 var(--display)}
+.qbox ul{margin:10px 0 0;padding-left:20px;display:flex;flex-direction:column;gap:4px}
+.photo{width:100%;max-width:520px;height:auto;display:block;margin:0 auto;border:1px solid var(--rule)}
+.speaker{display:flex;flex-direction:column;align-items:center;gap:10px;padding:16px 0 6px}
+.speaker svg{width:88px;height:88px}
+.speaker .say{font:600 15px var(--display);color:var(--muted)}
+.speaker.talking svg .w{animation:blink 1s ease-in-out infinite}
+.lvl{height:6px;background:var(--tint);width:160px;max-width:40vw}.lvl i{display:block;height:100%;width:0;background:var(--green)}
+.take{border:1px solid var(--rule);padding:12px 14px;display:flex;flex-direction:column;gap:8px;background:var(--surface)}
+.take b{font:700 15px var(--display)}
+.take audio{width:100%}
+.ok{color:var(--ok);font:600 14px var(--display)}.err{color:var(--bad);font:600 14px var(--display)}
+.qlist{margin:0;padding-left:20px;font-size:15px;color:var(--soft);display:flex;flex-direction:column;gap:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hd">
+    <svg viewBox="0 0 2048 2048" role="img" aria-label="Immersion English"><rect width="2048" height="2048" fill="#008036"/><rect x="584" y="833" width="165" height="573" fill="#ffffff"/><circle cx="667.5" cy="667.5" r="105.5" fill="#ff914c"/><rect x="915" y="660" width="171" height="746" fill="#ffffff"/><rect x="915" y="660" width="563" height="138" fill="#ffffff"/><rect x="915" y="961" width="516" height="134" fill="#ffffff"/><rect x="915" y="1268" width="577" height="138" fill="#ffffff"/></svg>
+    <div class="wm">Immersion English</div>
+    <div class="lab">Test practice</div>
+  </div>
+  <h1>DET Speaking Room</h1>
+  <div class="meta">Speaking · the four tasks from the real test · about 12 minutes</div>
+  <main id="app" class="stack" style="margin-top:18px" aria-live="polite"></main>
+  <div class="ft"><span>Immersion English · English. For Living.</span><span>Questions and photos from Duolingo’s DET Practice Questions, Volumes 3 and 4 © Duolingo, used for private lessons. Not an official Duolingo test.</span></div>
+</div>
+<script>
+/* fix-webm-duration 1.0.6 © 2018 Yury Sitnikov, MIT licence: writes the length into Chrome's webm recordings */
+(function (name, definition) {
+    if (typeof define === 'function' && define.amd) { // RequireJS / AMD
+        define(definition);
+    } else if (typeof module !== 'undefined' && module.exports) { // CommonJS / Node.js
+        module.exports = definition();
+    } else { // Direct include
+        window.ysFixWebmDuration = definition();
+    }
+})('fix-webm-duration', function () {
+    /*
+     * This is the list of possible WEBM file sections by their IDs.
+     * Possible types: Container, Binary, Uint, Int, String, Float, Date
+     */
+    var sections = {
+        0xa45dfa3: { name: 'EBML', type: 'Container' },
+        0x286: { name: 'EBMLVersion', type: 'Uint' },
+        0x2f7: { name: 'EBMLReadVersion', type: 'Uint' },
+        0x2f2: { name: 'EBMLMaxIDLength', type: 'Uint' },
+        0x2f3: { name: 'EBMLMaxSizeLength', type: 'Uint' },
+        0x282: { name: 'DocType', type: 'String' },
+        0x287: { name: 'DocTypeVersion', type: 'Uint' },
+        0x285: { name: 'DocTypeReadVersion', type: 'Uint' },
+        0x6c: { name: 'Void', type: 'Binary' },
+        0x3f: { name: 'CRC-32', type: 'Binary' },
+        0xb538667: { name: 'SignatureSlot', type: 'Container' },
+        0x3e8a: { name: 'SignatureAlgo', type: 'Uint' },
+        0x3e9a: { name: 'SignatureHash', type: 'Uint' },
+        0x3ea5: { name: 'SignaturePublicKey', type: 'Binary' },
+        0x3eb5: { name: 'Signature', type: 'Binary' },
+        0x3e5b: { name: 'SignatureElements', type: 'Container' },
+        0x3e7b: { name: 'SignatureElementList', type: 'Container' },
+        0x2532: { name: 'SignedElement', type: 'Binary' },
+        0x8538067: { name: 'Segment', type: 'Container' },
+        0x14d9b74: { name: 'SeekHead', type: 'Container' },
+        0xdbb: { name: 'Seek', type: 'Container' },
+        0x13ab: { name: 'SeekID', type: 'Binary' },
+        0x13ac: { name: 'SeekPosition', type: 'Uint' },
+        0x549a966: { name: 'Info', type: 'Container' },
+        0x33a4: { name: 'SegmentUID', type: 'Binary' },
+        0x3384: { name: 'SegmentFilename', type: 'String' },
+        0x1cb923: { name: 'PrevUID', type: 'Binary' },
+        0x1c83ab: { name: 'PrevFilename', type: 'String' },
+        0x1eb923: { name: 'NextUID', type: 'Binary' },
+        0x1e83bb: { name: 'NextFilename', type: 'String' },
+        0x444: { name: 'SegmentFamily', type: 'Binary' },
+        0x2924: { name: 'ChapterTranslate', type: 'Container' },
+        0x29fc: { name: 'ChapterTranslateEditionUID', type: 'Uint' },
+        0x29bf: { name: 'ChapterTranslateCodec', type: 'Uint' },
+        0x29a5: { name: 'ChapterTranslateID', type: 'Binary' },
+        0xad7b1: { name: 'TimecodeScale', type: 'Uint' },
+        0x489: { name: 'Duration', type: 'Float' },
+        0x461: { name: 'DateUTC', type: 'Date' },
+        0x3ba9: { name: 'Title', type: 'String' },
+        0xd80: { name: 'MuxingApp', type: 'String' },
+        0x1741: { name: 'WritingApp', type: 'String' },
+        // 0xf43b675: { name: 'Cluster', type: 'Container' },
+        0x67: { name: 'Timecode', type: 'Uint' },
+        0x1854: { name: 'SilentTracks', type: 'Container' },
+        0x18d7: { name: 'SilentTrackNumber', type: 'Uint' },
+        0x27: { name: 'Position', type: 'Uint' },
+        0x2b: { name: 'PrevSize', type: 'Uint' },
+        0x23: { name: 'SimpleBlock', type: 'Binary' },
+        0x20: { name: 'BlockGroup', type: 'Container' },
+        0x21: { name: 'Block', type: 'Binary' },
+        0x22: { name: 'BlockVirtual', type: 'Binary' },
+        0x35a1: { name: 'BlockAdditions', type: 'Container' },
+        0x26: { name: 'BlockMore', type: 'Container' },
+        0x6e: { name: 'BlockAddID', type: 'Uint' },
+        0x25: { name: 'BlockAdditional', type: 'Binary' },
+        0x1b: { name: 'BlockDuration', type: 'Uint' },
+        0x7a: { name: 'ReferencePriority', type: 'Uint' },
+        0x7b: { name: 'ReferenceBlock', type: 'Int' },
+        0x7d: { name: 'ReferenceVirtual', type: 'Int' },
+        0x24: { name: 'CodecState', type: 'Binary' },
+        0x35a2: { name: 'DiscardPadding', type: 'Int' },
+        0xe: { name: 'Slices', type: 'Container' },
+        0x68: { name: 'TimeSlice', type: 'Container' },
+        0x4c: { name: 'LaceNumber', type: 'Uint' },
+        0x4d: { name: 'FrameNumber', type: 'Uint' },
+        0x4b: { name: 'BlockAdditionID', type: 'Uint' },
+        0x4e: { name: 'Delay', type: 'Uint' },
+        0x4f: { name: 'SliceDuration', type: 'Uint' },
+        0x48: { name: 'ReferenceFrame', type: 'Container' },
+        0x49: { name: 'ReferenceOffset', type: 'Uint' },
+        0x4a: { name: 'ReferenceTimeCode', type: 'Uint' },
+        0x2f: { name: 'EncryptedBlock', type: 'Binary' },
+        0x654ae6b: { name: 'Tracks', type: 'Container' },
+        0x2e: { name: 'TrackEntry', type: 'Container' },
+        0x57: { name: 'TrackNumber', type: 'Uint' },
+        0x33c5: { name: 'TrackUID', type: 'Uint' },
+        0x3: { name: 'TrackType', type: 'Uint' },
+        0x39: { name: 'FlagEnabled', type: 'Uint' },
+        0x8: { name: 'FlagDefault', type: 'Uint' },
+        0x15aa: { name: 'FlagForced', type: 'Uint' },
+        0x1c: { name: 'FlagLacing', type: 'Uint' },
+        0x2de7: { name: 'MinCache', type: 'Uint' },
+        0x2df8: { name: 'MaxCache', type: 'Uint' },
+        0x3e383: { name: 'DefaultDuration', type: 'Uint' },
+        0x34e7a: { name: 'DefaultDecodedFieldDuration', type: 'Uint' },
+        0x3314f: { name: 'TrackTimecodeScale', type: 'Float' },
+        0x137f: { name: 'TrackOffset', type: 'Int' },
+        0x15ee: { name: 'MaxBlockAdditionID', type: 'Uint' },
+        0x136e: { name: 'Name', type: 'String' },
+        0x2b59c: { name: 'Language', type: 'String' },
+        0x6: { name: 'CodecID', type: 'String' },
+        0x23a2: { name: 'CodecPrivate', type: 'Binary' },
+        0x58688: { name: 'CodecName', type: 'String' },
+        0x3446: { name: 'AttachmentLink', type: 'Uint' },
+        0x1a9697: { name: 'CodecSettings', type: 'String' },
+        0x1b4040: { name: 'CodecInfoURL', type: 'String' },
+        0x6b240: { name: 'CodecDownloadURL', type: 'String' },
+        0x2a: { name: 'CodecDecodeAll', type: 'Uint' },
+        0x2fab: { name: 'TrackOverlay', type: 'Uint' },
+        0x16aa: { name: 'CodecDelay', type: 'Uint' },
+        0x16bb: { name: 'SeekPreRoll', type: 'Uint' },
+        0x2624: { name: 'TrackTranslate', type: 'Container' },
+        0x26fc: { name: 'TrackTranslateEditionUID', type: 'Uint' },
+        0x26bf: { name: 'TrackTranslateCodec', type: 'Uint' },
+        0x26a5: { name: 'TrackTranslateTrackID', type: 'Binary' },
+        0x60: { name: 'Video', type: 'Container' },
+        0x1a: { name: 'FlagInterlaced', type: 'Uint' },
+        0x13b8: { name: 'StereoMode', type: 'Uint' },
+        0x13c0: { name: 'AlphaMode', type: 'Uint' },
+        0x13b9: { name: 'OldStereoMode', type: 'Uint' },
+        0x30: { name: 'PixelWidth', type: 'Uint' },
+        0x3a: { name: 'PixelHeight', type: 'Uint' },
+        0x14aa: { name: 'PixelCropBottom', type: 'Uint' },
+        0x14bb: { name: 'PixelCropTop', type: 'Uint' },
+        0x14cc: { name: 'PixelCropLeft', type: 'Uint' },
+        0x14dd: { name: 'PixelCropRight', type: 'Uint' },
+        0x14b0: { name: 'DisplayWidth', type: 'Uint' },
+        0x14ba: { name: 'DisplayHeight', type: 'Uint' },
+        0x14b2: { name: 'DisplayUnit', type: 'Uint' },
+        0x14b3: { name: 'AspectRatioType', type: 'Uint' },
+        0xeb524: { name: 'ColourSpace', type: 'Binary' },
+        0xfb523: { name: 'GammaValue', type: 'Float' },
+        0x383e3: { name: 'FrameRate', type: 'Float' },
+        0x61: { name: 'Audio', type: 'Container' },
+        0x35: { name: 'SamplingFrequency', type: 'Float' },
+        0x38b5: { name: 'OutputSamplingFrequency', type: 'Float' },
+        0x1f: { name: 'Channels', type: 'Uint' },
+        0x3d7b: { name: 'ChannelPositions', type: 'Binary' },
+        0x2264: { name: 'BitDepth', type: 'Uint' },
+        0x62: { name: 'TrackOperation', type: 'Container' },
+        0x63: { name: 'TrackCombinePlanes', type: 'Container' },
+        0x64: { name: 'TrackPlane', type: 'Container' },
+        0x65: { name: 'TrackPlaneUID', type: 'Uint' },
+        0x66: { name: 'TrackPlaneType', type: 'Uint' },
+        0x69: { name: 'TrackJoinBlocks', type: 'Container' },
+        0x6d: { name: 'TrackJoinUID', type: 'Uint' },
+        0x40: { name: 'TrickTrackUID', type: 'Uint' },
+        0x41: { name: 'TrickTrackSegmentUID', type: 'Binary' },
+        0x46: { name: 'TrickTrackFlag', type: 'Uint' },
+        0x47: { name: 'TrickMasterTrackUID', type: 'Uint' },
+        0x44: { name: 'TrickMasterTrackSegmentUID', type: 'Binary' },
+        0x2d80: { name: 'ContentEncodings', type: 'Container' },
+        0x2240: { name: 'ContentEncoding', type: 'Container' },
+        0x1031: { name: 'ContentEncodingOrder', type: 'Uint' },
+        0x1032: { name: 'ContentEncodingScope', type: 'Uint' },
+        0x1033: { name: 'ContentEncodingType', type: 'Uint' },
+        0x1034: { name: 'ContentCompression', type: 'Container' },
+        0x254: { name: 'ContentCompAlgo', type: 'Uint' },
+        0x255: { name: 'ContentCompSettings', type: 'Binary' },
+        0x1035: { name: 'ContentEncryption', type: 'Container' },
+        0x7e1: { name: 'ContentEncAlgo', type: 'Uint' },
+        0x7e2: { name: 'ContentEncKeyID', type: 'Binary' },
+        0x7e3: { name: 'ContentSignature', type: 'Binary' },
+        0x7e4: { name: 'ContentSigKeyID', type: 'Binary' },
+        0x7e5: { name: 'ContentSigAlgo', type: 'Uint' },
+        0x7e6: { name: 'ContentSigHashAlgo', type: 'Uint' },
+        0xc53bb6b: { name: 'Cues', type: 'Container' },
+        0x3b: { name: 'CuePoint', type: 'Container' },
+        0x33: { name: 'CueTime', type: 'Uint' },
+        0x37: { name: 'CueTrackPositions', type: 'Container' },
+        0x77: { name: 'CueTrack', type: 'Uint' },
+        0x71: { name: 'CueClusterPosition', type: 'Uint' },
+        0x70: { name: 'CueRelativePosition', type: 'Uint' },
+        0x32: { name: 'CueDuration', type: 'Uint' },
+        0x1378: { name: 'CueBlockNumber', type: 'Uint' },
+        0x6a: { name: 'CueCodecState', type: 'Uint' },
+        0x5b: { name: 'CueReference', type: 'Container' },
+        0x16: { name: 'CueRefTime', type: 'Uint' },
+        0x17: { name: 'CueRefCluster', type: 'Uint' },
+        0x135f: { name: 'CueRefNumber', type: 'Uint' },
+        0x6b: { name: 'CueRefCodecState', type: 'Uint' },
+        0x941a469: { name: 'Attachments', type: 'Container' },
+        0x21a7: { name: 'AttachedFile', type: 'Container' },
+        0x67e: { name: 'FileDescription', type: 'String' },
+        0x66e: { name: 'FileName', type: 'String' },
+        0x660: { name: 'FileMimeType', type: 'String' },
+        0x65c: { name: 'FileData', type: 'Binary' },
+        0x6ae: { name: 'FileUID', type: 'Uint' },
+        0x675: { name: 'FileReferral', type: 'Binary' },
+        0x661: { name: 'FileUsedStartTime', type: 'Uint' },
+        0x662: { name: 'FileUsedEndTime', type: 'Uint' },
+        0x43a770: { name: 'Chapters', type: 'Container' },
+        0x5b9: { name: 'EditionEntry', type: 'Container' },
+        0x5bc: { name: 'EditionUID', type: 'Uint' },
+        0x5bd: { name: 'EditionFlagHidden', type: 'Uint' },
+        0x5db: { name: 'EditionFlagDefault', type: 'Uint' },
+        0x5dd: { name: 'EditionFlagOrdered', type: 'Uint' },
+        0x36: { name: 'ChapterAtom', type: 'Container' },
+        0x33c4: { name: 'ChapterUID', type: 'Uint' },
+        0x1654: { name: 'ChapterStringUID', type: 'String' },
+        0x11: { name: 'ChapterTimeStart', type: 'Uint' },
+        0x12: { name: 'ChapterTimeEnd', type: 'Uint' },
+        0x18: { name: 'ChapterFlagHidden', type: 'Uint' },
+        0x598: { name: 'ChapterFlagEnabled', type: 'Uint' },
+        0x2e67: { name: 'ChapterSegmentUID', type: 'Binary' },
+        0x2ebc: { name: 'ChapterSegmentEditionUID', type: 'Uint' },
+        0x23c3: { name: 'ChapterPhysicalEquiv', type: 'Uint' },
+        0xf: { name: 'ChapterTrack', type: 'Container' },
+        0x9: { name: 'ChapterTrackNumber', type: 'Uint' },
+        0x0: { name: 'ChapterDisplay', type: 'Container' },
+        0x5: { name: 'ChapString', type: 'String' },
+        0x37c: { name: 'ChapLanguage', type: 'String' },
+        0x37e: { name: 'ChapCountry', type: 'String' },
+        0x2944: { name: 'ChapProcess', type: 'Container' },
+        0x2955: { name: 'ChapProcessCodecID', type: 'Uint' },
+        0x50d: { name: 'ChapProcessPrivate', type: 'Binary' },
+        0x2911: { name: 'ChapProcessCommand', type: 'Container' },
+        0x2922: { name: 'ChapProcessTime', type: 'Uint' },
+        0x2933: { name: 'ChapProcessData', type: 'Binary' },
+        0x254c367: { name: 'Tags', type: 'Container' },
+        0x3373: { name: 'Tag', type: 'Container' },
+        0x23c0: { name: 'Targets', type: 'Container' },
+        0x28ca: { name: 'TargetTypeValue', type: 'Uint' },
+        0x23ca: { name: 'TargetType', type: 'String' },
+        0x23c5: { name: 'TagTrackUID', type: 'Uint' },
+        0x23c9: { name: 'TagEditionUID', type: 'Uint' },
+        0x23c4: { name: 'TagChapterUID', type: 'Uint' },
+        0x23c6: { name: 'TagAttachmentUID', type: 'Uint' },
+        0x27c8: { name: 'SimpleTag', type: 'Container' },
+        0x5a3: { name: 'TagName', type: 'String' },
+        0x47a: { name: 'TagLanguage', type: 'String' },
+        0x484: { name: 'TagDefault', type: 'Uint' },
+        0x487: { name: 'TagString', type: 'String' },
+        0x485: { name: 'TagBinary', type: 'Binary' }
+    };
+
+    function doInherit(newClass, baseClass) {
+        newClass.prototype = Object.create(baseClass.prototype);
+        newClass.prototype.constructor = newClass;
+    }
+
+    function WebmBase(name, type) {
+        this.name = name || 'Unknown';
+        this.type = type || 'Unknown';
+    }
+    WebmBase.prototype.updateBySource = function() { };
+    WebmBase.prototype.setSource = function(source) {
+        this.source = source;
+        this.updateBySource();
+    };
+    WebmBase.prototype.updateByData = function() { };
+    WebmBase.prototype.setData = function(data) {
+        this.data = data;
+        this.updateByData();
+    };
+
+    function WebmUint(name, type) {
+        WebmBase.call(this, name, type || 'Uint');
+    }
+    doInherit(WebmUint, WebmBase);
+    function padHex(hex) {
+        return hex.length % 2 === 1 ? '0' + hex : hex;
+    }
+    WebmUint.prototype.updateBySource = function() {
+        // use hex representation of a number instead of number value
+        this.data = '';
+        for (var i = 0; i < this.source.length; i++) {
+            var hex = this.source[i].toString(16);
+            this.data += padHex(hex);
+        }
+    };
+    WebmUint.prototype.updateByData = function() {
+        var length = this.data.length / 2;
+        this.source = new Uint8Array(length);
+        for (var i = 0; i < length; i++) {
+            var hex = this.data.substr(i * 2, 2);
+            this.source[i] = parseInt(hex, 16);
+        }
+    };
+    WebmUint.prototype.getValue = function() {
+        return parseInt(this.data, 16);
+    };
+    WebmUint.prototype.setValue = function(value) {
+        this.setData(padHex(value.toString(16)));
+    };
+
+    function WebmFloat(name, type) {
+        WebmBase.call(this, name, type || 'Float');
+    }
+    doInherit(WebmFloat, WebmBase);
+    WebmFloat.prototype.getFloatArrayType = function() {
+        return this.source && this.source.length === 4 ? Float32Array : Float64Array;
+    };
+    WebmFloat.prototype.updateBySource = function() {
+        var byteArray = this.source.reverse();
+        var floatArrayType = this.getFloatArrayType();
+        var floatArray = new floatArrayType(byteArray.buffer);
+        this.data = floatArray[0];
+    };
+    WebmFloat.prototype.updateByData = function() {
+        var floatArrayType = this.getFloatArrayType();
+        var floatArray = new floatArrayType([ this.data ]);
+        var byteArray = new Uint8Array(floatArray.buffer);
+        this.source = byteArray.reverse();
+    };
+    WebmFloat.prototype.getValue = function() {
+        return this.data;
+    };
+    WebmFloat.prototype.setValue = function(value) {
+        this.setData(value);
+    };
+
+    function WebmContainer(name, type) {
+        WebmBase.call(this, name, type || 'Container');
+    }
+    doInherit(WebmContainer, WebmBase);
+    WebmContainer.prototype.readByte = function() {
+        return this.source[this.offset++];
+    };
+    WebmContainer.prototype.readUint = function() {
+        var firstByte = this.readByte();
+        var bytes = 8 - firstByte.toString(2).length;
+        var value = firstByte - (1 << (7 - bytes));
+        for (var i = 0; i < bytes; i++) {
+            // don't use bit operators to support x86
+            value *= 256;
+            value += this.readByte();
+        }
+        return value;
+    };
+    WebmContainer.prototype.updateBySource = function() {
+        this.data = [];
+        for (this.offset = 0; this.offset < this.source.length; this.offset = end) {
+            var id = this.readUint();
+            var len = this.readUint();
+            var end = Math.min(this.offset + len, this.source.length);
+            var data = this.source.slice(this.offset, end);
+
+            var info = sections[id] || { name: 'Unknown', type: 'Unknown' };
+            var ctr = WebmBase;
+            switch (info.type) {
+                case 'Container':
+                    ctr = WebmContainer;
+                    break;
+                case 'Uint':
+                    ctr = WebmUint;
+                    break;
+                case 'Float':
+                    ctr = WebmFloat;
+                    break;
+            }
+            var section = new ctr(info.name, info.type);
+            section.setSource(data);
+            this.data.push({
+                id: id,
+                idHex: id.toString(16),
+                data: section
+            });
+        }
+    };
+    WebmContainer.prototype.writeUint = function(x, draft) {
+        for (var bytes = 1, flag = 0x80; x >= flag && bytes < 8; bytes++, flag *= 0x80) { }
+
+        if (!draft) {
+            var value = flag + x;
+            for (var i = bytes - 1; i >= 0; i--) {
+                // don't use bit operators to support x86
+                var c = value % 256;
+                this.source[this.offset + i] = c;
+                value = (value - c) / 256;
+            }
+        }
+
+        this.offset += bytes;
+    };
+    WebmContainer.prototype.writeSections = function(draft) {
+        this.offset = 0;
+        for (var i = 0; i < this.data.length; i++) {
+            var section = this.data[i],
+                content = section.data.source,
+                contentLength = content.length;
+            this.writeUint(section.id, draft);
+            this.writeUint(contentLength, draft);
+            if (!draft) {
+                this.source.set(content, this.offset);
+            }
+            this.offset += contentLength;
+        }
+        return this.offset;
+    };
+    WebmContainer.prototype.updateByData = function() {
+        // run without accessing this.source to determine total length - need to know it to create Uint8Array
+        var length = this.writeSections('draft');
+        this.source = new Uint8Array(length);
+        // now really write data
+        this.writeSections();
+    };
+    WebmContainer.prototype.getSectionById = function(id) {
+        for (var i = 0; i < this.data.length; i++) {
+            var section = this.data[i];
+            if (section.id === id) {
+                return section.data;
+            }
+        }
+        return null;
+    };
+
+    function WebmFile(source) {
+        WebmContainer.call(this, 'File', 'File');
+        this.setSource(source);
+    }
+    doInherit(WebmFile, WebmContainer);
+    WebmFile.prototype.fixDuration = function(duration, options) {
+        var logger = options && options.logger;
+        if (logger === undefined) {
+            logger = function(message) {
+                console.log(message);
+            };
+        } else if (!logger) {
+            logger = function() { };
+        }
+
+        var segmentSection = this.getSectionById(0x8538067);
+        if (!segmentSection) {
+            logger('[fix-webm-duration] Segment section is missing');
+            return false;
+        }
+
+        var infoSection = segmentSection.getSectionById(0x549a966);
+        if (!infoSection) {
+            logger('[fix-webm-duration] Info section is missing');
+            return false;
+        }
+
+        var timeScaleSection = infoSection.getSectionById(0xad7b1);
+        if (!timeScaleSection) {
+            logger('[fix-webm-duration] TimecodeScale section is missing');
+            return false;
+        }
+
+        var durationSection = infoSection.getSectionById(0x489);
+        if (durationSection) {
+            if (durationSection.getValue() <= 0) {
+                logger(`[fix-webm-duration] Duration section is present, but the value is ${durationSection.getValue()}`);
+                durationSection.setValue(duration);
+            } else {
+                logger(`[fix-webm-duration] Duration section is present, and the value is ${durationSection.getValue()}`);
+                return false;
+            }
+        } else {
+            logger('[fix-webm-duration] Duration section is missing');
+            // append Duration section
+            durationSection = new WebmFloat('Duration', 'Float');
+            durationSection.setValue(duration);
+            infoSection.data.push({
+                id: 0x489,
+                data: durationSection
+            });
+        }
+
+        // set default time scale to 1 millisecond (1000000 nanoseconds)
+        timeScaleSection.setValue(1000000);
+        infoSection.updateByData();
+        segmentSection.updateByData();
+        this.updateByData();
+
+        return true;
+    };
+    WebmFile.prototype.toBlob = function(mimeType) {
+        return new Blob([ this.source.buffer ], { type: mimeType || 'video/webm' });
+    };
+
+    function fixWebmDuration(blob, duration, callback, options) {
+        // The callback may be omitted - then the third argument is options
+        if (typeof callback === "object") {
+            options = callback;
+            callback = undefined;
+        }
+
+        if (!callback) {
+            return new Promise(function(resolve) {
+                fixWebmDuration(blob, duration, resolve, options);
+            });
+        }
+
+        try {
+            var reader = new FileReader();
+            reader.onloadend = function() {
+                try {
+                    var file = new WebmFile(new Uint8Array(reader.result));
+                    if (file.fixDuration(duration, options)) {
+                        blob = file.toBlob(blob.type);
+                    }
+                } catch (ex) {
+                    // ignore
+                }
+                callback(blob);
+            };
+            reader.readAsArrayBuffer(blob);
+        } catch (ex) {
+            callback(blob);
+        }
+    }
+
+    // Support AMD import default
+    fixWebmDuration.default = fixWebmDuration;
+
+    return fixWebmDuration;
+});
+
+</script>
+<script>
+{
+/* Questions (Dec 2026): Duolingo's own speaking questions from DET Practice Questions Volumes 3 (2025) and 4 (2026),
+   copied word for word, for private lessons. Photos: the books' Speak About the Photo pictures (det/photos/s3-* and s4-*).
+   Times follow Duolingo's Questions Guide (2026). */
+const D={
+photos:[
+ ["s3-01","A large, empty waiting area with rows of green seats and tall windows","Volume 3, photo 1"],
+ ["s3-02","A person with a black umbrella on a beach, with a stone path running into the water and a city behind","Volume 3, photo 2"],
+ ["s3-03","A view over a large city with many buildings, trees and mountains in the distance","Volume 3, photo 3"],
+ ["s3-04","An older man in a cap walking barefoot on sand, with a cart and a river behind him","Volume 3, photo 4"],
+ ["s3-05","A man sitting on the wall in front of an old white building with a balcony","Volume 3, photo 5"],
+ ["s4-01","A square at dusk with a lit tower and old buildings with arches","Volume 4, photo 1"],
+ ["s4-02","A tall lifeguard tower with a spiral staircase on a busy beach","Volume 4, photo 2"],
+ ["s4-03","Visitors looking at old stone columns and statues in a museum","Volume 4, photo 3"],
+ ["s4-04","A street seen from above, with people at café tables and a woman walking","Volume 4, photo 4"],
+ ["s4-05","A red and blue wooden boat on the grass by the sea under a cloudy sky","Volume 4, photo 5"]],
+rts:[
+ ["Describe a memorable trip you have taken.",["Where did you go?","Who did you travel with?","Why was it special?"],"Volume 3, question 1"],
+ ["Talk about a time you faced a challenge and overcame it.",["What was the challenge?","How did you solve it?","What did you learn?"],"Volume 3, question 2"],
+ ["Should tourists be limited in visiting certain natural areas to protect the environment? Why?",["What are the benefits of restrictions?","How might it affect tourism?"],"Volume 3, question 3"],
+ ["Is it better to spend money on experiences or material things? Why?",["What are the advantages of each?","What would you choose and why?"],"Volume 3, question 4"],
+ ["Do you think young people today face more challenges than their parents did? Why?",["What are the differences in challenges?","How can young people overcome them?"],"Volume 3, question 5"],
+ ["Talk about a time when you felt you had to tell the truth, even though you knew it would be unpopular or upsetting to others.",["What was the truth that you needed to share?","What was the immediate reaction of those who heard it?","What was your motivation for choosing honesty over maintaining peace or popularity?"],"Volume 4, question 1"],
+ ["Talk about a time when you had to make a major decision with incomplete or missing information.",["What was the situation?","How did you overcome the lack of information?","Did the final outcome make you trust your intuition or rely more on facts next time?"],"Volume 4, question 2"],
+ ["Describe someone you know who is good at staying calm under pressure.",["Why do you think this person is good at staying calm?","In what types of situations are they able to stay calm?","How does it make a difference in their or other people’s lives?"],"Volume 4, question 3"],
+ ["Cooking is a basic skill that everyone should learn. To what extent do you agree with this? Give reasons and examples to support your ideas.",["How can knowing how to cook affect health, independence, and daily life?","Are there any reasons why some people might not need to learn?"],"Volume 4, question 4"],
+ ["Compare the lifestyles of two different countries you know about.",["In what ways are they similar?","What are the biggest differences between them?","Which country or culture would you prefer to be a part of?"],"Volume 4, question 5"]],
+is:[
+ [["pets","I’d like to ask you a few questions about pets. What pet do you have now, or what pet would you like to have?","Okay, let me ask you another question. Tell me about a time when you took care of an animal.","I see. I’ve got a different question. How could someone decide if a pet fits their daily routine and budget?"],["holidays","Thanks for discussing pets with me. Now I’d like to change topics and ask you a few questions about holidays. Which holiday do you enjoy most, and why?","Okay, let me ask you another question. Describe a celebration you enjoyed recently.","I see. I’ve got a different question. How have your holiday plans changed compared with when you were a child?"],"Volume 4, question 1"],
+ [["reading","I’d like to ask you a few questions about reading. What kind of books do you enjoy reading?","Okay, let me ask you another question. Describe a book you really liked. What was so good about it?","I see. I’ve got a different question. How do you choose what you want to read next?"],["clothing","Thanks for discussing reading with me. Now I’d like to change topics and ask you a few questions about clothing. Explain why people wear different clothes for work, school, and parties.","All right. Here’s another question. How do you pick what to wear on a normal day?","I see. Let me ask you another question. What are the advantages and disadvantages of buying clothes online?"],"Volume 4, question 2"],
+ [["housework","I’d like to ask you a few questions about housework. What household chores do you do most often at home?","Okay, let me ask you another question. Describe a time when you had to finish a lot of housework in a short period.","I see. I’ve got a different question. How do you decide which chores to do first when your home is messy?"],["paintings and artwork","Thanks for discussing housework with me. Now I’d like to change topics and ask you a few questions about paintings and artwork. Explain why visiting art museums can change how people understand paintings.","All right. Here’s another question. When you select art for your space, what factors matter most to you?","I see. Let me ask you another question. Should public institutions make entry to art museums free for everyone? Why?"],"Volume 4, question 3"],
+ [["sleep","I’d like to ask you a few questions about sleep. What helps you fall asleep more easily at night?","Okay, let me ask you another question. Describe a time when you improved your sleep and how you did it.","I see. I’ve got a different question. Why is sleep important for people?"],["weather","Thanks for discussing sleep with me. Now I’d like to change topics and ask you a few questions about weather. Explain how the weather can affect people’s daily activities.","All right. Here’s another question. How do you check the weather and plan your clothes or travel for the day?","I see. Let me ask you another question. Should schools or workplaces adjust schedules during extreme heat or heavy snow? Why?"],"Volume 4, question 4"],
+ [["daily routines","I’d like to ask you a few questions about daily routines. What is the first thing you do after you wake up?","Okay, let me ask you another question. Describe a day recently when your routine changed and why.","I see. I’ve got a different question. How is your daily routine different now compared with when you were younger?"],["money","Thanks for discussing daily routines with me. Now I’d like to change topics and ask you a few questions about money. Explain why making a simple budget can help people manage money.","All right. Here’s another question. How do you track your spending in a typical month?","I see. Let me ask you another question. What are the advantages and disadvantages of paying by card or phone instead of cash?"],"Volume 4, question 5"]],
+sample:[
+ ["Has social media made it easier or harder for people to make real friends? Think about how online connections compare to in-person friendships. Do you think social media strengthens relationships, weakens them, or does both? Why?","Volume 3, question 1"],
+ ["Think of a simple moment that made you feel thankful, like a kind word from a friend or a beautiful sunset. How did it change your mood, make your day better, or help you appreciate life?","Volume 3, question 2"],
+ ["Machines can work faster and more accurately, but they might also take away jobs from people. What are some advantages of using machines in different jobs? What are the possible dangers for workers and society?","Volume 3, question 3"],
+ ["Describe a time when meeting someone made you see things differently. Maybe they shared an experience or an idea that changed your opinion. What did you learn from them, and how did it affect your thinking?","Volume 3, question 4"],
+ ["Is it better to focus on improving yourself, or should helping the community come first? Think about how personal success can benefit others and how community efforts can improve everyone’s lives. Which do you think is more important? Why?","Volume 3, question 5"],
+ ["Should schools spend more time teaching students how to communicate clearly? Good communication helps in daily life, work, and relationships. How important is it compared to subjects like math or science? Why do you think so?","Volume 4, question 1"],
+ ["Think of advice someone gave you that you still remember today. Who gave you this advice, and what was the situation? How has it helped you in your life, and why do you think it was important?","Volume 4, question 2"],
+ ["Why is learning history useful? How do events from the past shape the way people think today? Can learning history help people make better decisions for the future?","Volume 4, question 3"],
+ ["Are today’s cities good places for people to stay healthy? Think about parks, sidewalks, bike lanes, and access to fresh food. Do cities make it easy for people to exercise and eat well, or do they create problems?","Volume 4, question 4"],
+ ["Think about a time you found a better way to do something, like studying, cooking, or solving a problem. What did you change, and how did it help? Did it save time, make things easier, or improve your results?","Volume 4, question 5"]]
+};
+
+const app=document.getElementById('app');
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},
+          set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const fmt=s=>{s=Math.max(0,Math.ceil(s));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+/* a question she hasn't had yet on this device, until she has had them all */
+function pickFresh(arr,key){
+  let seen=LS.get('detsp-'+key,[]).filter(i=>i<arr.length);
+  let left=arr.map((_,i)=>i).filter(i=>!seen.includes(i));
+  if(!left.length){seen=[];left=arr.map((_,i)=>i)}
+  const i=left[Math.floor(Math.random()*left.length)];
+  LS.set('detsp-'+key,[...seen,i]);return arr[i];
+}
+
+const PARTS={
+  photo:{name:'Speak About the Photo',meta:'20 sec to prepare · 90 sec to speak',prep:20,secs:90,min:0,
+    how:'You’ll see a photo. You have 20 seconds to look at it, then up to 90 seconds to describe it. Recording starts by itself when the 20 seconds are up, or press Record now to start sooner.',
+    tip:'Duolingo’s tip: imagine you’re describing the photo to someone who can’t see it, and use all your time. If you don’t know the word for something, say what it looks like or what it does.'},
+  inter:{name:'Interactive Speaking',meta:'6 questions · 35 sec each',
+    how:'You’ll hear 6 questions on two topics, one at a time. You hear each question once. When it finishes, you have 35 seconds: press Record now and answer.',
+    tip:'Duolingo’s tip: listen carefully, because you only hear each question once. If you don’t understand a question, say something about the topic.'},
+  rts:{name:'Read, Then Speak',meta:'20 sec to prepare · 90 sec to speak',prep:20,secs:90,min:0,
+    how:'You’ll see a question with some bullet points. You have 20 seconds to plan, then up to 90 seconds to speak. The question stays on the screen while you speak.',
+    tip:'Duolingo’s tip: use the 20 seconds to plan, and use the bullet points to organise your answer.'},
+  sample:{name:'Speaking Sample',meta:'30 sec to prepare · 3 min to speak',prep:30,secs:180,min:60,
+    how:'You’ll see a question. You have 30 seconds to plan, then up to 3 minutes to speak. Speak for at least 1 minute. The question stays on the screen while you speak.',
+    tip:'Duolingo’s tip: speak for as long as you can say something relevant, and use the question to help you. In the real test, universities see a video of this answer.'}
+};
+const ORDER=['photo','inter','rts','sample'];   /* the order they come in the real test (DET Handbook) */
+
+let NAME=LS.get('detsp-name','');
+let STREAM=null, TIMER=null, CANCEL=null, TAKES=[];
+
+/* ---------- microphone and recorder ---------- */
+const MIME=['audio/webm;codecs=opus','audio/webm','audio/mp4','audio/ogg;codecs=opus'].find(t=>window.MediaRecorder&&MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t))||'';
+async function getMic(){
+  if(STREAM&&STREAM.getAudioTracks().some(t=>t.readyState==='live'))return STREAM;
+  STREAM=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,channelCount:1}});
+  return STREAM;
+}
+function recorder(){
+  const opts={audioBitsPerSecond:32000};if(MIME)opts.mimeType=MIME;
+  const r=new MediaRecorder(STREAM,opts),chunks=[];
+  r.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  r.finished=new Promise(res=>{r.onstop=()=>res(new Blob(chunks,{type:r.mimeType||MIME||'audio/webm'}))});
+  return r;
+}
+/* a small level meter, so she can see the microphone is hearing her */
+function meter(el){
+  try{
+    const ac=new (window.AudioContext||window.webkitAudioContext)(),src=ac.createMediaStreamSource(STREAM),an=ac.createAnalyser();
+    an.fftSize=512;src.connect(an);const buf=new Uint8Array(an.fftSize);let on=true;
+    (function tick(){if(!on)return;an.getByteTimeDomainData(buf);let m=0;for(const v of buf)m=Math.max(m,Math.abs(v-128));
+      el.style.width=Math.min(100,m/1.1)+'%';requestAnimationFrame(tick)})();
+    return()=>{on=false;ac.close().catch(()=>{})};
+  }catch(e){return()=>{}}
+}
+
+/* ---------- clock ---------- */
+function clock(secs,onTick,onEnd){
+  const t0=Date.now();let done=false;
+  const id=setInterval(()=>{const left=secs-(Date.now()-t0)/1000;onTick(left);if(left<=0&&!done){done=true;clearInterval(id);onEnd()}},200);
+  onTick(secs);
+  return{stop(){done=true;clearInterval(id)},used(){return Math.min(secs,(Date.now()-t0)/1000)}};
+}
+function stopAll(){if(TIMER){TIMER.stop();TIMER=null}try{speechSynthesis.cancel()}catch(e){}}
+
+/* ---------- screens ---------- */
+function frame(label,sub,inner){
+  document.body.classList.add('testing');
+  app.innerHTML=`<div class="test"><div class="bar"><div class="top"><div><div class="lab"><span class="dot"></span>Speaking · ${esc(label)}</div><div class="sub" id="sub">${esc(sub)}</div></div>
+    <div class="topr"><div class="clock" id="clk">0:00</div><button class="ghost cancel" id="cx">Cancel</button></div></div><div class="prog"><i id="pg"></i></div></div>
+    <div class="body">${inner}</div></div>`;
+  const cx=document.getElementById('cx');
+  cx.onclick=()=>{if(cx.classList.contains('armed')){CANCEL&&CANCEL()}else{cx.classList.add('armed');cx.textContent='Cancel? Tap again';setTimeout(()=>{cx.classList.remove('armed');cx.textContent='Cancel'},3000)}};
+}
+function show(left,total,label){
+  const c=document.getElementById('clk'),p=document.getElementById('pg');if(!c)return;
+  c.textContent=fmt(left)+(label?' '+label:'');c.classList.toggle('low',left<=10);
+  p.style.width=Math.max(0,Math.min(100,left/total*100))+'%';
+}
+
+function home(msg){
+  stopAll();document.body.classList.remove('testing');
+  app.innerHTML=`
+  ${msg?`<div class="banner"><b>Note</b><span>${esc(msg)}</span></div>`:''}
+  <div class="card stack">
+    <p>This is the speaking part of the Duolingo English Test, with the same tasks and the same times as the real test. Your answers are recorded and sent to me, so I can listen to them.</p>
+    <ul class="rules"><li>You get one try at each answer, like the real test.</li><li>The clock keeps running. When time runs out, the recording stops.</li>
+    <li>Allow the microphone when your browser asks.</li><li>Work somewhere quiet, on a computer, with your sound on.</li></ul>
+    <div class="namefield"><label for="nm">Your name</label><input type="text" id="nm" autocomplete="name" value="${esc(NAME)}"></div>
+    <div class="row"><button class="ghost" id="mic">Check your microphone</button><span class="note" id="micmsg"></span></div>
+    <div class="row"><button id="all">Start all four tasks</button><span class="note">About 12 minutes</span></div>
+  </div>
+  <p class="meta">or practise one task</p>
+  <div class="parts">${ORDER.map(k=>`<button class="part" data-k="${k}"><b>${PARTS[k].name}</b><span>${PARTS[k].meta}</span></button>`).join('')}</div>`;
+  const nm=document.getElementById('nm');
+  const ready=()=>{NAME=nm.value.trim();LS.set('detsp-name',NAME);if(!NAME){nm.focus();nm.style.borderColor='var(--orange)';return false}return true};
+  document.getElementById('all').onclick=()=>{if(ready())start(ORDER.slice())};
+  app.querySelectorAll('.part').forEach(b=>b.onclick=()=>{if(ready())start([b.dataset.k])});
+  document.getElementById('mic').onclick=micCheck;
+}
+
+async function micCheck(){
+  const m=document.getElementById('micmsg'),b=document.getElementById('mic');
+  try{await getMic()}catch(e){m.innerHTML='<span class="err">I can’t hear your microphone. Allow it for this page in your browser and try again.</span>';return}
+  b.disabled=true;m.innerHTML='Say a few words… <span class="lvl"><i id="lv"></i></span>';
+  const off=meter(document.getElementById('lv')),r=recorder();r.start();
+  setTimeout(()=>r.stop(),4000);const blob=await r.finished;off();b.disabled=false;
+  m.innerHTML='Listen back: ';const a=document.createElement('audio');a.controls=true;a.src=URL.createObjectURL(blob);m.appendChild(a);a.play().catch(()=>{});
+}
+
+async function start(list){
+  try{await getMic()}catch(e){home('I can’t hear your microphone. Allow the microphone for this page in your browser, then try again.');return}
+  TAKES=[];let stopped=false;
+  CANCEL=()=>{stopped=true;stopAll();home()};
+  for(const k of list){
+    if(stopped)return;
+    if(!(await intro(k)))return;
+    const take=k==='inter'?await interactive():await timed(k);
+    if(stopped||!take)return;
+    TAKES.push(take);send(take);
+  }
+  done();
+}
+
+function intro(k){
+  return new Promise(res=>{
+    const P=PARTS[k];frame(P.name,P.meta,`<p class="ask">${esc(P.name)}</p><p>${esc(P.how)}</p><p class="prep">${esc(P.tip)}</p>
+      <div class="row end"><button id="go">Start</button></div>`);
+    document.getElementById('clk').textContent='';document.getElementById('pg').style.width='100%';
+    document.getElementById('go').onclick=()=>res(true);
+    CANCEL=()=>{stopAll();home();res(false)};
+  });
+}
+
+/* Speak About the Photo, Read Then Speak, Speaking Sample: prepare, then one recording */
+function timed(k){
+  return new Promise(res=>{
+    const P=PARTS[k];let q,body,label;
+    if(k==='photo'){q=pickFresh(D.photos,'photo');label=q[2];
+      body=`<p class="ask" style="text-align:center">Speak about the image below</p><img class="photo" src="/det/photos/${q[0]}.webp" alt="${esc(q[1])}">`}
+    else if(k==='rts'){q=pickFresh(D.rts,'rts');label=q[2];
+      body=`<p class="ask" style="text-align:center">Speak about the topic below</p><div class="qbox"><p>${esc(q[0])}</p><ul>${q[1].map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div>`}
+    else{q=pickFresh(D.sample,'sample');label=q[1];
+      body=`<p class="ask" style="text-align:center">Speak about the topic below</p><div class="qbox"><p>${esc(q[0])}</p></div>`}
+    frame(P.name,`Prepare · you’ll have ${fmt(P.secs)} to speak`,body+`<div class="recrow"><span class="live" id="live"><i></i><span id="lt">Not recording</span></span>
+      <span class="lvl" hidden id="lvw"><i id="lv"></i></span><button class="rec" id="rb">Record now</button></div>`);
+    const rb=document.getElementById('rb');let rec=null,off=null;
+    let aborted=false;
+    CANCEL=()=>{aborted=true;stopAll();if(rec&&rec.state!=='inactive')rec.stop();off&&off();home();res(null)};
+    TIMER=clock(P.prep,l=>show(l,P.prep,'to prepare'),go);
+    rb.onclick=()=>{if(!rec)go();else finish()};
+    function go(){
+      if(rec)return;stopAll();rec=recorder();rec.start(1000);
+      document.getElementById('sub').textContent=`Recording · up to ${fmt(P.secs)}`;
+      const live=document.getElementById('live');live.classList.add('on');document.getElementById('lt').textContent='Recording';
+      document.getElementById('lvw').hidden=false;off=meter(document.getElementById('lv'));
+      rb.textContent='Finish';rb.disabled=P.min>0;
+      TIMER=clock(P.secs,l=>{show(l,P.secs);if(P.min&&P.secs-l>=P.min)rb.disabled=false},finish);
+    }
+    async function finish(){
+      if(!rec||rec.state==='inactive')return;const used=TIMER?TIMER.used():P.secs;stopAll();rec.stop();off&&off();
+      const blob=await fixDur(await rec.finished,used);if(aborted)return;
+      const qtext=k==='photo'?`Photo: ${q[1]} (${q[2]})`:k==='rts'?`${q[0]} ${q[1].map(b=>'• '+b).join(' ')}`:q[0];
+      res({k,name:P.name,q:qtext,src:label,blob,secs:used,notes:''});
+    }
+  });
+}
+
+/* Interactive Speaking: 15 seconds to get ready, then 6 spoken questions, 35 seconds each.
+   One recording for the whole conversation: it pauses between answers. */
+function voice(){
+  return new Promise(r=>{
+    if(!('speechSynthesis' in window))return r(null);
+    const pick=()=>{const v=speechSynthesis.getVoices().filter(v=>/^en[-_]/i.test(v.lang));
+      return v.find(v=>/en[-_]US/i.test(v.lang)&&/natural|google|samantha|aria|jenny/i.test(v.name))||v.find(v=>/en[-_]US/i.test(v.lang))||v[0]||null};
+    const v=pick();if(v)return r(v);
+    let t=setTimeout(()=>r(pick()),1500);speechSynthesis.onvoiceschanged=()=>{clearTimeout(t);r(pick())};
+  });
+}
+function say(text,v){
+  return new Promise(r=>{
+    let ended=false;const end=()=>{if(!ended){ended=true;r()}};
+    try{const u=new SpeechSynthesisUtterance(text);if(v){u.voice=v;u.lang=v.lang}else u.lang='en-US';u.rate=.95;
+      u.onend=end;u.onerror=end;speechSynthesis.cancel();speechSynthesis.speak(u);
+      setTimeout(end,1500+text.split(/\s+/).length*520);   /* in case the browser never says it has finished */
+    }catch(e){end()}
+  });
+}
+function interactive(){
+  return new Promise(async res=>{
+    const P=PARTS.inter,set=pickFresh(D.is,'inter');
+    const qs=[...set[0].slice(1),...set[1].slice(1)];
+    let aborted=false,rec=null,off=null,recorded=0,marks=[];
+    CANCEL=()=>{aborted=true;stopAll();if(rec&&rec.state!=='inactive')rec.stop();off&&off();home();res(null)};
+    const v=await voice();
+    const speaker=`<div class="speaker" id="spk"><svg viewBox="0 0 88 88" aria-hidden="true"><circle cx="44" cy="44" r="42" fill="var(--tint)" stroke="var(--green)" stroke-width="2"/>
+      <circle cx="44" cy="34" r="12" fill="var(--green)"/><path d="M22 68c3-12 12-18 22-18s19 6 22 18" fill="var(--green)"/>
+      <path class="w" d="M70 30c4 4 4 12 0 16M76 25c7 7 7 19 0 26" stroke="var(--orange)" stroke-width="3" fill="none" stroke-linecap="round"/></svg><span class="say" id="say"></span></div>`;
+    frame(P.name,'Prepare to have a conversation',speaker+`<p class="ask" style="text-align:center">Prepare to have a conversation</p>
+      <p style="text-align:center">You will listen to 6 questions and have 35 seconds to answer each.</p>
+      ${v?'':'<p class="prep">Your browser can’t read the questions aloud, so they’ll appear on the screen instead.</p>'}
+      <div class="row end"><button id="go">Continue</button></div>`);
+    await new Promise(r=>{TIMER=clock(15,l=>show(l,15,'to prepare'),r);document.getElementById('go').onclick=()=>{stopAll();r()}});
+    for(let i=0;i<qs.length;i++){
+      if(aborted)return;
+      frame(P.name,`Question ${i+1} of ${qs.length}`,speaker+(v?'':`<div class="qbox"><p>${esc(qs[i])}</p></div>`)+
+        `<div class="recrow"><span class="live" id="live"><i></i><span id="lt">Listen to the question</span></span><span class="lvl" hidden id="lvw"><i id="lv"></i></span><button class="rec" id="rb" disabled>Record now</button></div>`);
+      document.getElementById('clk').textContent='0:35';document.getElementById('pg').style.width='100%';
+      const spk=document.getElementById('spk');
+      if(v){spk.classList.add('talking');document.getElementById('say').textContent='Listen…';await say(qs[i],v);spk.classList.remove('talking')}
+      if(aborted)return;
+      document.getElementById('say').textContent='';document.getElementById('lt').textContent='Press Record now and answer';
+      const rb=document.getElementById('rb');rb.disabled=false;let on=false,t0=0;
+      await new Promise(r=>{
+        TIMER=clock(35,l=>show(l,35),r);
+        rb.onclick=()=>{
+          if(on){r();return}
+          on=true;t0=Date.now();marks.push(recorded);
+          if(!rec){rec=recorder();rec.start(1000)}else rec.resume();
+          document.getElementById('live').classList.add('on');document.getElementById('lt').textContent='Recording';
+          document.getElementById('lvw').hidden=false;off=meter(document.getElementById('lv'));rb.textContent='Next';
+        };
+      });
+      stopAll();off&&off();off=null;
+      if(on){recorded+=(Date.now()-t0)/1000;if(rec.state==='recording')rec.pause()}else marks.push(null);
+    }
+    if(aborted)return;
+    if(!rec){res({k:'inter',name:P.name,q:'',src:set[2],blob:null,secs:0,notes:'No answers were recorded.'});return}
+    rec.stop();const blob=await fixDur(await rec.finished,recorded);
+    const notes=qs.map((q,i)=>`${i+1}. ${marks[i]==null?'(no answer)':'['+fmt(marks[i])+']'} ${q}`).join('\n');
+    res({k:'inter',name:P.name,q:`Topics: ${set[0][0]}, then ${set[1][0]}`,src:set[2],blob,secs:recorded,notes,list:qs,marks});
+  });
+}
+
+/* ---------- sending to Lenny (Netlify Forms, form "det-speaking" below) ---------- */
+/* Chrome's recordings carry no length, so players can't show or skip through them; write the length in */
+async function fixDur(blob,secs){try{if(/webm/.test(blob.type)&&window.ysFixWebmDuration)return await ysFixWebmDuration(blob,Math.round(secs*1000),{logger:false})}catch(e){}return blob}
+function ext(b){return /mp4/.test(b.type)?'m4a':/ogg/.test(b.type)?'ogg':'webm'}
+async function send(t){
+  t.status='sending';paint();
+  if(!t.blob){t.status='none';paint();return}
+  const fd=new FormData();
+  fd.append('form-name','det-speaking');
+  fd.append('subject',`DET speaking: ${t.name} – ${NAME}`);
+  fd.append('student-name',NAME);fd.append('task',t.name);fd.append('question',`${t.q} (${t.src})`);
+  fd.append('length',fmt(t.secs));fd.append('notes',t.notes||'');
+  fd.append('recording',t.blob,`${NAME.replace(/[^\p{L}\p{N}]+/gu,'-')||'student'}-${t.k}.${ext(t.blob)}`);
+  try{const r=await fetch('/',{method:'POST',body:fd});t.status=r.ok?'sent':'failed'}catch(e){t.status='failed'}
+  paint();
+}
+function paint(){
+  TAKES.forEach((t,i)=>{const el=document.getElementById('st'+i);if(!el)return;
+    el.innerHTML=t.status==='sent'?'<span class="ok">Sent</span>':t.status==='failed'?'<span class="err">Not sent.</span> <button class="ghost cancel" data-i="'+i+'">Try again</button>':t.status==='none'?'<span class="err">Nothing was recorded.</span>':'Sending…';
+    const b=el.querySelector('button');if(b)b.onclick=()=>send(TAKES[+b.dataset.i]);});
+}
+function done(){
+  stopAll();document.body.classList.remove('testing');CANCEL=null;
+  app.innerHTML=`<div class="card stack"><h2>All done, ${esc(NAME)}</h2><p>Your answers are on their way to me. You can listen back to them here.</p>
+    ${TAKES.map((t,i)=>`<div class="take"><b>${esc(t.name)}</b>
+      ${t.k==='inter'&&t.list?`<ol class="qlist">${t.list.map((q,j)=>`<li>${esc(q)}${t.marks[j]==null?' <i>(no answer)</i>':''}</li>`).join('')}</ol>`:`<p class="note">${esc(t.q)}</p>`}
+      ${t.blob?`<audio controls preload="metadata" src="${URL.createObjectURL(t.blob)}"></audio>`:''}
+      <div class="row"><span class="note">${fmt(t.secs)} recorded</span><span id="st${i}"></span>
+      ${t.blob?`<a class="note" download="${esc(NAME||'answer')}-${t.k}.${ext(t.blob)}" href="${URL.createObjectURL(t.blob)}">Download</a>`:''}</div></div>`).join('')}
+    <div class="row"><button id="again">Back to the start</button></div></div>`;
+  paint();document.getElementById('again').onclick=()=>home();
+}
+
+if(!navigator.mediaDevices||!window.MediaRecorder)home('This browser can’t record. Please use Chrome, Edge, Firefox or Safari on a computer.');
+else home();
+
+}
+</script>
+<!-- Netlify Forms reads this hidden form at deploy time to learn the fields. The page sends each recording with fetch, above. -->
+<form name="det-speaking" method="POST" data-netlify="true" netlify-honeypot="bot-field" enctype="multipart/form-data" hidden>
+  <input type="hidden" name="form-name" value="det-speaking">
+  <input type="text" name="subject"><input type="text" name="student-name"><input type="text" name="task">
+  <textarea name="question"></textarea><input type="text" name="length"><textarea name="notes"></textarea>
+  <input type="file" name="recording"><input type="text" name="bot-field">
+</form>
+</body>
+</html>
