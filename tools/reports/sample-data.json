@@ -371,5 +371,29 @@
   "Mark <b>generate_lead</b> as a key event in GA4 so enquiries show up as conversions.",
   "Keep a simple lead sheet (date, name, source, programme) – GA can't see WhatsApp, phone or email enquiries.",
   "Use the <b>immersion-english.com/det</b> short link in every DET post so we can measure that campaign separately."
- ]
+ ],
+ "ads": {
+  "period": "last 7 days",
+  "rows": [
+   [
+    "Google Ads",
+    "DET – Search – Bulgaria",
+    15.94,
+    45,
+    301,
+    4,
+    "English + Bulgarian keywords"
+   ],
+   [
+    "Meta Ads",
+    "det_dec26",
+    0,
+    0,
+    0,
+    0,
+    "not live yet"
+   ]
+  ],
+  "note": "Test purchases are only visible in the DET Admin Portal."
+ }
 }

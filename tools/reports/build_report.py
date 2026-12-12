@@ -109,6 +109,24 @@ def search_card(D):
 {f'<p class="foot">{note}</p>' if note else ''}</div>"""
 
 
+def ads_card(D):
+    """Paid ads, all channels. D["ads"] = {"period": str, "rows": [[channel, campaign,
+    spend_eur, clicks, impressions, conversions, note]], "note": str}. Optional."""
+    ads = D.get("ads")
+    if not ads:
+        return ""
+    rows = "".join(
+        f"<tr><td><b>{html.escape(ch)}</b><br><span class='kn'>{html.escape(cp)}{(' – ' + html.escape(n)) if n else ''}</span></td>"
+        f"<td>€{sp:.2f}</td><td>{int(cl)}</td><td>{int(im)}</td><td>{int(cv)}</td>"
+        f"<td>{('€%.2f' % (sp / cl)) if cl else '–'}</td></tr>"
+        for ch, cp, sp, cl, im, cv, n in ads["rows"])
+    note = ads.get("note", "")
+    return f"""<div class="card"><h2>Paid ads – {html.escape(ads.get('period', ''))}</h2>
+<div class="sub">Google Ads and Meta Ads · conversions as counted by each ad platform</div>
+<table class="tbl"><tr><th>Channel / campaign</th><th>Spend</th><th>Clicks</th><th>Ad views</th><th>Conversions</th><th>Per click</th></tr>{rows}</table>
+{f'<p class="foot">{note}</p>' if note else ''}</div>"""
+
+
 def delta(a, b):
     if b == 0:
         return '<span class="flat">new</span>' if a else '<span class="flat">–</span>'
@@ -230,6 +248,8 @@ ul {{ margin:4px 0 0; padding-left:18px; }} li {{ margin-bottom:4px; }}
 
 {search_card(D)}
 
+{ads_card(D)}
+
 <div class="card"><h2>Most-viewed pages – last 30 days</h2><div class="sub">page views</div>{pages}</div>
 
 <div class="two">
@@ -237,7 +257,7 @@ ul {{ margin:4px 0 0; padding-left:18px; }} li {{ margin-bottom:4px; }}
 <div class="card box-o"><h2>Suggested next steps</h2><ul>{li(todo)}</ul></div>
 </div>
 
-<div class="foot">Sources: Google Analytics 4, Instagram and Meta Ads via Windsor.ai. GA4 only counts visitors who accept analytics cookies, so all website numbers are minimums. "Engaged visit" = GA4's engaged session.</div>
+<div class="foot">Sources: Google Analytics 4, Search Console, Instagram, Google Ads and Meta Ads via Windsor.ai. GA4 only counts visitors who accept analytics cookies, so all website numbers are minimums. "Engaged visit" = GA4's engaged session.</div>
 </body></html>"""
     out_html = pathlib.Path(out_pdf).with_suffix(".html")
     out_html.write_text(page)
