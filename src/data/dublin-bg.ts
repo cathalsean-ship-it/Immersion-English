@@ -25,6 +25,11 @@ export function startMonthsLabelBg(durations: DurationOption[]): string {
   return months.map(m => MONTHS_BG[m - 1]).filter(Boolean).join(' и ');
 }
 
+/** "юли 2027" -> "Юли 2027", for labels that stand alone. */
+export function capitalBg(s: string): string {
+  return s.charAt(0).toUpperCase() + s.slice(1);
+}
+
 /** "01/07" -> "1 юли" */
 export function formatStartDateBg(date: string): string {
   const [day, month] = date.split('/').map(Number);

@@ -4,11 +4,11 @@ import HeroCarousel from '../components/HeroCarousel.astro';
 import { det } from '../data/det';
 import { Image } from 'astro:assets';
 import studentsWalking from '../assets/dublin-welcome-group.jpg';
-import { dublin, durationOptionsLabel, priceFromLabel, startMonthsLabel, formatStartDate } from '../data/dublin';
+import { dublin, durationOptionsLabel, priceFromLabel, startMonthsLabel } from '../data/dublin';
 
 const { venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, excursions } = dublin;
-const allStarts = [...new Set(durations.flatMap(d => d.startDates))];
-const datesLabel = allStarts.length === 1 ? `${formatStartDate(allStarts[0])} ${dublin.year}` : `${startMonthsLabel(durations)} ${dublin.year}`;
+// Site owner, 14 Dec 2026: advertise the month only, not exact dates.
+const datesLabel = `${startMonthsLabel(durations)} ${dublin.year}`;
 
 // Homepage teaser: three equal cards about what the fortnight is made of
 // (lessons, trips, evenings), not a list of places. Parents care about the

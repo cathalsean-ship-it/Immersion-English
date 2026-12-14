@@ -20,7 +20,7 @@
  * unrelated provider called ICE.
  */
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { dublin, durationOptionsLabel, groupLeaderTravelPhrase, formatStartDate, paymentPlan, formatIsoDate, excursionsFor } from '../../data/dublin';
+import { dublin, durationOptionsLabel, startMonthsLabel, groupLeaderTravelPhrase, paymentPlan, formatIsoDate, excursionsFor } from '../../data/dublin';
 
 const { provider, venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, excursions, groupLeader, securityDeposit, visaRequired, medicalStaff, secondChaperone} = dublin;
 
@@ -170,11 +170,9 @@ const sections = [
       },
       {
         q: 'When are the 2027 dates?',
-        // Dates are per duration now — list each length's own start dates.
-        a: (durations.length === 1
-          ? `${durations[0].startDates.map(formatStartDate).join(', ')} ${dublin.year}, for ${durations[0].days} days.`
-          : durations.map(d => `${d.days} days: ${d.startDates.map(formatStartDate).join(', ')}`).join('. ') + '.')
-          + (dublin.secondGroupStart ? ` Places are limited. If this group fills up, we'll open a second group from ${formatStartDate(dublin.secondGroupStart)}.` : ''),
+        // Site owner, 14 Dec 2026: advertise the month only, not exact dates.
+        a: `${startMonthsLabel(durations)} ${dublin.year}, for ${durationOptionsLabel(durations)}.`
+          + (dublin.secondGroupStart ? ` Places are limited. If this group fills up, we'll open a second group later in ${startMonthsLabel(durations)}.` : ''),
       },
       {
         q: 'How long is the programme?',

@@ -5,7 +5,7 @@ import teensDublin from '../../assets/teens-dublin.jpg';
 import studentsWalking from '../../assets/students-walking.jpg';
 import StudentVideo from '../../components/StudentVideo.astro';
 import ProgrammeTimetable from '../../components/ProgrammeTimetable.astro';
-import { dublin, durationOptionsLabel, startMonthsLabel, groupLeaderTravelPhrase, groupLeaderTravelPhraseGerund, formatStartDate, bestValueDuration, paymentPlan, formatIsoDate } from '../../data/dublin';
+import { dublin, durationOptionsLabel, startMonthsLabel, groupLeaderTravelPhrase, groupLeaderTravelPhraseGerund, bestValueDuration, paymentPlan, formatIsoDate } from '../../data/dublin';
 
 const { provider, venue, ages, classSize, lessonsPerWeek, hoursPerWeek, durations, price, included, notIncluded, excursions, groupLeader, secondChaperone } = dublin;
 
@@ -75,7 +75,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
       <div class="max-w-[760px]">
         <p class="flex items-center gap-2 font-heading font-semibold text-[0.82rem] tracking-wide text-white/80 mb-7">
           <span class="w-2 h-2 rounded-full flex-shrink-0" style="background: var(--orange);"></span>
-          Dublin, Ireland · Summer {dublin.year}
+          Dublin, Ireland · <span style="color: var(--orange);">{startMonthsLabel(durations)} {dublin.year}</span>
         </p>
 
         <h1 class="text-white">
@@ -84,7 +84,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
         </h1>
 
         <p class="mt-4 text-[0.98rem] md:text-[1.18rem] text-white/85 max-w-[52ch] leading-[1.55]">
-          English immersion for teenagers in Dublin, Ireland – {durationOptionsLabel(durations)} in {startMonthsLabel(durations)}.
+          English immersion for teenagers in Dublin, Ireland – {durationOptionsLabel(durations)} in <strong class="text-white font-bold">{startMonthsLabel(durations)}</strong>.
         </p>
 
         <div class="mt-7 flex flex-col sm:flex-row gap-3 sm:gap-4 items-stretch sm:items-center">
@@ -129,7 +129,7 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
 
       <div class={`grid grid-cols-1 gap-5 mx-auto ${durations.length > 1 ? 'sm:grid-cols-2 max-w-[760px]' : 'max-w-[400px]'}`}>
         {durations.map((option) => {
-          const { days, nights, price: optionPrice, startDates: optionDates } = option;
+          const { days, nights, price: optionPrice } = option;
           const plan = paymentPlan(option);
           const isFeatured = bestValue !== null && days === bestValue.days;
           return (
@@ -145,9 +145,9 @@ const HIDDEN_INCLUDED = /^(Your group leaders|Wellbeing on site)/;
               </div>
               <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange);"></div>
               <div>
-                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">{dublin.year} start {optionDates.length === 1 ? 'date' : 'dates'}</p>
-                <p class="text-[0.88rem] text-ink-soft leading-relaxed m-0">{optionDates.map(formatStartDate).join(' · ')}</p>
-                {dublin.secondGroupStart && <p class="text-[0.82rem] text-ink-soft leading-relaxed m-0 mt-1">Places are limited. If this group fills up, we'll open a second group from {formatStartDate(dublin.secondGroupStart)}.</p>}
+                <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">When</p>
+                <p class="font-heading font-bold text-[1.4rem] text-ink m-0">{startMonthsLabel(durations)} {dublin.year}</p>
+                {dublin.secondGroupStart && <p class="text-[0.82rem] text-ink-soft leading-relaxed m-0 mt-1">Places are limited. If this group fills up, we'll open a second group later in {startMonthsLabel(durations)}.</p>}
               </div>
               <div>
                 <p class="font-heading text-[0.74rem] uppercase tracking-[0.14em] text-ink-soft mb-2 font-semibold">Payment plan</p>
