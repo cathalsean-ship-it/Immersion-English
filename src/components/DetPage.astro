@@ -113,6 +113,8 @@ const t = bg ? {
   trainerCreds: `${det.trainerTitle.bg} · Изпитващ по говорене (British Council ESAT-J) · CELTA`,
   trainerP: 'Лени е носител на езика от Ирландия с над десет години опит в подготовката на ученици за изпити, включително IELTS и Cambridge C1 Advanced. Като обучен изпитващ по говорене той знае какво търсят оценителите и как да помогне на притеснените да покажат на какво са способни.',
   photoAlt: 'Каъл (Лени) Леонард, преподавател в Immersion English',
+  certAlt: 'Сертификат от Duolingo за обучител по Duolingo English Test, издаден на Каъл Леонард, Immersion English, 2026',
+  certLink: 'Вижте сертификата',
 
   faqEyebrow: 'Въпроси', faqH2a: 'Duolingo English Test: ', faqH2b: 'често задавани въпроси',
   faqs: [
@@ -217,6 +219,8 @@ const t = bg ? {
   trainerCreds: `${det.trainerTitle.en} · Trained speaking examiner (British Council ESAT-J) · CELTA-qualified`,
   trainerP: 'Lenny is a native English speaker from Ireland with over ten years\' experience preparing students for exams, including IELTS and Cambridge C1 Advanced. As a trained speaking examiner, he knows what assessors listen for and how to help nervous speakers show what they can do.',
   photoAlt: 'Cathal (Lenny) Leonard, Duolingo English Test trainer at Immersion English',
+  certAlt: 'Duolingo English Test trainer certificate issued by Duolingo to Cathal Leonard, Immersion English, 2026',
+  certLink: 'View certificate',
 
   faqEyebrow: 'Questions', faqH2a: 'Duolingo English Test: ', faqH2b: 'your questions answered',
   faqs: [
@@ -568,6 +572,10 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
         <p class="text-[0.9rem] font-semibold mb-5" style="color: var(--green);">{t.trainerCreds}</p>
         <div style="width: 40px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 20px;"></div>
         <p class="text-ink-soft text-[1.02rem] leading-relaxed max-w-[62ch]">{t.trainerP}</p>
+        <a href="/det-trainer-certificate.webp" target="_blank" rel="noopener" class="inline-flex items-center gap-[14px] mt-6 font-heading font-semibold text-[0.88rem] no-underline hover:underline" style="color: var(--green);">
+          <img src="/det-trainer-certificate-thumb.webp" alt={t.certAlt} width="104" height="80" loading="lazy" decoding="async" class="block rounded-sm shadow-soft" style="width: 104px; height: auto; aspect-ratio: 1210 / 935; object-fit: cover; border: 1px solid var(--line);" />
+          <span>{t.certLink} <span aria-hidden="true">→</span></span>
+        </a>
       </div>
     </div>
   </div>
