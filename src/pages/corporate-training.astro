@@ -339,10 +339,14 @@ const corpBundle = corp.bundles[0];
           <h3 class="text-[1.3rem] mb-1">Corporate Enquiry</h3>
           <p class="text-ink-soft text-[0.93rem] mb-6">We reply within one working day.</p>
 
-          <form name="corporate-enquiry" method="POST" data-netlify="true" netlify-honeypot="bot-field" class="flex flex-col gap-4">
+          <form name="corporate-enquiry" method="POST" data-netlify="true" netlify-honeypot="website" class="flex flex-col gap-4">
             <input type="hidden" name="form-name" value="corporate-enquiry" />
             <input type="hidden" name="subject" value="New corporate enquiry" />
-            <p class="hidden"><input name="bot-field" /></p>
+            {/* Spam trap: off-screen field people never see; Netlify bins any enquiry where it has text in it. */}
+            <div aria-hidden="true" style="position:absolute;left:-10000px;top:auto;width:1px;height:1px;overflow:hidden;">
+              <label for="corp-website">Website</label>
+              <input id="corp-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+            </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="flex flex-col gap-[6px]">
