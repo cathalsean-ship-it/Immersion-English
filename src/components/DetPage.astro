@@ -31,26 +31,26 @@ const detailsPath = `${landing}/format-and-scores`;
 const prep = courses.detPreparation;
 // Lesson packs: the figures come from courses.ts, the words from packWords below.
 const packWords = bg ? {
-  h: 'Уроци и пакети', note: `Всички уроци са по ${prep.lessonMinutes} минути, индивидуални и онлайн. Таксата за самия тест се плаща отделно на Duolingo.`,
+  h: 'Пакети с уроци', note: `Всички уроци са по ${prep.lessonMinutes} минути, индивидуални и онлайн. Таксата за самия тест се плаща отделно на Duolingo.`,
   help: 'Не сте сигурни кой пакет ви трябва? Лени ще ви препоръча подходящия в безплатната консултация.',
-  count: (n: number) => (n === 1 ? '1 урок' : `${n} урока`), price: (v: number) => `${v} €`, per: (v: number) => `${v.toFixed(2).replace('.', ',')} € на урок`, save: (n: number) => `спестявате ${n}%`,
+  count: (n: number) => `${n} урока`, price: (v: number) => `${v} €`, per: (v: number) => `${v.toFixed(2).replace('.', ',')} € на урок`, save: (n: number) => `спестявате ${n}%`,
   tests: (n: number) => `До ${n} пробни теста с оценка и обратна връзка`,
-  who: { 1: 'Искате да опитате или да поработите върху нещо конкретно.', 5: 'Близо сте до нужния резултат и искате да свикнете с формата и времето или да подобрите едно умение.', 10: 'Малко не ви достига до нужния резултат и трябва да подобрите едно-две умения.', 15: 'Разликата до нужния резултат е по-голяма, тестът е нов за вас или имате краен срок.' },
+  who: { 5: 'Близо сте до нужния резултат и искате да свикнете с формата и времето или да подобрите едно умение.', 10: 'Малко не ви достига до нужния резултат и трябва да подобрите едно-две умения.', 15: 'Разликата до нужния резултат е по-голяма, тестът е нов за вас или имате краен срок.' },
 } : {
-  h: 'Lessons and packs', note: `All lessons are ${prep.lessonMinutes} minutes, one-to-one and online. You pay the test fee separately, to Duolingo.`,
+  h: 'Lesson packs', note: `All lessons are ${prep.lessonMinutes} minutes, one-to-one and online. You pay the test fee separately, to Duolingo.`,
   help: 'Not sure which pack you need? Lenny can recommend one in your free consultation.',
-  count: (n: number) => (n === 1 ? '1 lesson' : `${n} lessons`), price: (v: number) => `€${v}`, per: (v: number) => `€${v.toFixed(2)} per lesson`, save: (n: number) => `save ${n}%`,
+  count: (n: number) => `${n} lessons`, price: (v: number) => `€${v}`, per: (v: number) => `€${v.toFixed(2)} per lesson`, save: (n: number) => `save ${n}%`,
   tests: (n: number) => `Up to ${n} marked practice tests`,
-  who: { 1: 'You want to try a lesson first, or work on one specific thing.', 5: 'You\'re close to your target score and want to learn the format and timing, or fix one weak skill.', 10: 'You\'re a little below your target and need to improve one or two skills.', 15: 'You have a bigger gap to close, the test is new to you, or you have a deadline.' },
+  who: { 5: 'You\'re close to your target score and want to learn the format and timing, or fix one weak skill.', 10: 'You\'re a little below your target and need to improve one or two skills.', 15: 'You have a bigger gap to close, the test is new to you, or you have a deadline.' },
 };
 const packs = {
   h: packWords.h, note: packWords.note, help: packWords.help,
-  items: [{ lessons: 1, price: prep.perLesson, savePercent: 0, markedTests: 0 }, ...prep.bundles].map((b: any) => ({
+  items: prep.bundles.map((b: any) => ({
     name: packWords.count(b.lessons),
     label: b.lessons === 10 ? 'DET Focus' : b.lessons === 15 ? 'DET Intensive' : '',
-    who: packWords.who[b.lessons as 1 | 5 | 10 | 15],
+    who: packWords.who[b.lessons as 5 | 10 | 15],
     price: packWords.price(b.price),
-    per: b.lessons > 1 ? packWords.per(b.price / b.lessons) : '',
+    per: packWords.per(b.price / b.lessons),
     save: b.savePercent ? packWords.save(b.savePercent) : '',
     tests: b.markedTests ? packWords.tests(b.markedTests) : '',
   })),

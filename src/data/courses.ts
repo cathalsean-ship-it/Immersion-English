@@ -47,6 +47,9 @@ export interface Course {
    *  corporate page keeps that wording. */
   unitNoun: 'lesson' | 'session';
   bundles: CourseBundle[];
+  /** Sold in packs only. perLesson is then just the base the savings are
+   *  checked against, and is never published as a price. */
+  packsOnly?: boolean;
 }
 
 export const currency = 'EUR';
@@ -115,7 +118,8 @@ export const courses = {
   detPreparation: {
     name: 'Duolingo English Test Preparation',
     summary: '1:1 online lessons with a certified DET trainer; the 10 and 15-lesson packs include up to 2 marked practice tests',
-    perLesson: 35,
+    perLesson: 35, // base for the pack savings only; single lessons are not offered
+    packsOnly: true,
     total: null,
     lessonMinutes: 60,
     unitNoun: 'lesson',
@@ -165,6 +169,10 @@ export const courseList: Course[] = [
  */
 export function priceSummary(course: Course): string {
   const unit = `${course.lessonMinutes}-minute ${course.unitNoun}`;
+  if (course.packsOnly) {
+    const packs = course.bundles.map(b => `${b.lessons} ${course.unitNoun}s €${b.price}`).join(', ');
+    return `${unit}s, sold in packs: ${packs}`;
+  }
   const parts: string[] = [];
   if (course.total !== null) {
     parts.push(`€${course.total} total`);

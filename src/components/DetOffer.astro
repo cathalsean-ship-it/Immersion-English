@@ -48,7 +48,7 @@ const { t, packs } = Astro.props;
     <h3 id="packs" class="text-[1.35rem] mb-2 mt-12" style="scroll-margin-top: 100px;">{packs.h}</h3>
     <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 14px;"></div>
     <p class="text-ink-soft text-[0.95rem] mb-5">{packs.note}</p>
-    <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 list-none p-0 m-0">
+    <ul class="grid grid-cols-1 md:grid-cols-3 gap-5 list-none p-0 m-0">
       {packs.items.map(k => (
         <li class="bg-white border border-line rounded-xl p-5 flex flex-col shadow-soft">
           <p class="flex items-center justify-between gap-2 flex-wrap font-heading font-semibold text-ink text-[1.05rem] mb-2">
