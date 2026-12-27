@@ -31,7 +31,9 @@ const t = bg ? {
   eyebrow: 'Duolingo English Test',
   h1a: 'Сертификат по английски ', h1b: 'по всяко време, навсякъде.', h1c: '',
   lead: `Duolingo English Test (DET) се признава от над ${det.institutionsBg.replace('+', '')} институции по света, струва около ${det.priceEurApprox} € и резултатите излизат до ${det.resultsDays} дни. Ще ви помогнем да прецените дали е подходящ за вас и ще ви подготвим за него.`,
-  ctaMain: 'Безплатна консултация', ctaFb: 'Вземете теста',
+  prepLine: 'Индивидуална онлайн подготовка със сертифициран DET обучител.',
+  ctaMain: 'Безплатна консултация', ctaLessons: 'Вижте уроците и цените', ctaFb: 'Вземете теста',
+  discH: '10% отстъпка за вашия Duolingo English Test', discP: 'Запишете безплатна 45-минутна онлайн консултация с Лени и ще ви изпратим код за 10% отстъпка за теста.',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Член на глобалната партньорска мрежа на Duolingo English Test',
 
@@ -92,7 +94,7 @@ const t = bg ? {
   cmpEyebrow: 'Сравнение', cmpH2a: 'Duolingo English Test, ', cmpH2b: 'IELTS или Cambridge?',
   cmpHead: ['', 'Duolingo|English Test', 'IELTS|Academic', 'Cambridge|C1 Advanced'],
   cmpRows: [
-    ['Цена', `около ${det.priceEurApprox} €, еднаква навсякъде`, `${otherTests.ieltsAcademicEur} €`, `${otherTests.cambridgeC1Eur} €`],
+    ['Цена', `около ${det.priceEurApprox} €`, `${otherTests.ieltsAcademicEur} €`, `${otherTests.cambridgeC1Eur} €`],
     ['Продължителност', 'около 1 час', 'около 2 часа и 45 минути', 'около 4 часа'],
     ['Къде и кога', 'от вкъщи, по всяко време', 'в изпитен център или онлайн от вкъщи, на определени дати', 'в изпитен център, на определени дати'],
     ['Резултати', `до ${det.resultsDays} дни`, '1–5 дни (на компютър), 6–8 дни (онлайн), около 13 дни (на хартия)', '1–2 седмици (дигитален), 4–6 седмици (на хартия)'],
@@ -107,7 +109,7 @@ const t = bg ? {
   offers: [
     { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: bookingUrl, ext: true },
     { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', price: `${prep.perLesson} € / ${prep.lessonMinutes} мин`, cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Без допълнително заплащане.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
+    { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Първо запишете безплатна консултация и ще ви изпратим код за 10% отстъпка за теста.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Вашият преподавател',
@@ -128,17 +130,19 @@ const t = bg ? {
     { q: 'Гледат ли университетите оценките по умения?', a: 'Някои го правят. Освен минимална обща оценка, част от университетите изискват и минимум за всяко умение, затова проверете изискванията на програмата си. Ако едно умение ви тегли надолу, можем да се съсредоточим върху него в подготовката.' },
     { q: 'Мога ли да се явя отново?', a: 'Да. Можете да купите нов изпит по всяко време, но не повече от три в рамките на 30 дни.' },
     { q: 'Колко време е валиден резултатът?', a: `${det.validityYears} години.` },
-    { q: 'Колко струва?', a: `${det.priceUsd} щатски долара (около ${det.priceEurApprox} €), еднаква цена навсякъде. Резултатите излизат до ${det.resultsDays} дни, а изпращането им до университети е безплатно.` },
+    { q: 'Колко струва?', a: `${det.priceUsd} щатски долара (около ${det.priceEurApprox} €). Първо запишете безплатна консултация с нас и ще ви изпратим код за 10% отстъпка. Резултатите излизат до ${det.resultsDays} дни, а изпращането им до университети е безплатно.` },
     { q: 'Трябва ли да го положа веднага след покупката?', a: `Не. Имате ${det.daysToTakeAfterPurchase} дни да го положите. Ако го купите чрез нашия партньорски линк, ще виждаме резултатите ви и ще можем да ви посъветваме за следващата стъпка.`, link: { href: det.inviteUrl, label: 'Купете изпита чрез нашия партньорски линк' } },
   ],
 
   endH2: 'Не сте сигурни кой изпит е подходящ за вас?',
-  endP: 'Запишете безплатна консултация и ще ви помогнем да изберете, без ангажимент.',
+  endP: 'Запишете безплатна консултация и ще ви помогнем да изберете, без ангажимент. Ще ви изпратим и код за 10% отстъпка за Duolingo English Test.',
 } : {
   eyebrow: 'Duolingo English Test',
   h1a: 'Certify your English ', h1b: 'anytime, anywhere.', h1c: '',
   lead: `The Duolingo English Test (DET) is accepted by more than ${det.institutions.replace('+', '')} institutions worldwide, costs about €${det.priceEurApprox} and gives results in ${det.resultsDays} days. We'll help you decide if it's right for you, then get you ready for it.`,
-  ctaMain: 'Book a free consultation', ctaFb: 'Get the test',
+  prepLine: 'One-to-one online preparation with a certified DET trainer.',
+  ctaMain: 'Book a free consultation', ctaLessons: 'See lessons and prices', ctaFb: 'Get the test',
+  discH: '10% off your Duolingo English Test', discP: 'Book a free 45-minute online consultation with Lenny, and we\'ll send you a 10% discount code for the test.',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Member of the Duolingo English Test Global Partner Network',
 
@@ -294,26 +298,22 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
           </span>
           <span class="block" style="max-width: 18ch;">{t.h1a}<span style="color: var(--orange);">{t.h1b}</span>{t.h1c}</span>
         </h1>
-        {!bg && <p class="text-white font-heading font-semibold text-[1.05rem] md:text-[1.2rem] leading-[1.45] mb-3 max-w-[46ch]">One-to-one online preparation with a certified DET trainer.</p>}
+        <p class="text-white font-heading font-semibold text-[1.05rem] md:text-[1.2rem] leading-[1.45] mb-3 max-w-[46ch]">{t.prepLine}</p>
         <p class="text-white/80 text-[1rem] md:text-[1.15rem] leading-[1.55] mb-8 max-w-[52ch]">{t.lead}</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
-          {bg
-            ? <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
-            : <a href="#offer" class="btn btn-ghost text-white border-white/30 hover:border-white">See lessons and prices</a>}
+          <a href="#offer" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaLessons}</a>
         </div>
+        <a href={bookingUrl} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-4 no-underline text-white rounded-lg px-4 py-3 max-w-[52ch]" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
+          <span class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center font-heading font-bold text-[0.95rem]" style="background: var(--orange); color: var(--ink);" aria-hidden="true">10%</span>
+          <span class="leading-snug"><span class="block font-heading font-semibold text-[0.95rem]">{t.discH}</span><span class="block text-white/80 text-[0.88rem] mt-1">{t.discP}</span></span>
+        </a>
         {bg && (
           <a href="/downloads/duolingo-english-test-rakovodstvo-2026-bg.pdf" download data-dl="duolingo-english-test-rakovodstvo-2026-bg.pdf" class="det-download mt-6 inline-flex items-center gap-3 no-underline text-white rounded-lg px-4 py-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
             <span class="w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center" style="background: var(--orange);">
               <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>
             </span>
             <span class="leading-snug"><span class="block font-heading font-semibold text-[0.95rem]">Безплатно: официалното ръководство на DET на български</span><span class="block text-white/70 text-[0.82rem]">PDF · 21 страници · изтеглете веднага</span></span>
-          </a>
-        )}
-        {!bg && (
-          <a href={bookingUrl} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-4 no-underline text-white rounded-lg px-4 py-3 max-w-[52ch]" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
-            <span class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center font-heading font-bold text-[0.95rem]" style="background: var(--orange); color: var(--ink);" aria-hidden="true">10%</span>
-            <span class="leading-snug"><span class="block font-heading font-semibold text-[0.95rem]">10% off your Duolingo English Test</span><span class="block text-white/80 text-[0.88rem] mt-1">Book a free 45-minute online consultation with Lenny, and we'll send you a 10% discount code for the test.</span></span>
           </a>
         )}
       </div>
@@ -345,7 +345,7 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
   </div>
 </section>
 
-{!bg && <DetOffer t={t} early />}
+<DetOffer t={t} />
 
 <!-- COMPARISON -->
 <section class="section section-tinted" id="compare" style="scroll-margin-top: 90px;">
@@ -535,8 +535,6 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
     </div>
   </div>
 </section>
-
-{bg && <DetOffer t={t} />}
 
 <!-- FAQS -->
 <section class="section">

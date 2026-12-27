@@ -1,17 +1,16 @@
 ---
 /**
  * "How we can help" cards and the trainer profile for the DET page. The words
- * come from DetPage.astro (t). On the English page this sits right after the
- * introduction (early), so people who came for preparation see it straight away;
- * `early` swaps the section backgrounds so they still alternate there.
+ * come from DetPage.astro (t). It sits right after the introduction, so people
+ * who came for preparation see it straight away.
  */
 import { det } from '../data/det';
-interface Props { t: any; early?: boolean }
-const { t, early = false } = Astro.props;
+interface Props { t: any }
+const { t } = Astro.props;
 ---
 
 <!-- HOW WE CAN HELP -->
-<section class:list={['section', early && 'section-tinted']} id="offer" style="scroll-margin-top: 90px;">
+<section class="section section-tinted" id="offer" style="scroll-margin-top: 90px;">
   <div class="container-x">
     <div class="section-head">
       <span class="eyebrow eyebrow-dot">{t.helpEyebrow}</span>
@@ -46,7 +45,7 @@ const { t, early = false } = Astro.props;
 </section>
 
 <!-- TRAINER -->
-<section class:list={['section', !early && 'section-tinted']}>
+<section class="section">
   <div class="container-x">
     <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-14 items-center">
       <div class="rounded-lg overflow-hidden shadow-lift" style="border: 1px solid var(--line);">
