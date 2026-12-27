@@ -91,7 +91,7 @@ ${courseList
 
 Immersion English is a member of the Duolingo English Test Global Partner Network and prepares students for the test. Page: ${SITE}/duolingo-english-test
 
-- **The test:** online, taken at home, about an hour; US$${det.priceUsd} (about €${det.priceEurApprox}); results within ${det.resultsDays} days; accepted by ${det.institutions} institutions; scores sent to unlimited institutions free
+- **The test:** online, taken at home, about an hour; US$${det.priceUsd} (about €${det.priceEurApprox}); results within ${det.resultsDays} days; accepted by around ${det.programmes} study programmes in more than ${det.countries} countries; scores sent to unlimited institutions free
 - **What Immersion English offers:** free consultation on which test to take; 1:1 preparation lessons; booking the test with our invite code
 - **Trainer:** Cathal (Lenny) Leonard – ${det.trainerTitle.en}, trained speaking examiner, CELTA-qualified
 

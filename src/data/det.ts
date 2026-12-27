@@ -6,8 +6,10 @@
  * figure into either template.
  *
  * Sources, checked November 2026:
- *  - DET Global Partner Network brochure (Apr 2026): 6,300+ institutions,
- *    results within 2 days, unlimited free score sending. Free 24-hour priority
+ *  - Duolingo's "Top Accepting Programs" PDF (checked 27 Dec 2026): ~6,500 accepting
+ *    programmes in more than 100 countries; 14 of 18 institutions in Ireland.
+ *    Say programmes, not institutions, with this figure.
+ *  - DET Global Partner Network brochure (Apr 2026): results within 2 days, unlimited free score sending. Free 24-hour priority
  *    results for invite-code students start at Member level; Immersion English
  *    is at Starter level (Lina, 13 Nov 2026), so the site does not promise them.
  *  - englishtest.duolingo.com security page: session recorded via computer,
@@ -26,8 +28,11 @@ export const det = {
   priceUsd: 70,
   /** Rounded euro equivalent shown on the page. */
   priceEurApprox: 60,
-  institutions: '6,300+',
-  institutionsBg: '6 300+',
+  programmes: '6,500',
+  programmesBg: '6500',
+  countries: 100,
+  irelandAccepting: 14,
+  irelandTotal: 18,
   resultsDays: 2,
   testMinutes: 60,
   daysToTakeAfterPurchase: 21,

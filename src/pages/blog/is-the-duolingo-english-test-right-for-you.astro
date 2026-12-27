@@ -71,7 +71,7 @@ import { det, otherTests } from '../../data/det';
 
         <h2>Why the DET?</h2>
 
-        <p>Firstly, more than {det.institutions.replace('+', '')} institutions worldwide accept the DET as equivalent to traditional tests like IELTS and TOEFL. That includes all eight Ivy League universities, MIT and Stanford in the US, more than {det.ukUniversities} UK universities and almost every university in Ireland.</p>
+        <p>Firstly, around {det.programmes} study programmes in more than {det.countries} countries accept the DET as equivalent to traditional tests like IELTS and TOEFL. That includes all eight Ivy League universities, MIT and Stanford in the US, more than {det.ukUniversities} UK universities and {det.irelandAccepting} out of {det.irelandTotal} institutions in Ireland.</p>
 
         <p>Universities and colleges first took up the DET as a temporary fix during Covid. Since then it has become widely accepted and now challenges the big traditional names in testing head-on. Advances in technology have changed language testing, cutting costs and making tests far easier to access, and I'm convinced tests like the DET are the future.</p>
 
@@ -149,7 +149,7 @@ import { det, otherTests } from '../../data/det';
         <p>It depends on where you want to study.</p>
 
         <ul>
-          <li><span><strong>Ireland: it's a no-brainer.</strong> Nearly every university accepts the DET.</span></li>
+          <li><span><strong>Ireland: it's a no-brainer.</strong> {det.irelandAccepting} out of {det.irelandTotal} institutions accept the DET.</span></li>
           <li><span><strong>UK:</strong> more than {det.ukUniversities} universities accept the DET for degree courses. For a foundation or pre-sessional course, though, you'll need a UKVI-approved test such as IELTS for UKVI.</span></li>
           <li><span><strong>US and Canada:</strong> widely accepted. Duolingo's own search tool lists every institution that takes it – it's an impressively long list.</span></li>
           <li><span><strong>Netherlands:</strong> talk to me first. Several of the big Dutch universities don't recognise the DET yet, so IELTS is still the safer bet there.</span></li>
