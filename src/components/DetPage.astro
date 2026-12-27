@@ -1,5 +1,6 @@
 ---
 import { bookingUrl } from '../data/booking';
+import DetOffer from './DetOffer.astro';
 /**
  * Duolingo English Test page body, in English or Bulgarian.
  *
@@ -212,7 +213,7 @@ const t = bg ? {
   offers: [
     { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: bookingUrl, ext: true },
     { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', price: `€${prep.perLesson} / ${prep.lessonMinutes} min`, cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. It costs you nothing extra.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
+    { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. Book a free consultation first and we\'ll send you a 10% discount code for the test.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Your trainer',
@@ -238,7 +239,7 @@ const t = bg ? {
   ],
 
   endH2: 'Not sure which test is right for you?',
-  endP: 'Book a free consultation and we\'ll help you choose, with no commitment.',
+  endP: 'Book a free consultation and we\'ll help you choose, with no commitment. We\'ll also send you a 10% discount code for the Duolingo English Test.',
 };
 
 // FAQPage structured data for this page, from the same answers shown below.
@@ -293,10 +294,13 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
           </span>
           <span class="block" style="max-width: 18ch;">{t.h1a}<span style="color: var(--orange);">{t.h1b}</span>{t.h1c}</span>
         </h1>
+        {!bg && <p class="text-white font-heading font-semibold text-[1.05rem] md:text-[1.2rem] leading-[1.45] mb-3 max-w-[46ch]">One-to-one online preparation with a certified DET trainer.</p>}
         <p class="text-white/80 text-[1rem] md:text-[1.15rem] leading-[1.55] mb-8 max-w-[52ch]">{t.lead}</p>
         <div class="flex flex-col sm:flex-row gap-3">
           <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
-          <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
+          {bg
+            ? <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
+            : <a href="#offer" class="btn btn-ghost text-white border-white/30 hover:border-white">See lessons and prices</a>}
         </div>
         {bg && (
           <a href="/downloads/duolingo-english-test-rakovodstvo-2026-bg.pdf" download data-dl="duolingo-english-test-rakovodstvo-2026-bg.pdf" class="det-download mt-6 inline-flex items-center gap-3 no-underline text-white rounded-lg px-4 py-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
@@ -340,6 +344,8 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
     </div>
   </div>
 </section>
+
+{!bg && <DetOffer t={t} early />}
 
 <!-- COMPARISON -->
 <section class="section section-tinted" id="compare" style="scroll-margin-top: 90px;">
@@ -530,62 +536,7 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
   </div>
 </section>
 
-<!-- HOW WE CAN HELP -->
-<section class="section" id="offer" style="scroll-margin-top: 90px;">
-  <div class="container-x">
-    <div class="section-head">
-      <span class="eyebrow eyebrow-dot">{t.helpEyebrow}</span>
-      <h2>{t.helpH2a}<span style="color: var(--orange-text);">{t.helpH2b}</span></h2>
-    </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {t.offers.map(o => (
-        <div id={o.id} class="bg-white border border-line rounded-xl p-6 flex flex-col shadow-soft" style="scroll-margin-top: 90px;">
-          <h3 class="text-[1.1rem] mb-2">{o.h}</h3>
-          <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 14px;"></div>
-          <p class="text-ink-soft text-[0.93rem] leading-relaxed mb-5 flex-1">{o.p}</p>
-          <div class="pt-4 border-t border-line">
-            {o.price && <p class="font-heading font-bold text-ink text-[1.15rem]">{o.price}</p>}
-            {o.copy && (
-              <div>
-                <p class="text-[0.75rem] font-heading font-semibold uppercase tracking-[0.08em] text-ink-mute mb-2">{o.copyLabel}</p>
-                <div class="flex items-stretch rounded-lg border border-line overflow-hidden" style="background: var(--cream);">
-                  <span class="invite-url flex-1 min-w-0 px-3 py-2 text-[0.84rem] leading-snug text-ink select-all [overflow-wrap:anywhere]">{o.copy.replace('https://', '').replace(det.inviteCode, '').split('/').filter(Boolean).map(seg => <>{seg}/<wbr /></>)}<strong class="font-semibold whitespace-nowrap" style="color: var(--green);">{det.inviteCode}</strong></span>
-                  <button type="button" class="copy-invite font-heading font-semibold text-[0.82rem] px-4 border-0 cursor-pointer text-white" style="background: var(--green);" data-copy={o.copy} data-done={o.copied}>{o.copyBtn}</button>
-                </div>
-              </div>
-            )}
-            <a href={o.href} {...(o.ext ? { target: '_blank', rel: 'noopener' } : {})} class="btn btn-ghost mt-3 text-[0.86rem] py-[9px] px-4">{o.cta}</a>
-            {o.extra && (
-              <a href={o.extra.href} target="_blank" rel="noopener" class="block mt-3 text-[0.88rem] font-heading font-semibold no-underline hover:underline" style="color: var(--green);">{o.extra.label}</a>
-            )}
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
-<!-- TRAINER -->
-<section class="section section-tinted">
-  <div class="container-x">
-    <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-14 items-center">
-      <div class="rounded-lg overflow-hidden shadow-lift" style="border: 1px solid var(--line);">
-        <img src="/team-lenny.webp" alt={t.photoAlt} class="img-greyscale w-full object-cover" style="aspect-ratio: 3/4; object-position: center top; display: block;" loading="eager" />
-      </div>
-      <div>
-        <span class="eyebrow eyebrow-dot">{t.trainerEyebrow}</span>
-        <p class="font-heading font-bold text-[1.5rem] text-ink mt-3 mb-1">Cathal (Lenny) Leonard</p>
-        <p class="text-[0.9rem] font-semibold mb-5" style="color: var(--green);">{t.trainerCreds}</p>
-        <div style="width: 40px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 20px;"></div>
-        <p class="text-ink-soft text-[1.02rem] leading-relaxed max-w-[62ch]">{t.trainerP}</p>
-        <a href="/det-trainer-certificate.webp" target="_blank" rel="noopener" class="inline-flex items-center gap-[14px] mt-6 font-heading font-semibold text-[0.88rem] no-underline hover:underline" style="color: var(--green);">
-          <img src="/det-trainer-certificate-thumb.webp" alt={t.certAlt} width="104" height="80" loading="lazy" decoding="async" class="block rounded-sm shadow-soft" style="width: 104px; height: auto; aspect-ratio: 1210 / 935; object-fit: cover; border: 1px solid var(--line);" />
-          <span>{t.certLink} <span aria-hidden="true">→</span></span>
-        </a>
-      </div>
-    </div>
-  </div>
-</section>
+{bg && <DetOffer t={t} />}
 
 <!-- FAQS -->
 <section class="section">

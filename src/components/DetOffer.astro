@@ -1,0 +1,68 @@
+---
+/**
+ * "How we can help" cards and the trainer profile for the DET page. The words
+ * come from DetPage.astro (t). On the English page this sits right after the
+ * introduction (early), so people who came for preparation see it straight away;
+ * `early` swaps the section backgrounds so they still alternate there.
+ */
+import { det } from '../data/det';
+interface Props { t: any; early?: boolean }
+const { t, early = false } = Astro.props;
+---
+
+<!-- HOW WE CAN HELP -->
+<section class:list={['section', early && 'section-tinted']} id="offer" style="scroll-margin-top: 90px;">
+  <div class="container-x">
+    <div class="section-head">
+      <span class="eyebrow eyebrow-dot">{t.helpEyebrow}</span>
+      <h2>{t.helpH2a}<span style="color: var(--orange-text);">{t.helpH2b}</span></h2>
+    </div>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+      {t.offers.map(o => (
+        <div id={o.id} class="bg-white border border-line rounded-xl p-6 flex flex-col shadow-soft" style="scroll-margin-top: 90px;">
+          <h3 class="text-[1.1rem] mb-2">{o.h}</h3>
+          <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 14px;"></div>
+          <p class="text-ink-soft text-[0.93rem] leading-relaxed mb-5 flex-1">{o.p}</p>
+          <div class="pt-4 border-t border-line">
+            {o.price && <p class="font-heading font-bold text-ink text-[1.15rem]">{o.price}</p>}
+            {o.copy && (
+              <div>
+                <p class="text-[0.75rem] font-heading font-semibold uppercase tracking-[0.08em] text-ink-mute mb-2">{o.copyLabel}</p>
+                <div class="flex items-stretch rounded-lg border border-line overflow-hidden" style="background: var(--cream);">
+                  <span class="invite-url flex-1 min-w-0 px-3 py-2 text-[0.84rem] leading-snug text-ink select-all [overflow-wrap:anywhere]">{o.copy.replace('https://', '').replace(det.inviteCode, '').split('/').filter(Boolean).map(seg => <>{seg}/<wbr /></>)}<strong class="font-semibold whitespace-nowrap" style="color: var(--green);">{det.inviteCode}</strong></span>
+                  <button type="button" class="copy-invite font-heading font-semibold text-[0.82rem] px-4 border-0 cursor-pointer text-white" style="background: var(--green);" data-copy={o.copy} data-done={o.copied}>{o.copyBtn}</button>
+                </div>
+              </div>
+            )}
+            <a href={o.href} {...(o.ext ? { target: '_blank', rel: 'noopener' } : {})} class="btn btn-ghost mt-3 text-[0.86rem] py-[9px] px-4">{o.cta}</a>
+            {o.extra && (
+              <a href={o.extra.href} target="_blank" rel="noopener" class="block mt-3 text-[0.88rem] font-heading font-semibold no-underline hover:underline" style="color: var(--green);">{o.extra.label}</a>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- TRAINER -->
+<section class:list={['section', !early && 'section-tinted']}>
+  <div class="container-x">
+    <div class="grid grid-cols-1 md:grid-cols-[280px_1fr] gap-8 md:gap-14 items-center">
+      <div class="rounded-lg overflow-hidden shadow-lift" style="border: 1px solid var(--line);">
+        <img src="/team-lenny.webp" alt={t.photoAlt} class="img-greyscale w-full object-cover" style="aspect-ratio: 3/4; object-position: center top; display: block;" loading="eager" />
+      </div>
+      <div>
+        <span class="eyebrow eyebrow-dot">{t.trainerEyebrow}</span>
+        <p class="font-heading font-bold text-[1.5rem] text-ink mt-3 mb-1">Cathal (Lenny) Leonard</p>
+        <p class="text-[0.9rem] font-semibold mb-5" style="color: var(--green);">{t.trainerCreds}</p>
+        <div style="width: 40px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 20px;"></div>
+        <p class="text-ink-soft text-[1.02rem] leading-relaxed max-w-[62ch]">{t.trainerP}</p>
+        <a href="/det-trainer-certificate.webp" target="_blank" rel="noopener" class="inline-flex items-center gap-[14px] mt-6 font-heading font-semibold text-[0.88rem] no-underline hover:underline" style="color: var(--green);">
+          <img src="/det-trainer-certificate-thumb.webp" alt={t.certAlt} width="104" height="80" loading="lazy" decoding="async" class="block rounded-sm shadow-soft" style="width: 104px; height: auto; aspect-ratio: 1210 / 935; object-fit: cover; border: 1px solid var(--line);" />
+          <span>{t.certLink} <span aria-hidden="true">→</span></span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
