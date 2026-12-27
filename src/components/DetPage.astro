@@ -33,7 +33,7 @@ const t = bg ? {
   lead: `Duolingo English Test (DET) се признава от над ${det.institutionsBg.replace('+', '')} институции по света, струва около ${det.priceEurApprox} € и резултатите излизат до ${det.resultsDays} дни. Ще ви помогнем да прецените дали е подходящ за вас и ще ви подготвим за него.`,
   prepLine: 'Индивидуална онлайн подготовка със сертифициран DET обучител.',
   ctaMain: 'Безплатна консултация', ctaLessons: 'Вижте уроците и цените', ctaFb: 'Вземете теста',
-  discH: '10% отстъпка за вашия Duolingo English Test', discP: 'Запишете безплатна 45-минутна онлайн консултация с Лени и ще ви изпратим код за 10% отстъпка за теста.',
+  discH: '10% отстъпка за теста при записване за курс', discP: 'Запишете се при нас за курс за подготовка за DET и ще ви изпратим код за 10% отстъпка за теста. Не знаете откъде да започнете? Запишете безплатна консултация.',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Член на глобалната партньорска мрежа на Duolingo English Test',
 
@@ -109,7 +109,7 @@ const t = bg ? {
   offers: [
     { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: bookingUrl, ext: true },
     { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', price: `${prep.perLesson} € / ${prep.lessonMinutes} мин`, cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Първо запишете безплатна консултация и ще ви изпратим код за 10% отстъпка за теста.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
+    { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Ако се запишете при нас за курс, получавате и 10% отстъпка за теста.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Вашият преподавател',
@@ -130,19 +130,19 @@ const t = bg ? {
     { q: 'Гледат ли университетите оценките по умения?', a: 'Някои го правят. Освен минимална обща оценка, част от университетите изискват и минимум за всяко умение, затова проверете изискванията на програмата си. Ако едно умение ви тегли надолу, можем да се съсредоточим върху него в подготовката.' },
     { q: 'Мога ли да се явя отново?', a: 'Да. Можете да купите нов изпит по всяко време, но не повече от три в рамките на 30 дни.' },
     { q: 'Колко време е валиден резултатът?', a: `${det.validityYears} години.` },
-    { q: 'Колко струва?', a: `${det.priceUsd} щатски долара (около ${det.priceEurApprox} €). Първо запишете безплатна консултация с нас и ще ви изпратим код за 10% отстъпка. Резултатите излизат до ${det.resultsDays} дни, а изпращането им до университети е безплатно.` },
+    { q: 'Колко струва?', a: `${det.priceUsd} щатски долара (около ${det.priceEurApprox} €). Ако се запишете при нас за курс за подготовка, ще ви изпратим код за 10% отстъпка за теста. Резултатите излизат до ${det.resultsDays} дни, а изпращането им до университети е безплатно.` },
     { q: 'Трябва ли да го положа веднага след покупката?', a: `Не. Имате ${det.daysToTakeAfterPurchase} дни да го положите. Ако го купите чрез нашия партньорски линк, ще виждаме резултатите ви и ще можем да ви посъветваме за следващата стъпка.`, link: { href: det.inviteUrl, label: 'Купете изпита чрез нашия партньорски линк' } },
   ],
 
   endH2: 'Не сте сигурни кой изпит е подходящ за вас?',
-  endP: 'Запишете безплатна консултация и ще ви помогнем да изберете, без ангажимент. Ще ви изпратим и код за 10% отстъпка за Duolingo English Test.',
+  endP: 'Запишете безплатна консултация и ще ви помогнем да изберете, без ангажимент.',
 } : {
   eyebrow: 'Duolingo English Test',
   h1a: 'Certify your English ', h1b: 'anytime, anywhere.', h1c: '',
   lead: `The Duolingo English Test (DET) is accepted by more than ${det.institutions.replace('+', '')} institutions worldwide, costs about €${det.priceEurApprox} and gives results in ${det.resultsDays} days. We'll help you decide if it's right for you, then get you ready for it.`,
   prepLine: 'One-to-one online preparation with a certified DET trainer.',
   ctaMain: 'Book a free consultation', ctaLessons: 'See lessons and prices', ctaFb: 'Get the test',
-  discH: '10% off your Duolingo English Test', discP: 'Book a free 45-minute online consultation with Lenny, and we\'ll send you a 10% discount code for the test.',
+  discH: '10% off the test when you sign up for a course', discP: 'Sign up for a DET preparation course with us and we\'ll send you a 10% discount code for the test. Not sure where to start? Book a free consultation.',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Member of the Duolingo English Test Global Partner Network',
 
@@ -217,7 +217,7 @@ const t = bg ? {
   offers: [
     { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: bookingUrl, ext: true },
     { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', price: `€${prep.perLesson} / ${prep.lessonMinutes} min`, cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. Book a free consultation first and we\'ll send you a 10% discount code for the test.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
+    { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. If you sign up for a course with us, you also get 10% off the test.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Your trainer',
@@ -238,12 +238,12 @@ const t = bg ? {
     { q: 'Do universities look at the subscores?', a: 'Some do. As well as a minimum overall score, some universities set a minimum for each skill, so check your programme\'s requirements. If one skill is pulling you down, we can focus on it in your preparation.' },
     { q: 'Can I retake the test?', a: 'Yes. You can buy another test at any time, up to three in any 30-day period.' },
     { q: 'How long are the results valid?', a: `${det.validityYears} years.` },
-    { q: 'How much does it cost?', a: `US$${det.priceUsd} (about €${det.priceEurApprox}). Book a free consultation with us first and we'll send you a 10% discount code. Results arrive within ${det.resultsDays} days, and sending them to universities is free.` },
+    { q: 'How much does it cost?', a: `US$${det.priceUsd} (about €${det.priceEurApprox}). If you sign up for a preparation course with us, we'll send you a 10% discount code for the test. Results arrive within ${det.resultsDays} days, and sending them to universities is free.` },
     { q: 'Do I have to take it straight after buying it?', a: `No. You have ${det.daysToTakeAfterPurchase} days to take it. If you buy it through our partner link, we can see your results and advise you on your next step.`, link: { href: det.inviteUrl, label: 'Buy the test through our partner link' } },
   ],
 
   endH2: 'Not sure which test is right for you?',
-  endP: 'Book a free consultation and we\'ll help you choose, with no commitment. We\'ll also send you a 10% discount code for the Duolingo English Test.',
+  endP: 'Book a free consultation and we\'ll help you choose, with no commitment.',
 };
 
 // FAQPage structured data for this page, from the same answers shown below.
