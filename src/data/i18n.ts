@@ -11,6 +11,7 @@ export const BG_PAGES: Record<string, string> = {
   '/dublin-summer-2027/terms': '/bg/dublin-summer-2027/terms',
   '/contact': '/bg/contact',
   '/duolingo-english-test': '/bg/duolingo-english-test',
+  '/duolingo-english-test/format-and-scores': '/bg/duolingo-english-test/format-and-scores',
 };
 
 export type Lang = 'en' | 'bg';

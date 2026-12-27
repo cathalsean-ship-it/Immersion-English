@@ -45,6 +45,7 @@ const pages: [string, string][] = [
   ['Home', '/'],
   ['Lessons', '/lessons'],
   ['Duolingo English Test', '/duolingo-english-test'],
+  ['Duolingo English Test – format and scores', '/duolingo-english-test/format-and-scores'],
   ['Corporate Training', '/corporate-training'],
   [`Dublin Summer ${dublin.year}`, '/dublin-summer-2027'],
   ['Accommodation', '/dublin-summer-2027/accommodation'],

@@ -19,9 +19,14 @@ import DetOffer from './DetOffer.astro';
 import { det, otherTests } from '../data/det';
 import { courses } from '../data/courses';
 
-interface Props { lang: 'en' | 'bg' }
-const { lang } = Astro.props;
+// view 'landing' is the DET page itself. 'details' is the separate page with the
+// test format, question types, scores, subscores and sample report. That page is
+// linked from the landing page only, not from the menu (Lina, 27 Dec 2026).
+interface Props { lang: 'en' | 'bg'; view?: 'landing' | 'details' }
+const { lang, view = 'landing' } = Astro.props;
 const bg = lang === 'bg';
+const landing = bg ? '/bg/duolingo-english-test' : '/duolingo-english-test';
+const detailsPath = `${landing}/format-and-scores`;
 const contact = bg ? '/bg/contact' : '/contact';
 const c = (interest: string, from: string) => `${contact}?interest=${interest}&from=${from}#booking-form`;
 
@@ -134,7 +139,7 @@ const t = bg ? {
   helpEyebrow: 'Как можем да помогнем', helpH2a: 'Подгответе се ', helpH2b: 'с партньор и сертифициран обучител на DET',
   offers: [
     { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: bookingUrl, ext: true },
-    { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', price: `${prep.perLesson} € / ${prep.lessonMinutes} мин`, cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
+    { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
     { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Ако се запишете при нас за курс, получавате и 10% отстъпка за теста.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
   ],
 
@@ -242,7 +247,7 @@ const t = bg ? {
   helpEyebrow: 'How we can help', helpH2a: 'Prepare with ', helpH2b: 'a DET partner and certified trainer',
   offers: [
     { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: bookingUrl, ext: true },
-    { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', price: `€${prep.perLesson} / ${prep.lessonMinutes} min`, cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
+    { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
     { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. If you sign up for a course with us, you also get 10% off the test.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
   ],
 
@@ -270,6 +275,27 @@ const t = bg ? {
 
   endH2: 'Not sure which test is right for you?',
   endP: 'Book a free consultation and we\'ll help you choose, with no commitment.',
+};
+
+// Words for the format-and-scores page and the two cards that link to it.
+const td = bg ? {
+  eyebrow: 'Формат и резултати', h2a: 'Повече ', h2b: 'за теста',
+  cards: [
+    { id: 'format', h: 'Формат и типове задачи', p: 'Как протича тестът, какви задачи ще получите и приблизително колко от всеки тип.', cta: 'Вижте формата' },
+    { id: 'scores', h: 'Резултати и оценки по умения', p: 'Как резултатите се сравняват с IELTS и CEFR, какво означават оценките по умения и как изглежда сертификатът.', cta: 'Вижте резултатите' },
+  ],
+  back: 'Обратно към Duolingo English Test', h1a: 'Duolingo English Test:', h1b: 'формат и резултати',
+  lead: 'Какви задачи има в теста, как се оценява и как се сравняват резултатите с IELTS и CEFR.',
+  endH2: 'Искате да се подготвите с нас?', endP: 'Запишете безплатна консултация с Лени и ще ви препоръчаме как да започнете.',
+} : {
+  eyebrow: 'Format and scores', h2a: 'More ', h2b: 'about the test',
+  cards: [
+    { id: 'format', h: 'Format and question types', p: 'How the test runs, which question types come up and roughly how many of each to expect.', cta: 'See the format' },
+    { id: 'scores', h: 'Scores and subscores', p: 'How scores compare with IELTS and CEFR, what the subscores mean, and a sample score report.', cta: 'See the scores' },
+  ],
+  back: 'Back to the Duolingo English Test', h1a: 'Duolingo English Test:', h1b: 'format and scores',
+  lead: 'What\'s in the test, how it\'s marked, and how the scores compare with IELTS and CEFR.',
+  endH2: 'Want to prepare with us?', endP: 'Book a free consultation with Lenny and we\'ll recommend where to start.',
 };
 
 // FAQPage structured data for this page, from the same answers shown below.
@@ -307,6 +333,7 @@ const comboScore = (k: keyof typeof comboParts) => (sample[comboParts[k][0]] + s
 const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.scoreMin)) * 100}%`;
 ---
 
+{view === 'landing' ? <Fragment>
 <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
 <!-- HERO -->
@@ -402,6 +429,99 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
   </div>
 </section>
 
+<!-- THE TEST IN DETAIL: format and scores have their own page. The ids "format"
+     and "scores" stay here because ads and older posts link to them. -->
+<section class="section">
+  <div class="container-x">
+    <div class="section-head">
+      <span class="eyebrow eyebrow-dot">{td.eyebrow}</span>
+      <h2>{td.h2a}<span style="color: var(--orange-text);">{td.h2b}</span></h2>
+    </div>
+    <div class="grid md:grid-cols-2 gap-5 max-w-[900px]">
+      {td.cards.map(k => (
+        <div id={k.id} class="bg-white border border-line rounded-xl p-6 flex flex-col shadow-soft" style="scroll-margin-top: 100px;">
+          <h3 class="text-[1.1rem] mb-2">{k.h}</h3>
+          <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 14px;"></div>
+          <p class="text-ink-soft text-[0.93rem] leading-relaxed mb-4 flex-1">{k.p}</p>
+          <a href={`${detailsPath}#${k.id}`} class="btn btn-ghost self-start text-[0.86rem] py-[9px] px-4">{k.cta}</a>
+        </div>
+      ))}
+    </div>
+
+    <!-- Duolingo's own PDFs from the partner pack, hosted unaltered in /public/downloads, plus our Bulgarian translation of the Official Guide (BG page only). -->
+    <h3 id="downloads" class="text-[1.2rem] mb-2 mt-14" style="scroll-margin-top: 90px;">{t.dlH3}</h3>
+    <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 18px;"></div>
+    <ul class="grid md:grid-cols-2 gap-4 max-w-[900px]">
+      {t.dl.map(d => (
+        <li class="bg-white border border-line rounded-xl p-5 shadow-soft flex gap-4 items-start">
+          <span class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center" style="background: var(--green-soft); color: var(--green);">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
+          </span>
+          <div class="flex-1 min-w-0">
+            <h4 class="font-heading font-semibold text-ink text-[1rem] mb-1">{d.h}</h4>
+            <p class="text-ink-soft text-[0.9rem] leading-relaxed mb-3">{d.p}</p>
+            <a href={d.href} download data-dl={d.href.split('/').pop()} class="det-download inline-flex items-center gap-2 font-heading font-semibold text-[0.9rem] no-underline" style="color: var(--green);">{t.dlBtn}<span class="font-body font-normal text-ink-soft text-[0.8rem]">· {d.size}</span></a>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<!-- FAQS -->
+<section class="section section-tinted">
+  <div class="container-x">
+    <div class="section-head">
+      <span class="eyebrow eyebrow-dot">{t.faqEyebrow}</span>
+      <h2>{t.faqH2a}<span style="color: var(--orange-text);">{t.faqH2b}</span></h2>
+    </div>
+    <div class="flex flex-col max-w-[820px] bg-white border border-line rounded-xl px-6 shadow-soft">
+      {t.faqs.map(({ q, a, link }) => (
+        <div class="faq-item border-b border-line last:border-0">
+          <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left bg-transparent border-0 cursor-pointer" aria-expanded="false">
+            <span class="font-heading font-semibold text-[1rem] text-ink leading-snug">{q}</span>
+            <span class="faq-icon flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200" style="background: var(--cream);">
+              <svg class="faq-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
+              </svg>
+            </span>
+          </button>
+          <div class="faq-body" style="display:none;">
+            <div class="pb-5 pr-2 md:pr-10">
+              <p class="text-ink-soft text-[0.97rem] leading-relaxed max-w-[66ch]">{a}</p>
+              {link && (
+                <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-[0.92rem] font-heading font-semibold no-underline hover:underline" style="color: var(--green);">{link.label}</a>
+              )}
+            </div>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="section section-dark">
+  <div class="container-x text-center">
+    <h2 class="mb-5">{t.endH2}</h2>
+    <p class="max-w-[46ch] mx-auto mb-8">{t.endP}</p>
+    <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center flex-wrap">
+      <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
+      <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
+    </div>
+  </div>
+</section>
+</Fragment> : <Fragment>
+<!-- COMPACT HERO -->
+<section class="relative flex items-center text-white overflow-hidden isolate">
+  <div class="absolute inset-0 -z-[2]" style="background: linear-gradient(135deg, var(--hero-top) 0%, #14201a 60%, #0a3f25 100%);"></div>
+  <div class="container-x relative z-10 pt-[100px] md:pt-[120px] pb-[48px] md:pb-[64px]">
+    <a href={landing} class="inline-block text-white/70 hover:text-white no-underline font-heading font-semibold text-[0.85rem] mb-6">{td.back}</a>
+    <h1 class="text-white mb-5">{td.h1a}<br /><span style="color: var(--orange);">{td.h1b}</span></h1>
+    <p class="text-white/80 text-[1rem] md:text-[1.15rem] leading-[1.55] mb-0 max-w-[56ch]">{td.lead}</p>
+  </div>
+</section>
+
 <!-- TEST FORMAT -->
 <section class="section" id="format" style="scroll-margin-top: 90px;">
   <div class="container-x">
@@ -458,25 +578,6 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
               </li>
             ))}
           </ul>
-        </li>
-      ))}
-    </ul>
-
-
-    <!-- Duolingo's own PDFs from the partner pack, hosted unaltered in /public/downloads, plus our Bulgarian translation of the Official Guide (BG page only). -->
-    <h3 id="downloads" class="text-[1.2rem] mb-2 mt-14" style="scroll-margin-top: 90px;">{t.dlH3}</h3>
-    <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 18px;"></div>
-    <ul class="grid md:grid-cols-2 gap-4 max-w-[900px]">
-      {t.dl.map(d => (
-        <li class="bg-white border border-line rounded-xl p-5 shadow-soft flex gap-4 items-start">
-          <span class="w-12 h-12 rounded-lg flex-shrink-0 flex items-center justify-center" style="background: var(--green-soft); color: var(--green);">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 11v6M9.5 14.5L12 17l2.5-2.5"/></svg>
-          </span>
-          <div class="flex-1 min-w-0">
-            <h4 class="font-heading font-semibold text-ink text-[1rem] mb-1">{d.h}</h4>
-            <p class="text-ink-soft text-[0.9rem] leading-relaxed mb-3">{d.p}</p>
-            <a href={d.href} download data-dl={d.href.split('/').pop()} class="det-download inline-flex items-center gap-2 font-heading font-semibold text-[0.9rem] no-underline" style="color: var(--green);">{t.dlBtn}<span class="font-body font-normal text-ink-soft text-[0.8rem]">· {d.size}</span></a>
-          </div>
         </li>
       ))}
     </ul>
@@ -560,49 +661,18 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
   </div>
 </section>
 
-<!-- FAQS -->
-<section class="section">
-  <div class="container-x">
-    <div class="section-head">
-      <span class="eyebrow eyebrow-dot">{t.faqEyebrow}</span>
-      <h2>{t.faqH2a}<span style="color: var(--orange-text);">{t.faqH2b}</span></h2>
-    </div>
-    <div class="flex flex-col max-w-[820px] bg-white border border-line rounded-xl px-6 shadow-soft">
-      {t.faqs.map(({ q, a, link }) => (
-        <div class="faq-item border-b border-line last:border-0">
-          <button class="faq-trigger w-full flex items-center justify-between gap-4 py-5 text-left bg-transparent border-0 cursor-pointer" aria-expanded="false">
-            <span class="font-heading font-semibold text-[1rem] text-ink leading-snug">{q}</span>
-            <span class="faq-icon flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center transition-colors duration-200" style="background: var(--cream);">
-              <svg class="faq-chevron w-3.5 h-3.5 transition-transform duration-300" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/>
-              </svg>
-            </span>
-          </button>
-          <div class="faq-body" style="display:none;">
-            <div class="pb-5 pr-2 md:pr-10">
-              <p class="text-ink-soft text-[0.97rem] leading-relaxed max-w-[66ch]">{a}</p>
-              {link && (
-                <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-block mt-3 text-[0.92rem] font-heading font-semibold no-underline hover:underline" style="color: var(--green);">{link.label}</a>
-              )}
-            </div>
-          </div>
-        </div>
-      ))}
-    </div>
-  </div>
-</section>
-
 <!-- CTA -->
 <section class="section section-dark">
   <div class="container-x text-center">
-    <h2 class="mb-5">{t.endH2}</h2>
-    <p class="max-w-[46ch] mx-auto mb-8">{t.endP}</p>
+    <h2 class="mb-5">{td.endH2}</h2>
+    <p class="max-w-[46ch] mx-auto mb-8">{td.endP}</p>
     <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 justify-center flex-wrap">
       <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
-      <a href={det.inviteUrl} target="_blank" rel="noopener" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaFb}</a>
+      <a href={`${landing}#offer`} class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaLessons}</a>
     </div>
   </div>
 </section>
+</Fragment>}
 
 <script>
   // Count guide downloads in GA4 as 'det_guide_download', with the file name and page language.
