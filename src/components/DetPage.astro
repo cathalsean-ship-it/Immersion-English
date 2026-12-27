@@ -27,8 +27,6 @@ const { lang, view = 'landing' } = Astro.props;
 const bg = lang === 'bg';
 const landing = bg ? '/bg/duolingo-english-test' : '/duolingo-english-test';
 const detailsPath = `${landing}/format-and-scores`;
-const contact = bg ? '/bg/contact' : '/contact';
-const c = (interest: string, from: string) => `${contact}?interest=${interest}&from=${from}#booking-form`;
 
 const prep = courses.detPreparation;
 // Lesson packs: the figures come from courses.ts, the words from packWords below.
@@ -138,9 +136,9 @@ const t = bg ? {
 
   helpEyebrow: 'Как можем да помогнем', helpH2a: 'Подгответе се ', helpH2b: 'с партньор и сертифициран обучител на DET',
   offers: [
-    { h: 'Изберете правилния изпит', p: 'Не сте сигурни кой изпит е подходящ за вашите планове? В безплатна консултация ще ви дадем ясен отговор: DET, IELTS или Cambridge.', price: 'Безплатно', cta: 'Запишете консултация', href: bookingUrl, ext: true },
-    { h: 'Подготовка 1:1', p: 'Онлайн уроци, изградени около типовете задачи и времето в DET, с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене.', cta: 'Попитайте за уроците', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Купете теста чрез нас', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения, така че да знаем върху какво да работим. Ако се запишете при нас за курс, получавате и 10% отстъпка за теста.', copy: det.inviteUrl, copyLabel: 'Копирайте и споделете линка', copyBtn: 'Копирай', copied: 'Копирано', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
+    { h: 'Поговорете с Лени', p: 'Запишете 45-минутна онлайн консултация. Лени ще добие представа за нивото ви и ще ви препоръчаме как да се подготвите.', price: 'Безплатно и без ангажимент', cta: 'Запишете консултация', href: bookingUrl, ext: true },
+    { h: 'Подгответе се', p: 'Индивидуални онлайн уроци с типовете задачи и времето в DET и с ексклузивните материали на Duolingo за партньори. Включват обратна връзка за говоренето и писането ви от обучен изпитващ по говорене. Изберете от пакетите по-долу.' },
+    { id: 'get-the-test', h: 'Явете се на теста', p: 'Регистрирайте се с нашия линк и ще виждаме официалния ви резултат и оценките по отделните умения. Ако сте се записали при нас за курс, получавате и 10% отстъпка за теста.', cta: 'Регистрирайте се с този линк', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Вашият преподавател',
@@ -246,9 +244,9 @@ const t = bg ? {
 
   helpEyebrow: 'How we can help', helpH2a: 'Prepare with ', helpH2b: 'a DET partner and certified trainer',
   offers: [
-    { h: 'Choose the right test', p: 'Not sure which test fits your plans? In a free consultation we\'ll give you a straight answer: the DET, IELTS or Cambridge.', price: 'Free', cta: 'Book a consultation', href: bookingUrl, ext: true },
-    { h: 'Prepare 1:1', p: 'Online lessons built around the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner.', cta: 'Ask about lessons', href: c('det', 'det-offer-lessons') },
-    { id: 'get-the-test', h: 'Book through us', p: 'Register with our link and we can see your official results and skill scores, so we know what to work on next. If you sign up for a course with us, you also get 10% off the test.', copy: det.inviteUrl, copyLabel: 'Copy and share our link', copyBtn: 'Copy', copied: 'Copied', cta: 'Register with this link', href: det.inviteUrl, ext: true },
+    { h: 'Talk to Lenny', p: 'Book a 45-minute online consultation. Lenny will get a feel for your level, and we\'ll recommend how to prepare.', price: 'Free and non-binding', cta: 'Book a consultation', href: bookingUrl, ext: true },
+    { h: 'Prepare', p: 'One-to-one online lessons on the DET\'s question types and timing, using Duolingo\'s exclusive partner materials. Includes feedback on your speaking and writing from a trained speaking examiner. Choose from the packs below.' },
+    { id: 'get-the-test', h: 'Take the test', p: 'Register with our link and we can see your official results and skill scores. If you\'ve signed up for a course with us, you also get 10% off the test.', cta: 'Register with this link', href: det.inviteUrl, ext: true },
   ],
 
   trainerEyebrow: 'Your trainer',
@@ -678,19 +676,6 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
   document.querySelectorAll<HTMLAnchorElement>('.det-download').forEach(link => {
     link.addEventListener('click', () => {
       (window as any).gtag?.('event', 'det_guide_download', { file_name: link.dataset.dl, page_language: document.documentElement.lang });
-    });
-  });
-  // Copy the DET invite link (offer card "Book through us").
-  document.querySelectorAll<HTMLButtonElement>('.copy-invite').forEach(btn => {
-    const label = btn.textContent;
-    btn.addEventListener('click', async () => {
-      const url = btn.dataset.copy || '';
-      try { await navigator.clipboard.writeText(url); }
-      catch { const el = btn.parentElement?.querySelector('.invite-url'); if (el) { const r = document.createRange(); r.selectNodeContents(el); const sel = getSelection(); sel?.removeAllRanges(); sel?.addRange(r); } }
-      btn.textContent = btn.dataset.done || 'Copied';
-      (window as any).gtag?.('event', 'det_invite_copy');
-      (window as any).fbq?.('trackCustom', 'DETInviteCopy');
-      setTimeout(() => { btn.textContent = label; }, 2000);
     });
   });
   document.querySelectorAll('.faq-trigger').forEach(trigger => {

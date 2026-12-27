@@ -4,7 +4,6 @@
  * come from DetPage.astro (t). It sits right after the introduction, so people
  * who came for preparation see it straight away.
  */
-import { det } from '../data/det';
 interface Props { t: any; packs: any }
 const { t, packs } = Astro.props;
 ---
@@ -16,31 +15,24 @@ const { t, packs } = Astro.props;
       <span class="eyebrow eyebrow-dot">{t.helpEyebrow}</span>
       <h2>{t.helpH2a}<span style="color: var(--orange-text);">{t.helpH2b}</span></h2>
     </div>
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
-      {t.offers.map(o => (
-        <div id={o.id} class="bg-white border border-line rounded-xl p-6 flex flex-col shadow-soft" style="scroll-margin-top: 90px;">
-          <h3 class="text-[1.1rem] mb-2">{o.h}</h3>
-          <div style="width: 32px; height: 3px; border-radius: 2px; background: var(--orange); margin-bottom: 14px;"></div>
-          <p class="text-ink-soft text-[0.93rem] leading-relaxed mb-5 flex-1">{o.p}</p>
-          <div class="pt-4 border-t border-line">
-            {o.price && <p class="font-heading font-bold text-ink text-[1.15rem]">{o.price}</p>}
-            {o.copy && (
-              <div>
-                <p class="text-[0.75rem] font-heading font-semibold uppercase tracking-[0.08em] text-ink-mute mb-2">{o.copyLabel}</p>
-                <div class="flex items-stretch rounded-lg border border-line overflow-hidden" style="background: var(--cream);">
-                  <span class="invite-url flex-1 min-w-0 px-3 py-2 text-[0.84rem] leading-snug text-ink select-all [overflow-wrap:anywhere]">{o.copy.replace('https://', '').replace(det.inviteCode, '').split('/').filter(Boolean).map(seg => <>{seg}/<wbr /></>)}<strong class="font-semibold whitespace-nowrap" style="color: var(--green);">{det.inviteCode}</strong></span>
-                  <button type="button" class="copy-invite font-heading font-semibold text-[0.82rem] px-4 border-0 cursor-pointer text-white" style="background: var(--green);" data-copy={o.copy} data-done={o.copied}>{o.copyBtn}</button>
-                </div>
-              </div>
-            )}
-            <a href={o.href} {...(o.ext ? { target: '_blank', rel: 'noopener' } : {})} class="btn btn-ghost mt-3 text-[0.86rem] py-[9px] px-4">{o.cta}</a>
-            {o.extra && (
-              <a href={o.extra.href} target="_blank" rel="noopener" class="block mt-3 text-[0.88rem] font-heading font-semibold no-underline hover:underline" style="color: var(--green);">{o.extra.label}</a>
-            )}
+    <!-- Three steps. Step 2 has no button on purpose: the packs below follow from it. -->
+    <ol class="grid grid-cols-1 md:grid-cols-3 gap-5 list-none p-0 m-0">
+      {t.offers.map((o, i) => (
+        <li id={o.id} class="bg-white border border-line rounded-xl p-6 flex flex-col shadow-soft" style="scroll-margin-top: 90px;">
+          <div class="flex items-center gap-3 mb-3">
+            <span class="w-9 h-9 rounded-full flex items-center justify-center font-heading font-bold text-[0.95rem] text-white flex-shrink-0" style="background: var(--green);">{i + 1}</span>
+            <h3 class="text-[1.1rem] m-0">{o.h}</h3>
           </div>
-        </div>
+          <p class="text-ink-soft text-[0.93rem] leading-relaxed mb-0 flex-1">{o.p}</p>
+          {o.cta && (
+            <div class="pt-4 mt-5 border-t border-line">
+              {o.price && <p class="font-heading font-semibold text-ink text-[1rem] mb-0">{o.price}</p>}
+              <a href={o.href} target="_blank" rel="noopener" class:list={['btn btn-ghost text-[0.86rem] py-[9px] px-4', o.price && 'mt-3']}>{o.cta}</a>
+            </div>
+          )}
+        </li>
       ))}
-    </div>
+    </ol>
 
     <!-- LESSON PACKS: figures from src/data/courses.ts (detPreparation) -->
     <h3 id="packs" class="text-[1.35rem] mb-2 mt-12" style="scroll-margin-top: 100px;">{packs.h}</h3>
