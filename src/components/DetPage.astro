@@ -33,7 +33,7 @@ const t = bg ? {
   lead: `Duolingo English Test (DET) се признава от над ${det.institutionsBg.replace('+', '')} институции по света, струва около ${det.priceEurApprox} € и резултатите излизат до ${det.resultsDays} дни. Ще ви помогнем да прецените дали е подходящ за вас и ще ви подготвим за него.`,
   prepLine: 'Индивидуална онлайн подготовка със сертифициран DET обучител.',
   ctaMain: 'Безплатна консултация', ctaLessons: 'Вижте уроците и цените', ctaFb: 'Вземете теста',
-  discH: '10% отстъпка за теста при записване за курс', discP: 'Запишете се при нас за курс за подготовка за DET и ще ви изпратим код за 10% отстъпка за теста. Не знаете откъде да започнете? Запишете безплатна консултация.',
+  discH: '10% отстъпка за теста при записване за курс',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Член на глобалната партньорска мрежа на Duolingo English Test',
 
@@ -142,7 +142,7 @@ const t = bg ? {
   lead: `The Duolingo English Test (DET) is accepted by more than ${det.institutions.replace('+', '')} institutions worldwide, costs about €${det.priceEurApprox} and gives results in ${det.resultsDays} days. We'll help you decide if it's right for you, then get you ready for it.`,
   prepLine: 'One-to-one online preparation with a certified DET trainer.',
   ctaMain: 'Book a free consultation', ctaLessons: 'See lessons and prices', ctaFb: 'Get the test',
-  discH: '10% off the test when you sign up for a course', discP: 'Sign up for a DET preparation course with us and we\'ll send you a 10% discount code for the test. Not sure where to start? Book a free consultation.',
+  discH: '10% off the test when you sign up for a course',
   badgeAlt: 'Duolingo English Test – Global Partner Network – Member',
   badgeCaption: 'Member of the Duolingo English Test Global Partner Network',
 
@@ -304,10 +304,8 @@ const barPct = (v: number) => `${((v - det.scoreMin) / (det.scoreMax - det.score
           <a href={bookingUrl} target="_blank" rel="noopener" class="btn btn-primary">{t.ctaMain}</a>
           <a href="#offer" class="btn btn-ghost text-white border-white/30 hover:border-white">{t.ctaLessons}</a>
         </div>
-        <a href={bookingUrl} target="_blank" rel="noopener" class="mt-6 inline-flex items-center gap-4 no-underline text-white rounded-lg px-4 py-3 max-w-[52ch]" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
-          <span class="w-12 h-12 rounded-full flex-shrink-0 flex items-center justify-center font-heading font-bold text-[0.95rem]" style="background: var(--orange); color: var(--ink);" aria-hidden="true">10%</span>
-          <span class="leading-snug"><span class="block font-heading font-semibold text-[0.95rem]">{t.discH}</span><span class="block text-white/80 text-[0.88rem] mt-1">{t.discP}</span></span>
-        </a>
+        <!-- Plain text on purpose: the orange button above is the one route to the booking page. -->
+        <p class="mt-6 mb-0 flex items-start gap-3 text-white text-[0.95rem] md:text-[1rem] leading-snug"><span class="w-2 h-2 rounded-full flex-shrink-0 mt-[7px]" style="background: var(--orange);"></span><span class="font-semibold">{t.discH}</span></p>
         {bg && (
           <a href="/downloads/duolingo-english-test-rakovodstvo-2026-bg.pdf" download data-dl="duolingo-english-test-rakovodstvo-2026-bg.pdf" class="det-download mt-6 inline-flex items-center gap-3 no-underline text-white rounded-lg px-4 py-3" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.18);">
             <span class="w-9 h-9 rounded-full flex-shrink-0 flex items-center justify-center" style="background: var(--orange);">
