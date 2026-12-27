@@ -7,7 +7,7 @@
  * Personal Speaking Coach at €45 with the wrong bundles when the page said €50.
  * Both files now render these values, so a price can only be wrong in one place.
  *
- * The same applies to lesson length. Every course runs 90 minutes, but the site
+ * The same applies to lesson length. Every course except DET preparation (60) runs 90 minutes, but the site
  * used to say so only in a bullet on three of six cards, so visitors read the
  * per-lesson prices as hourly rates and the courses looked dearer than they are.
  * lessonMinutes is rendered into the price label itself on every card, in
@@ -24,6 +24,8 @@ export interface CourseBundle {
    *  Math.floor(perLesson * lessons * (1 - savePercent / 100)) — see the guard
    *  at the bottom of this file. */
   savePercent: number;
+  /** Marked practice tests included, as "up to N". Only the DET packs have them. */
+  markedTests?: number;
 }
 
 export interface Course {
@@ -38,7 +40,7 @@ export interface Course {
   total: number | null;
   /** Length of one lesson or session, in minutes. Required, not optional: a
    *  price without a duration is what caused this whole problem. Every course
-   *  is currently 90. */
+   *  is 90 except DET preparation, which is 60. */
   lessonMinutes: number;
   /** The noun in customer-facing labels — "per 90-minute lesson" vs "per
    *  90-minute session". Corporate training has always said "session" and the
@@ -101,12 +103,27 @@ export const courses = {
   // bundle is still deliberate-or-not and unresolved.
   examPreparation: {
     name: 'Exam Preparation',
-    summary: 'IELTS, Cambridge CAE and the Duolingo English Test, 1:1 or small group, online',
+    summary: 'IELTS and Cambridge CAE, 1:1 or small group, online',
     perLesson: 45,
     total: null,
     lessonMinutes: 90,
     unitNoun: 'lesson',
     bundles: [],
+  },
+  // Agreed by Lenny and Lina, 27 Dec 2026. 60-minute lessons, so not comparable
+  // with the 90-minute rates above.
+  detPreparation: {
+    name: 'Duolingo English Test Preparation',
+    summary: '1:1 online lessons with a certified DET trainer; the 10 and 15-lesson packs include up to 2 marked practice tests',
+    perLesson: 35,
+    total: null,
+    lessonMinutes: 60,
+    unitNoun: 'lesson',
+    bundles: [
+      { lessons: 5, price: 166, savePercent: 5 },
+      { lessons: 10, price: 315, savePercent: 10, markedTests: 2 },
+      { lessons: 15, price: 472, savePercent: 10, markedTests: 2 },
+    ],
   },
   // €60 is deliberately above the €45 individual rate, for the same 90 minutes.
   // These figures lived as literals in corporate-training.astro — once in the
@@ -133,6 +150,7 @@ export const courseList: Course[] = [
   courses.generalEnglish,
   courses.businessEnglish,
   courses.examPreparation,
+  courses.detPreparation,
   courses.corporateTraining,
 ];
 
