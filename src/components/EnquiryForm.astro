@@ -7,8 +7,8 @@
  * "Let's talk about your goals", or "Let's meet" for Dublin Summer.
  * Other enquiries are offered an online consultation. When "Dublin Summer"
  * is the interest, the child's age and "online or in person in Sofia" appear,
- * phone and the terms box become required, and a successful send goes to the Dublin thank-you
- * page, where the Meta "Lead" and GA4 "generate_lead" events fire (see
+ * parents can leave either a phone number or an email (at least one is needed), and
+ * a successful send goes to the Dublin thank-you page, where the Meta "Lead" and GA4 "generate_lead" events fire (see
  * DublinThankYou.astro). Every other enquiry shows the inline confirmation.
  * Nothing typed into the form is ever sent to Meta or Google.
  */
@@ -39,13 +39,12 @@ const t = bg ? {
   dublinIntro: 'Кажете ни малко за детето си и ще се свържем с вас до един работен ден, за да уговорим среща – онлайн или на живо в София. Без ангажимент.',
   success: '✓ Съобщението е изпратено! Ще се свържем с вас до един работен ден.',
   first: 'Име', firstPh: 'Мария', last: 'Фамилия', lastPh: 'Иванова',
-  email: 'Имейл', emailPh: 'maria@example.com',
+  email: 'Имейл', eitherNote: 'Оставете телефон или имейл – което ви е по-удобно.', emailPh: 'maria@example.com',
   interest: 'Интересувам се от', interestPh: 'Изберете курс или програма…',
   phone: 'Телефон', phoneOpt: 'Телефон (по желание)', phonePh: '+359 88 123 4567',
-  age: 'Възраст на детето', agePh: 'Изберете…', years: ' г.',
+  age: 'Възраст на детето (по желание)', agePh: 'Изберете…', years: ' г.',
   meet: 'Как предпочитате да се срещнем?', meetOnline: 'Онлайн', meetPerson: 'На живо в София', meetUnsure: 'Все едно',
   message: 'Съобщение', messagePh: 'Какво търсите? Например ниво, цели или удобно време…',
-  termsA: `Прочетох`, termsLink: `условията за записване и анулиране`, termsB: `за Лято в Дъблин ${year}`, termsHref: '/bg/dublin-summer-2027/terms',
   submit: 'Изпратете', reply: 'Отговаряме до един работен ден.',
   error: 'Нещо се обърка. Моля, пишете ни на immersionenglish.ie@gmail.com',
 } : {
@@ -53,13 +52,12 @@ const t = bg ? {
   dublinIntro: "Tell us a little about your child and we'll be in touch within one working day to arrange a time to meet – online or in person in Sofia. No obligation.",
   success: "✓ Message sent! We'll be in touch within one working day.",
   first: 'First name', firstPh: 'Jana', last: 'Last name', lastPh: 'Georgieva',
-  email: 'Email', emailPh: 'jana@example.com',
+  email: 'Email', eitherNote: 'Leave a phone number or an email – whichever suits you.', emailPh: 'jana@example.com',
   interest: "I'm interested in", interestPh: 'Select a course or programme…',
   phone: 'Phone', phoneOpt: 'Phone (optional)', phonePh: '+359 88 123 4567',
-  age: "Child's age", agePh: 'Select…', years: '',
+  age: "Child's age (optional)", agePh: 'Select…', years: '',
   meet: 'How would you like to meet?', meetOnline: 'Online', meetPerson: 'In person in Sofia', meetUnsure: 'Either is fine',
   message: 'Message', messagePh: "What are you looking for? Your level, goals or times that suit you…",
-  termsA: `I've read the Dublin Summer ${year}`, termsLink: 'booking & cancellation terms', termsB: '', termsHref: '/dublin-summer-2027/terms',
   submit: 'Send message', reply: 'We reply within one working day.',
   error: 'Something went wrong. Please email us directly at immersionenglish.ie@gmail.com',
 };
@@ -111,7 +109,9 @@ const field = 'font-body text-[0.98rem] px-[14px] py-3 border border-line-strong
       <label for="phone" class={label} data-opt={t.phoneOpt} data-req={t.phone}>{t.phoneOpt}</label>
       <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder={t.phonePh} class={field} />
     </div>
-    {/* Child's age is shown, and required, only for Dublin Summer (see the script).
+    {/* Dublin Summer only: a phone number or an email is enough. */}
+    <p id="either-note" class="sm:col-span-2 text-ink-soft text-[0.88rem] m-0 -mt-1" data-dublin-row hidden>{t.eitherNote}</p>
+    {/* Child's age is shown, as an optional question, only for Dublin Summer (see the script).
         It stays in the HTML either way so Netlify Forms registers the field. */}
     <div data-dublin-row hidden>
      <div class="flex flex-col gap-[6px]">
@@ -136,16 +136,6 @@ const field = 'font-body text-[0.98rem] px-[14px] py-3 border border-line-strong
     <div class="flex flex-col gap-[6px] sm:col-span-2">
       <label for="message" class={label}>{t.message}</label>
       <textarea id="message" name="message" rows="4" placeholder={t.messagePh} class={`${field} resize-none min-h-[100px]`}></textarea>
-    </div>
-    {/* Shown, and required, only when Dublin Summer is selected. */}
-    <div id="dublin-terms-row" class="sm:col-span-2" hidden>
-      <label class="flex items-start gap-3 text-[0.9rem] text-ink-soft leading-snug cursor-pointer">
-        <input type="checkbox" id="dublin-terms" name="dublin-terms" value="accepted" class="mt-[3px] w-[18px] h-[18px] flex-shrink-0 accent-[var(--green)]" />
-        <span>
-          {t.termsA}
-          <a href={t.termsHref} target="_blank" rel="noopener" class="underline underline-offset-2 text-ink-soft hover:text-brand-green">{t.termsLink}</a>{t.termsB ? ` ${t.termsB}` : ''}{!bg && <span class="whitespace-nowrap"> (<a href="/bg/dublin-summer-2027/terms" target="_blank" rel="noopener" lang="bg" class="underline underline-offset-2 text-ink-soft hover:text-brand-green">на български</a>)</span>}.
-        </span>
-      </label>
     </div>
     <div class="sm:col-span-2">
       <button type="submit" class="btn btn-primary w-full justify-center">{t.submit}</button>
@@ -174,19 +164,22 @@ const field = 'font-body text-[0.98rem] px-[14px] py-3 border border-line-strong
       var o = select && select.selectedOptions[0];
       return !!o && o.getAttribute('data-key') === 'dublin';
     };
-    // Dublin enquiries also ask for the child's age and whether to meet online
-    // or in person, make the phone number required and need the booking &
-    // cancellation terms box ticked. Everything else is an online consultation.
-    var termsRow = document.getElementById('dublin-terms-row');
-    var termsBox = document.getElementById('dublin-terms');
+    // Dublin enquiries also ask (optionally) for the child's age and whether to
+    // meet online or in person, and need a phone number OR an email, not both.
+    // Everything else needs an email and is an online consultation.
     var phone = document.getElementById('phone');
+    var email = document.getElementById('email');
+    var note = document.getElementById('either-note');
+    var checkContact = function () {
+      if (!email || !phone) return;
+      var missing = isDublin() && !email.value.trim() && !phone.value.trim();
+      phone.setCustomValidity(missing && note ? note.textContent : '');
+    };
     var sync = function () {
       var d = isDublin();
       document.querySelectorAll('[data-dublin-row]').forEach(function (r) { r.hidden = !d; });
-      if (termsRow) termsRow.hidden = !d;
-      if (termsBox) { termsBox.required = d; if (!d) termsBox.checked = false; }
+      if (email) email.required = !d;
       if (phone) {
-        phone.required = d;
         var pl = document.querySelector('label[for="phone"]');
         if (pl) pl.textContent = pl.getAttribute(d ? 'data-req' : 'data-opt');
       }
@@ -197,9 +190,12 @@ const field = 'font-body text-[0.98rem] px-[14px] py-3 border border-line-strong
       var meeting = document.getElementById('meeting');
       if (meeting && !d) meeting.value = 'online';
       var age = document.getElementById('child-age');
-      if (age) { age.required = d; if (!d) age.value = ''; }
+      if (age && !d) age.value = '';
+      checkContact();
     };
     if (select) select.addEventListener('change', sync);
+    if (email) email.addEventListener('input', checkContact);
+    if (phone) phone.addEventListener('input', checkContact);
     sync();
     var from = params.get('from') || [params.get('utm_source'), params.get('utm_campaign'), params.get('utm_content')].filter(Boolean).join('_');
     var fromField = form.querySelector('input[name="came-from"]');
