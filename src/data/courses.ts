@@ -68,13 +68,13 @@ export const courses = {
   personalSpeakingCoach: {
     name: 'Personal Speaking Coach',
     summary: '1:1 online coaching, flexible schedule, B1 and above',
-    perLesson: 50,
+    perLesson: 45,
     total: null,
     lessonMinutes: 90,
     unitNoun: 'lesson',
     bundles: [
-      { lessons: 5, price: 237, savePercent: 5 },
-      { lessons: 10, price: 450, savePercent: 10 },
+      { lessons: 5, price: 213, savePercent: 5 },
+      { lessons: 10, price: 405, savePercent: 10 },
     ],
   },
   generalEnglish: {
@@ -198,8 +198,8 @@ export function priceSummary(course: Course): string {
  * build rather than shipping a wrong price. This is the check that would have
  * caught the €215 bundle: 5% off €225 is €213.75, and the page said €215.
  *
- * Convention: bundle prices round DOWN to the whole euro. €237 is floor(237.5)
- * and €213 is floor(213.75), so both are consistent with the advertised saving.
+ * Convention: bundle prices round DOWN to the whole euro. €213 is
+ * floor(213.75), so it is consistent with the advertised saving.
  * If you intend a price that does not match its stated saving, change the
  * savePercent to match — do not weaken this check.
  */
